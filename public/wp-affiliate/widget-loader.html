@@ -12,7 +12,7 @@
     var s=document.querySelectorAll('.fyt-aff-src');
     for(var i=0;i<s.length;i++){s[i].classList.remove('fyt-aff-src');s[i].style.padding='120px 20px 80px';s[i].style.maxWidth='720px';s[i].style.margin='0 auto';}
   }
-  fetch('/wp-content/react-home/wp-affiliate/affiliate-page.html?v=1',{credentials:'same-origin'})
+  fetch('/wp-content/react-home/wp-affiliate/affiliate-page.html?v=2',{credentials:'same-origin'})
     .then(function(r){if(!r.ok)throw 0;return r.text();})
     .then(function(html){
       mount.innerHTML=html;
