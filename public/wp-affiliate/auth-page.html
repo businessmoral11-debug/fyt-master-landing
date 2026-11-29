@@ -1,0 +1,88 @@
+<!-- FYT affiliate Log in / Reset password page (option A, centered card). Loaded by auth-loader on WordPress
+     pages /affiliate-login/ and /affiliate-reset-password/. The real SliceWP form is moved into #fyt-auth-slot. -->
+<style id="fyt-auth-css">
+@font-face{font-family:'FYT Aff Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/wp-content/react-home/wp-affiliate/fyt-aff-inter-latin.woff2) format('woff2')}
+@font-face{font-family:'FYT Aff Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/wp-content/react-home/wp-affiliate/fyt-aff-inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'FYT Aff Unbounded';font-style:normal;font-weight:500 900;font-display:swap;src:url(/wp-content/react-home/wp-affiliate/fyt-aff-unbounded-latin.woff2) format('woff2')}
+#fyt-auth,#fyt-auth *{box-sizing:border-box}
+#fyt-auth{overflow:hidden;background:#030508;color:#fff;font:400 15px/1.5 'FYT Aff Inter',system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+#fyt-auth a{text-decoration:none}
+#fyt-auth .fa-top{font-size:12px;color:#9aa3b5;text-align:center;padding:10px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+#fyt-auth .fa-top a{color:#9aa3b5;text-decoration:underline}
+#fyt-auth .fa-nav{display:flex;justify-content:space-between;align-items:center;height:80px;padding:0 48px;width:100%;max-width:1440px;margin:0 auto}
+#fyt-auth .fa-nav img{height:36px;display:block}
+#fyt-auth .fa-r{display:flex;gap:18px;align-items:center;font-size:14px}
+#fyt-auth .fa-r .fa-t{color:#9aa3b5;transition:color .2s}#fyt-auth .fa-r .fa-t:hover{color:#fff}
+#fyt-auth .fa-btn{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;font-weight:600;font-size:14px;color:#fff;background:linear-gradient(90deg,#1560FF,#4F93FE 45%,#A8E8FF);transition:filter .2s}
+#fyt-auth .fa-btn:hover{filter:brightness(1.08)}
+#fyt-auth .fa-wrap{flex:1;display:grid;place-items:center;padding:30px 20px 10px;position:relative}
+#fyt-auth .fa-glow{position:absolute;width:900px;height:900px;left:50%;top:42%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(21,96,255,.42),transparent);pointer-events:none}
+#fyt-auth .fa-in{position:relative;width:100%;max-width:460px;text-align:center}
+#fyt-auth .fa-k{font:700 12px 'FYT Aff Inter';letter-spacing:.16em;text-transform:uppercase;color:#4F93FE}
+#fyt-auth h1{font:800 44px/1.02 'FYT Aff Unbounded',system-ui,sans-serif;letter-spacing:-.02em;text-transform:uppercase;margin:14px 0 0;color:#fff}
+#fyt-auth h1 b{background:linear-gradient(90deg,#1560FF,#A8E8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+#fyt-auth .fa-card{background:#fff;color:#0a0d14;border-radius:26px;padding:38px 38px 34px;text-align:left;margin-top:26px;box-shadow:0 30px 90px -30px rgba(21,96,255,.55)}
+#fyt-auth .fa-card h2{font:800 24px/1.1 'FYT Aff Unbounded',system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:0;color:#0a0d14}
+#fyt-auth .fa-s{color:#5b6478;font-size:14px;margin:8px 0 22px}
+/* the real SliceWP form */
+#fyt-auth .fa-slot form{margin:0;padding:0;border:0;background:none;box-shadow:none;max-width:none}
+#fyt-auth .fa-slot p,#fyt-auth .fa-slot span,#fyt-auth .fa-slot div{color:#4a5265;font-size:14px}
+#fyt-auth .fa-slot .slicewp-field-wrapper,#fyt-auth .fa-slot form>p{margin:0 0 16px;padding:0}
+#fyt-auth .fa-slot label{display:block;font:600 13px 'FYT Aff Inter',system-ui,sans-serif;color:#0a0d14;margin:0 0 8px}
+#fyt-auth .fa-slot input[type=text],#fyt-auth .fa-slot input[type=email],#fyt-auth .fa-slot input[type=password]{width:100%;height:50px;border:0;border-radius:12px;background:#f2f4f8;box-shadow:inset 0 0 0 1px #e1e5ec;padding:0 16px;font:400 16px 'FYT Aff Inter',system-ui,sans-serif;color:#0a0d14;outline:0;margin:0;-webkit-appearance:none;appearance:none;transition:box-shadow .16s}
+#fyt-auth .fa-slot input[type=text]:focus,#fyt-auth .fa-slot input[type=email]:focus,#fyt-auth .fa-slot input[type=password]:focus{box-shadow:inset 0 0 0 1px #e1e5ec,0 0 0 3px rgba(21,96,255,.35)}
+#fyt-auth .fa-slot input[type=checkbox]{width:18px;height:18px;margin:0 10px 0 0;accent-color:#1560FF;vertical-align:-4px}
+#fyt-auth .fa-slot label:has(input[type=checkbox]){display:flex;align-items:center;font-weight:400;color:#4a5265;font-size:13.5px}
+#fyt-auth .fa-slot button,#fyt-auth .fa-slot input[type=submit]{width:100%;height:56px;border:0;border-radius:999px;color:#fff;font:600 16px 'FYT Aff Inter',system-ui,sans-serif;cursor:pointer;background:linear-gradient(90deg,#1560FF,#4F93FE 45%,#A8E8FF);box-shadow:0 0 0 6px rgba(21,96,255,.14),0 18px 50px -12px rgba(21,96,255,.8);margin:6px 0 0;text-transform:none;letter-spacing:0;transition:filter .2s,transform .2s}
+#fyt-auth .fa-slot button:hover,#fyt-auth .fa-slot input[type=submit]:hover{filter:brightness(1.07);transform:translateY(-1px)}
+#fyt-auth .fa-slot a{color:#1560FF;font-weight:600}
+#fyt-auth .fa-slot .slicewp-user-notice,#fyt-auth .fa-slot .slicewp-notice{border-radius:12px;padding:12px 14px;margin:0 0 18px;font-size:13.5px;background:#fdecec;color:#c62a2f;border:0}
+#fyt-auth .fa-slot .slicewp-user-notice.slicewp-success,#fyt-auth .fa-slot .slicewp-notice-success{background:#e8f6ee;color:#1a7f45}
+#fyt-auth .fa-slot .slicewp-user-notice *,#fyt-auth .fa-slot .slicewp-notice *{color:inherit}
+#fyt-auth .fa-links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px;font-size:13.5px;color:#5b6478}
+#fyt-auth .fa-links a{color:#1560FF;font-weight:600}#fyt-auth .fa-links a:hover{text-decoration:underline}
+#fyt-auth .fa-disc{text-align:center;font-size:12px;color:#5b6478;padding:30px 20px 34px}
+@media (max-width:900px){
+#fyt-auth .fa-nav{padding:0 20px;height:64px}#fyt-auth .fa-nav img{height:28px}
+#fyt-auth .fa-r{gap:8px}#fyt-auth .fa-r .fa-t{display:none}
+#fyt-auth .fa-btn{height:38px;padding:0 14px;font-size:13px}
+#fyt-auth .fa-wrap{padding:24px 20px 0;align-items:start}
+#fyt-auth h1{font-size:30px}
+#fyt-auth .fa-card{padding:28px 22px 26px;border-radius:22px;margin-top:20px}
+#fyt-auth .fa-card h2{font-size:20px}
+#fyt-auth .fa-glow{width:600px;height:600px;top:30%}
+}
+</style>
+<div id="fyt-auth">
+  <div class="fa-top">Clients are assigned demo accounts with simulated funds for trading purposes. All trading activity is carried out in a simulated environment. <a href="https://fundingyourtrades.com/faq/">Full details in FAQ section.</a></div>
+  <nav class="fa-nav"><a href="https://fundingyourtrades.com/" aria-label="Funding Your Trades home"><img src="/wp-content/react-home/wp-affiliate/fyt-aff-logo-white.png" alt="Funding Your Trades"></a>
+    <div class="fa-r"><a class="fa-t" id="fa-alt" href="https://fundingyourtrades.com/affiliate-reset-password/">Reset password</a><a class="fa-btn" href="https://fundingyourtrades.com/affiliate-registration/">Become an Affiliate</a></div></nav>
+  <main class="fa-wrap"><div class="fa-glow" aria-hidden="true"></div>
+    <div class="fa-in">
+      <div class="fa-k">FYT Affiliate Program</div>
+      <h1 id="fa-h">Partner <b>login.</b></h1>
+      <div class="fa-card">
+        <h2 id="fa-t">Welcome back</h2>
+        <p class="fa-s" id="fa-s">Log in to see your link, code, clicks and commission.</p>
+        <div class="fa-slot" id="fyt-auth-slot"></div>
+        <div class="fa-links" id="fa-links"><a href="https://fundingyourtrades.com/affiliate-reset-password/">Forgot password?</a><span>New here? <a href="https://fundingyourtrades.com/affiliate-registration/">Become an affiliate</a></span></div>
+      </div>
+    </div>
+  </main>
+  <p class="fa-disc">FundingYourTrades affiliate program. <a style="color:#5b6478;text-decoration:underline" href="https://fundingyourtrades.com/terms-of-services/">Affiliate Terms</a></p>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('fyt-auth');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+  var mode=(document.getElementById('fyt-auth-mount')||{}).getAttribute?document.getElementById('fyt-auth-mount').getAttribute('data-mode'):'login';
+  if(mode==='reset'){
+    document.getElementById('fa-h').innerHTML='New <b>password.</b>';
+    document.getElementById('fa-t').textContent='Reset password';
+    document.getElementById('fa-s').textContent='Reset the password for your affiliate account.';
+    var alt=document.getElementById('fa-alt');alt.textContent='Log in';alt.href='https://fundingyourtrades.com/affiliate-login/';
+    document.getElementById('fa-links').innerHTML='<a href="https://fundingyourtrades.com/affiliate-login/">Back to log in</a><span>New here? <a href="https://fundingyourtrades.com/affiliate-registration/">Become an affiliate</a></span>';
+  }
+  var src=document.querySelector('.fyt-auth-src'),slot=document.getElementById('fyt-auth-slot');
+  if(src){var inner=src.querySelector('.elementor-shortcode')||src.querySelector('.elementor-widget-container')||src;while(inner.firstChild)slot.appendChild(inner.firstChild);}
+})();
+</script>
