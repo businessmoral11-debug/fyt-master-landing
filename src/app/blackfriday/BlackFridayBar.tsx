@@ -5,10 +5,13 @@ import { BF_CODE } from "@/app/data/blackfriday";
 import { FLASH_OFF, useFlash } from "@/app/data/flash";
 import barHtml from "./topbar.html?raw";
 import flashHtml from "./flashbar.html?raw";
+import cmHtml from "./cmbar.html?raw";
+import { CM_CODE, CM_END, CM_ON } from "@/app/data/cybermonday";
 
 /** Top bar: the 24-hour flash bar while this visitor's flash runs, the Black Friday bar otherwise. */
 export function BlackFridayBar(props: { compact?: boolean }) {
   const f = useFlash();
+  if (CM_ON) return <CmBar key="cm" />;
   return f.on ? <FlashTopBar key="flash" end={f.end} /> : <BfBar key="bf" {...props} />;
 }
 
@@ -55,6 +58,28 @@ function BfBar(_props: { compact?: boolean }) {
       ctaUrl: "#challenge",
       whenEnded: "message",
     };
+    if (js) {
+      try { new Function(js)(); } catch { /* bar stays static if the script fails */ }
+    }
+  }, []);
+  return <div ref={host} style={{ width: "100%" }} />;
+}
+
+/** Cyber Monday bar (same file the WordPress pages use). */
+function CmBar() {
+  const host = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = host.current;
+    if (!el || el.dataset.ready) return;
+    el.dataset.ready = "1";
+    (window as unknown as { FYT_CM_CONFIG?: Record<string, unknown> }).FYT_CM_CONFIG = {
+      stickyMode: "none", endDate: CM_END, couponCode: CM_CODE, ctaUrl: "#challenge", whenEnded: "hide",
+      copy: { today: "Live now" },
+    };
+    const at = cmHtml.lastIndexOf("<script>");
+    const stop = cmHtml.lastIndexOf("</script>");
+    const js = at >= 0 && stop > at ? cmHtml.slice(at + 8, stop) : "";
+    el.innerHTML = at >= 0 ? cmHtml.slice(0, at) : cmHtml;
     if (js) {
       try { new Function(js)(); } catch { /* bar stays static if the script fails */ }
     }

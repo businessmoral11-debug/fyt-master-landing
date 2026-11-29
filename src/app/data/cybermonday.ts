@@ -1,0 +1,85 @@
+import { useEffect, useState } from "react";
+
+/**
+ * Cyber Monday (code CYBERMONDAY): 55% off everything + Buy 1 Get 3 Instantly (1 purchased + 2 free).
+ * Buy 2 / Buy 3 / Buy 4 bundles are not offered while it runs. Applied automatically at checkout.
+ * Keeps: 6% cashback, free first payout on demand (purchased accounts), Instant Prime one-time payment.
+ * No free drawdown reset.
+ *
+ * CM_MODE
+ *  "off"      nobody sees it
+ *  "preview"  only a browser that opened the site once with ?cm=1 (?cm=off turns it off again)
+ *  "live"     everyone between CM_START and CM_END (preview browsers see it any time before CM_END)
+ */
+export const CM_MODE: "off" | "preview" | "live" = "preview";
+export const CM_CODE = "CYBERMONDAY";
+export const CM_OFF = 55;
+/** PLACEHOLDERS until the team confirms the times. */
+export const CM_START = "2026-11-30T12:00:00+05:30";
+export const CM_END = "2026-12-01T10:29:00+05:30";
+/** Length used by the drain bar. */
+export const CM_HOURS = 24;
+/** Daily 100K giveaway during Cyber Monday: not confirmed yet. */
+export const CM_GIVEAWAY = false;
+/** Landing section layout: "a" centered, "b" two columns. ?cmv=a / ?cmv=b switches it in preview. */
+export const CM_LAYOUT_DEFAULT: "a" | "b" = "a";
+
+export const CM_TIERS = [{ buy: 1, off: CM_OFF, get: 3 }];
+
+const PREVIEW_KEY = "fyt_cm_preview";
+
+function readPreview(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get("cm") === "1") window.localStorage.setItem(PREVIEW_KEY, "1");
+    if (sp.get("cm") === "off") window.localStorage.removeItem(PREVIEW_KEY);
+    const v = sp.get("cmv");
+    if (v === "a" || v === "b") window.localStorage.setItem("fyt_cm_layout", v);
+    return window.localStorage.getItem(PREVIEW_KEY) === "1";
+  } catch {
+    return new URLSearchParams(window.location.search).get("cm") === "1";
+  }
+}
+
+function computeOn(): boolean {
+  if (CM_MODE === "off" || typeof window === "undefined") return false;
+  const now = Date.now();
+  const end = new Date(CM_END).getTime();
+  if (now >= end) return false;
+  if (readPreview()) return true;
+  return CM_MODE === "live" && now >= new Date(CM_START).getTime();
+}
+
+/** Decided once per page load (prices, codes and links read it while the page is built). */
+export const CM_ON: boolean = computeOn();
+
+export function cmLayout(): "a" | "b" {
+  try {
+    const v = window.localStorage.getItem("fyt_cm_layout");
+    if (v === "a" || v === "b") return v;
+  } catch { /* storage blocked */ }
+  return CM_LAYOUT_DEFAULT;
+}
+
+export interface CmClock { on: boolean; left: number; hh: string; mm: string; ss: string; share: number }
+
+/** Live countdown to CM_END. */
+export function useCm(): CmClock {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!CM_ON) return;
+    const t = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(t);
+  }, []);
+  const left = CM_ON ? Math.max(0, new Date(CM_END).getTime() - now) : 0;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return {
+    on: left > 0,
+    left,
+    hh: pad(Math.floor(left / 3600e3)),
+    mm: pad(Math.floor(left / 60e3) % 60),
+    ss: pad(Math.floor(left / 1e3) % 60),
+    share: Math.min(1, left / (CM_HOURS * 3600e3)),
+  };
+}

@@ -19,6 +19,7 @@ import { HERO_ORBIT_LABELS, HERO_ORBIT_RINGS, MOBILE_ORBIT_LABELS, MOBILE_LABEL_
 import { HERO_STAGE_WIDTH, heroStageScale, heroLabelScale } from "@/app/motion/heroResponsive";
 import { heroSweepCss } from "@/app/motion/heroSweep";
 import { HERO_CONTENT, KEY_METRICS, NAV_LINKS, FOOTER_COLUMNS, FOOTER_LINKS, FAQ_ITEMS } from "@/app/data/liveSiteContent";
+import { CM_ON, CM_OFF } from "@/app/data/cybermonday";
 import { PROMO_BENEFITS, PROMO_CODE, PROMO_DEAL_LINE, PROMO_DEAL_SHORT, PROMO_DEADLINE, formatHoursLeft } from "@/app/data/promoBanner";
 import { HalloweenPromoBar } from "@/app/HalloweenPromoBar";
 import { DiwaliPromoBar } from "@/app/diwali/DiwaliPromoBar";
@@ -610,7 +611,7 @@ function PromoCountdownPill({ compact = false, pulse, deadline = PROMO_DEADLINE,
 
 /** Lowest starting price across the three models (Prime, MatchTrader, smallest size) with today's offer. */
 function heroFromPrice(flash = false): number {
-  const off = isHalloweenLive() ? HALLOWEEN_OFF : isDiwaliLive() ? DIWALI_OFF : flash ? FLASH_OFF / 100 : 0.5;
+  const off = isHalloweenLive() ? HALLOWEEN_OFF : isDiwaliLive() ? DIWALI_OFF : CM_ON ? CM_OFF / 100 : flash ? FLASH_OFF / 100 : 0.5;
   const prices = (Object.keys(STEP_SIZES) as StepId[]).map((st) => getEntry(st, "prime", "match-trader", STEP_SIZES[st][0])?.priceOld ?? Infinity);
   return Math.round(Math.min(...prices) * (1 - off));
 }

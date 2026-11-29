@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useBfTiers } from "@/app/data/flash";
 import { ensureBfAssets } from "./bfStyles";
+import { CM_GIVEAWAY, CM_ON } from "@/app/data/cybermonday";
 
 const usd = (n: number) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
@@ -16,7 +17,7 @@ export function BlackFridaySummary({ sizeLabel, qty, onQty, unitList }: { sizeLa
   const each = Math.round(((unitList * t.buy * (1 - t.off / 100)) / t.get) * 100) / 100;
   return (
     <div className="fyt-bf fyt-bf-sum">
-      <div className="fyt-bf-sum-q">How many accounts do you want?<span>Tap to change</span></div>
+      {!CM_ON && <><div className="fyt-bf-sum-q">How many accounts do you want?<span>Tap to change</span></div>
       <div className="fyt-bf-sum-tiles fyt-bf-two" role="radiogroup" aria-label="Black Friday deal">
         {BF_TIERS.map((x) => (
           <button key={x.buy} type="button" role="radio" aria-checked={x.buy === t.buy} className={`fyt-bf-sum-t${x.buy === t.buy ? " on" : ""}`} onClick={() => onQty(x.buy)}>
@@ -26,7 +27,7 @@ export function BlackFridaySummary({ sizeLabel, qty, onQty, unitList }: { sizeLa
             <em>{x.off}% off</em>
           </button>
         ))}
-      </div>
+      </div></>}
       <div className="fyt-bf-sum-res" aria-live="polite">
         <div className="fyt-bf-sum-txt">
           <div className="fyt-bf-sum-h">You get <b>{t.get}</b><small>&times; {sizeLabel} accounts</small></div>
@@ -37,7 +38,7 @@ export function BlackFridaySummary({ sizeLabel, qty, onQty, unitList }: { sizeLa
         </div>
         <div className="fyt-bf-sum-each"><b>{usd(each)}</b>per account</div>
       </div>
-      <div className="fyt-bf-sum-give"><b>{t.buy} {t.buy === 1 ? "entry" : "entries"}</b> in today's 100K funded account giveaway</div>
+      {(!CM_ON || CM_GIVEAWAY) && <div className="fyt-bf-sum-give"><b>{t.buy} {t.buy === 1 ? "entry" : "entries"}</b> in today's 100K funded account giveaway</div>}
     </div>
   );
 }

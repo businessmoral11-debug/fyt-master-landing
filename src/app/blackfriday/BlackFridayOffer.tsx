@@ -3,10 +3,13 @@ import { BF_CODE, BF_LANDING_TIERS as BF_TIERS } from "@/app/data/blackfriday";
 import { ensureBfAssets } from "./bfStyles";
 import { useFlash } from "@/app/data/flash";
 import { FlashOffer } from "./FlashSale";
+import { CyberMondayOffer } from "./CyberMondayOffer";
+import { CM_ON } from "@/app/data/cybermonday";
 
 /** Black Friday offer block at the top of the pricing section: giant 50%, then the Buy 1 to Buy 4 staircase. */
 export function BlackFridayOffer() {
   const flash = useFlash().on;
+  if (CM_ON) return <CyberMondayOffer />;
   return flash ? <FlashOffer /> : <BlackFridayBlock />;
 }
 

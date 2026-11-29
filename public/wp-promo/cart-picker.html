@@ -528,6 +528,18 @@
                 return FLASH_MODE === "preview" && localStorage.getItem("fyt_flash_preview") === "1";
             } catch (e) { return false; }
         }
+        // Cyber Monday (CYBERMONDAY): 55% off + Buy 1 Get 3 Instantly. Same mode and times as the promo bar.
+        // CM_MODE: 'off' | 'preview' (browsers that opened any page with ?cm=1) | 'live' (everyone between CM_START and CM_END).
+        const CM_MODE = "preview", CM_START = new Date("2026-11-30T12:00:00+05:30").getTime(), CM_END = new Date("2026-12-01T10:29:00+05:30").getTime();
+        function fytCmOn() {
+            try {
+                const n = Date.now();
+                if (CM_MODE === "off" || n >= CM_END) return false;
+                if (/[?&]cm=1(&|$)/.test(location.search)) localStorage.setItem("fyt_cm_preview", "1");
+                if (window.FYT_CM || localStorage.getItem("fyt_cm_preview") === "1") return true;
+                return CM_MODE === "live" && n >= CM_START;
+            } catch (e) { return false; }
+        }
         function data() {
             const r = PLANS[S.product]?.[S.platform]?.[realType()]?.[S.amount] || null;
             if (!r) return null;
@@ -549,7 +561,8 @@
                 // 27 Nov: list price cut, 50K -5, 100K and 200K -10.
                 const bump = S.amount <= 5000 ? 10 : S.amount <= 10000 ? 14 : S.amount <= 25000 ? 20 : S.amount <= 50000 ? 15 : 10;
                 // Flash sale ("Black Friday Upgraded"): 60% off for everyone until 28 Nov 2026, 4:00 PM IST.
-                const flash = fytFlashOn();
+                const cm = fytCmOn();
+                const flash = !cm && fytFlashOn();
                 // 1-Step Prime 10K MatchTrader was listed at $104 by mistake; its base is $114 like Classic.
                 const base = (r.priceOld === 104 && S.amount === 10000) ? 114 : r.priceOld;
                 // 27 Nov evening: 200K challenges -7; 1-Step Prime and Instant Prime 100K -5.
@@ -561,6 +574,13 @@
                     : rt === "INSTANT" ? 997.5
                     : rt === "INSTANT-PLUS" ? 912.5 : 0;
                 const list = set100 || (base + bump - cut);
+                if (cm) return Object.assign({}, r, {
+                    code: "CYBERMONDAY",
+                    url: (r.url || "") + (r.url ? "&coupon=CYBERMONDAY" : ""),
+                    priceOld: list,
+                    priceNew: Math.round(list * 0.45 * 100) / 100,
+                    coupon: "Cyber Monday: 55% off + Buy 1 Get 3 Instantly"
+                });
                 return Object.assign({}, r, {
                     code: "BLACKFRIDAY",
                     url: (r.url || "") + (r.url ? "&coupon=BLACKFRIDAY" : ""),

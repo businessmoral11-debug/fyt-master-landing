@@ -16,6 +16,7 @@ import { GiftLine } from "@/app/diwali/GiftStrip";
 import { BlackFridayOffer } from "@/app/blackfriday/BlackFridayOffer";
 import { BlackFridaySummary } from "@/app/blackfriday/BlackFridaySummary";
 import { useBfTiers, useFlash } from "@/app/data/flash";
+import { CM_ON } from "@/app/data/cybermonday";
 import { HALLOWEEN_CODE, HALLOWEEN_END, HALLOWEEN_OFF, TREATS, TREAT_PICKS, halloweenStage, isHalloweenLive, withHalloween, type TreatId } from "@/app/data/halloween";
 
 const STEPS: StepId[] = ["1-Step", "2-Step", "Instant"];
@@ -34,7 +35,9 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 type OfferId = "launch" | "welcome" | "halloween" | "diwali";
 const OFFERS: Record<OfferId, { off: number; code: string; title: string; extras: string[]; who: string }> = {
-  launch: { off: 0.5, code: PROMO_CODE, title: "50% OFF", extras: ["+ 1 free account instantly", "+ daily 100K giveaway entry"], who: "Black Friday · +1 free account" },
+  launch: CM_ON
+    ? { off: 0.55, code: PROMO_CODE, title: "55% OFF", extras: ["+ 2 free accounts instantly", "+ 6% cashback"], who: "Cyber Monday · Buy 1 Get 3" }
+    : { off: 0.5, code: PROMO_CODE, title: "50% OFF", extras: ["+ 1 free account instantly", "+ daily 100K giveaway entry"], who: "Black Friday · +1 free account" },
   welcome: { off: 0.45, code: ALT_PROMO_CODE, title: "45% OFF", extras: ["+ 1 free account instantly", "+ 5% instant cashback"], who: "Welcome gift" },
   halloween: { off: HALLOWEEN_OFF, code: HALLOWEEN_CODE, title: "45% OFF", extras: ["+ 1 free account instantly", "+ any 2 treats"], who: "Haunted Vault" },
   diwali: { off: DIWALI_OFF, code: DIWALI_CODE, title: "45% OFF", extras: ["+ bonus accounts instantly"], who: "Diwali Special" },

@@ -1,3 +1,5 @@
+import { CM_ON } from "@/app/data/cybermonday";
+
 
 export type PromoItemKind = "code" | "plain" | "crypto" | "live";
 
@@ -10,26 +12,25 @@ export interface PromoItem {
 }
 
 /** Top-banner benefit lines (deal line is separate so mobile can stack cleanly). */
-export const PROMO_BENEFITS = [
-  "Buy 4 Get 10 Accounts",
-  "Daily 100K Funded Giveaway",
-] as const;
+export const PROMO_BENEFITS: readonly string[] = CM_ON
+  ? ["Buy 1 Get 3 Accounts Instantly", "6% Cashback"]
+  : ["Buy 4 Get 10 Accounts", "Daily 100K Funded Giveaway"];
 
 /** Deal line shown after benefits on the top banner. */
-export const PROMO_DEAL_LINE = "Black Friday: 50% off + 1 Free Account";
+export const PROMO_DEAL_LINE = CM_ON ? "Cyber Monday: 55% off + 2 Free Accounts" : "Black Friday: 50% off + 1 Free Account";
 
 /** Short deal (no "Dashboard Launch Offer:" label) for the phone banner and floating button. */
-export const PROMO_DEAL_SHORT = "50% off + 1 Free Account";
+export const PROMO_DEAL_SHORT = CM_ON ? "55% off + 2 Free Accounts" : "50% off + 1 Free Account";
 
 /** Offer card next to the pricing table: one big headline plus two short extras. */
-export const PROMO_CARD_HEADLINE = "50% off";
-export const PROMO_CARD_EXTRAS = ["1 Free Account Instantly", "Daily 100K Giveaway"] as const;
+export const PROMO_CARD_HEADLINE = CM_ON ? "55% off" : "50% off";
+export const PROMO_CARD_EXTRAS: readonly string[] = CM_ON ? ["2 Free Accounts Instantly", "6% Cashback"] : ["1 Free Account Instantly", "Daily 100K Giveaway"];
 
 /** Full banner copy order: deal first, then benefits. */
-export const PROMO_BANNER_ITEMS = [PROMO_DEAL_LINE, ...PROMO_BENEFITS] as const;
+export const PROMO_BANNER_ITEMS = [PROMO_DEAL_LINE, ...PROMO_BENEFITS];
 
 /** Promo code shown in the top-banner CODE pill (also used at checkout). */
-export const PROMO_CODE = "BLACKFRIDAY";
+export const PROMO_CODE = CM_ON ? "CYBERMONDAY" : "BLACKFRIDAY";
 
 /** Alternate welcome offer shown on the pricing card (manual code entry). */
 export const ALT_PROMO_LABEL = "For new traders";
@@ -38,7 +39,9 @@ export const ALT_PROMO_CODE = "WELCOME45";
 
 /** Kept for pricing-panel badge / coupon references. */
 export const PROMO_ITEMS: PromoItem[] = [
-  { kind: "code", label: "Black Friday", text: "50% off + 1 Free Account + Daily 100K Funded Giveaway", code: PROMO_CODE },
+  CM_ON
+    ? { kind: "code", label: "Cyber Monday", text: "55% off + Buy 1 Get 3 Accounts Instantly", code: PROMO_CODE }
+    : { kind: "code", label: "Black Friday", text: "50% off + 1 Free Account + Daily 100K Funded Giveaway", code: PROMO_CODE },
 ];
 
 /** BOGO35 offer (live since 16 Nov 9:45 AM IST, coupon has no end). Front-end countdown: 100 hours from 16 Nov 4:20 PM IST. */

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { BF_TIERS, type BfTier } from "@/app/data/blackfriday";
+import { CM_ON, CM_TIERS } from "@/app/data/cybermonday";
 
 /**
  * Black Friday flash sale ("Black Friday Upgraded"): 60% off every account and every bundle, for everyone,
@@ -112,5 +113,6 @@ export function useFlash(): Flash {
 /** Bundles for this visitor right now: all 60% during the flash, the normal Black Friday tiers after. */
 export function useBfTiers(): BfTier[] {
   const f = useFlash();
+  if (CM_ON) return CM_TIERS;
   return f.on ? BF_TIERS.map((t) => ({ ...t, off: FLASH_OFF })) : BF_TIERS;
 }

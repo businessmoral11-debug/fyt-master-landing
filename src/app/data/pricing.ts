@@ -1,3 +1,4 @@
+import { CM_ON } from "@/app/data/cybermonday";
 
 export type StepId = "1-Step" | "2-Step" | "Instant";
 export type PlanId = "classic" | "prime" | "plus";
@@ -36,7 +37,7 @@ interface Row {
 type PlatformTable = Record<PlatformId, Record<number, PricingEntry>>;
 
 /** Display sale price: 50% off the list price (BLACKFRIDAY). */
-export const SALE_DISCOUNT_FRACTION = 0.5;
+export const SALE_DISCOUNT_FRACTION = CM_ON ? 0.55 : 0.5;
 
 /** Black Friday list-price rise, added on top of the base prices in the rows below. */
 export function priceBump(size: number): number {
@@ -171,7 +172,7 @@ export function getEntry(step: StepId, plan: PlanId, platform: PlatformId, size:
 // Instant Prime SKUs use plain add-to-cart (checkout-link is unreliable for those products).
 const CHECKOUT_LINK_BASE = "https://fundingyourtrades.com/checkout-link/?products=";
 const CHECKOUT_ADD_TO_CART_BASE = "https://fundingyourtrades.com/checkout/?add-to-cart=";
-export const CHECKOUT_COUPON_CODE = "BLACKFRIDAY";
+export const CHECKOUT_COUPON_CODE = CM_ON ? "CYBERMONDAY" : "BLACKFRIDAY";
 
 const INSTANT_PRIME_PRODUCT_IDS = new Set<number>([
   22214, 22213, 22212, 22211, 22210,
