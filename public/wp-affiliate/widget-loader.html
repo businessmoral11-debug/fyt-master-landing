@@ -1,0 +1,25 @@
+<!-- FYT affiliate page loader (Elementor HTML widget on page 22359). The design lives in
+     /wp-content/react-home/wp-affiliate/affiliate-page.html (landing repo, public/wp-affiliate/).
+     The SliceWP shortcode widget (CSS class fyt-aff-src) sits ABOVE this widget and stays hidden;
+     if the design cannot load, the plain SliceWP form is shown instead. -->
+<style>body{background:#030508}#fyt-aff-mount{min-height:100vh;background:#030508}</style>
+<div id="fyt-aff-mount"></div>
+<script>
+(function(){
+  var mount=document.getElementById('fyt-aff-mount');
+  function fallback(){
+    mount.style.minHeight='0';
+    var s=document.querySelectorAll('.fyt-aff-src');
+    for(var i=0;i<s.length;i++){s[i].classList.remove('fyt-aff-src');s[i].style.padding='120px 20px 80px';s[i].style.maxWidth='720px';s[i].style.margin='0 auto';}
+  }
+  fetch('/wp-content/react-home/wp-affiliate/affiliate-page.html?v=1',{credentials:'same-origin'})
+    .then(function(r){if(!r.ok)throw 0;return r.text();})
+    .then(function(html){
+      mount.innerHTML=html;
+      var old=mount.querySelectorAll('script');
+      for(var i=0;i<old.length;i++){var n=document.createElement('script');n.text=old[i].text;old[i].parentNode.replaceChild(n,old[i]);}
+      mount.style.minHeight='0';
+    })
+    .catch(fallback);
+})();
+</script>

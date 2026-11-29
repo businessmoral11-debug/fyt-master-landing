@@ -1,0 +1,724 @@
+<!-- FYT Affiliate page, concept B "The Link" (NEW DESIGNER). Paste into ONE Elementor HTML widget.
+     Pair with a Shortcode widget on the same page (CSS class fyt-aff-src):
+     [slicewp_affiliate_registration redirect_url="https://fundingyourtrades.com/affiliate-account/"]
+     Images load from /wp-content/react-home/wp-affiliate/ (see README-INSTALL.md). Built by Byte from handoff-B/src/index.html. -->
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/wp-content/react-home/wp-affiliate/fyt-aff-unbounded-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/wp-content/react-home/wp-affiliate/fyt-aff-inter-latin.woff2">
+<style id="fyt-aff-css">
+@font-face{font-family:'FYT Aff Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/wp-content/react-home/wp-affiliate/fyt-aff-inter-latin-ext.woff2) format('woff2'),url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'FYT Aff Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/wp-content/react-home/wp-affiliate/fyt-aff-inter-latin.woff2) format('woff2'),url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'FYT Aff Unbounded';font-style:normal;font-weight:500 900;font-display:swap;src:url(/wp-content/react-home/wp-affiliate/fyt-aff-unbounded-latin-ext.woff2) format('woff2'),url(https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwtcZfrxE.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'FYT Aff Unbounded';font-style:normal;font-weight:500 900;font-display:swap;src:url(/wp-content/react-home/wp-affiliate/fyt-aff-unbounded-latin.woff2) format('woff2'),url(https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwu8Zf.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* F6 theme-leak resets (specificity 1,0,1 beats p{}, .elementor p{}, .elementor-kit-N p{}) */
+#fyt-aff nav{background:none;padding:0;border:0}
+#fyt-aff p,#fyt-aff li,#fyt-aff label{color:inherit;line-height:inherit;margin:0;font-weight:inherit}
+#fyt-aff label{display:block}
+
+#fyt-aff{--g:linear-gradient(90deg,#1560FF 0%,#4F93FE 45%,#A8E8FF 100%);--b1:#1560FF;--b2:#4F93FE;--b3:#A8E8FF;--mut:rgba(255,255,255,.6);--line:rgba(255,255,255,.1);--pad:80px}
+#fyt-aff,#fyt-aff *{box-sizing:border-box;margin:0;padding:0}
+#fyt-aff,#fyt-aff{overflow-x:clip}
+#fyt-aff{background:#000;color:#fff;font-family:'FYT Aff Inter',system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+#fyt-aff .fyt-aff-U{font-family:'FYT Aff Unbounded','FYT Aff Inter',sans-serif;text-transform:uppercase;letter-spacing:-.03em;line-height:1.08}
+#fyt-aff .fyt-aff-grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding:.05em .02em .16em;line-height:1.12;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#fyt-aff .fyt-aff-wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+#fyt-aff .fyt-aff-demo{font-size:12px;text-align:center;color:rgba(255,255,255,.5);padding:9px 16px;border-bottom:1px solid var(--line)}
+#fyt-aff nav{position:relative;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:88px}
+#fyt-aff nav .fyt-aff-l{display:flex;gap:30px;font-size:14px;color:var(--mut)}
+#fyt-aff nav .fyt-aff-l span.fyt-aff-on{color:#fff}
+#fyt-aff nav img{height:40px}
+#fyt-aff nav .fyt-aff-r{justify-self:end;display:flex;gap:22px;align-items:center;font-size:14px;color:var(--mut)}
+#fyt-aff .fyt-aff-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:60px;padding:0 34px;border-radius:999px;font:600 16px 'FYT Aff Inter';color:#000;background:#fff;text-decoration:none;border:0;box-shadow:0 0 0 6px rgba(255,255,255,.06),0 18px 60px -10px rgba(79,147,254,.7)}
+#fyt-aff .fyt-aff-btn.fyt-aff-g{color:#fff;background:var(--g);box-shadow:0 0 0 6px rgba(21,96,255,.14),0 18px 60px -10px rgba(21,96,255,.8),inset 0 1px 0 rgba(255,255,255,.4)}
+#fyt-aff .fyt-aff-btn.fyt-aff-sm{height:42px;padding:0 20px;font-size:14px;box-shadow:none}
+#fyt-aff .fyt-aff-btn.fyt-aff-o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+#fyt-aff .fyt-aff-hero{position:relative;text-align:center;overflow:hidden;padding-bottom:70px}
+#fyt-aff .fyt-aff-hero .fyt-aff-glow{position:absolute;left:50%;top:560px;width:1200px;height:500px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(21,96,255,.45),transparent);filter:blur(40px)}
+#fyt-aff .fyt-aff-pill{display:inline-flex;gap:10px;align-items:center;padding:9px 18px;border-radius:999px;font:600 12.5px 'FYT Aff Inter';letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#dfe9ff}
+#fyt-aff .fyt-aff-pill i{width:7px;height:7px;border-radius:50%;background:#A8E8FF;box-shadow:0 0 12px #A8E8FF}
+#fyt-aff .fyt-aff-h-top{position:relative;z-index:3;font-size:96px;font-weight:800;margin-top:34px;white-space:nowrap}
+#fyt-aff .fyt-aff-h-art{position:relative;z-index:1;display:block;width:1080px;margin:-64px auto -150px;-webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent)}
+#fyt-aff .fyt-aff-h-bot{position:relative;z-index:3;font-size:50px;font-weight:800;display:inline-block;padding:18px 34px;border-radius:999px;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.6) 70%,transparent)}
+#fyt-aff .fyt-aff-h-bot .fyt-aff-sm{display:block;font-size:40px;letter-spacing:-.01em;margin-top:12px;color:#fff;-webkit-text-fill-color:#fff}
+#fyt-aff .fyt-aff-hero .fyt-aff-sub{position:relative;z-index:3;max-width:640px;margin:22px auto 0;order:3;color:var(--mut);font-size:19px}
+#fyt-aff .fyt-aff-ctas{position:relative;z-index:3;display:flex;gap:14px;justify-content:center;margin-top:28px}
+#fyt-aff .fyt-aff-micro{position:relative;z-index:3;margin-top:18px;font-size:14px;color:var(--mut)}
+#fyt-aff .fyt-aff-micro b{color:#fff;font-weight:600}
+#fyt-aff .fyt-aff-mq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0;background:#030508}
+#fyt-aff .fyt-aff-mq div{display:inline-flex;gap:46px;font:700 22px 'FYT Aff Unbounded';text-transform:uppercase;letter-spacing:-.01em;color:#fff}
+#fyt-aff .fyt-aff-mq span.fyt-aff-s{color:#4F93FE}
+#fyt-aff .fyt-aff-poster{background:#fff;color:#000;padding:110px 0 100px;overflow:hidden}
+#fyt-aff .fyt-aff-pg{display:grid;grid-template-columns:560px 1fr;gap:40px;align-items:center}
+#fyt-aff .fyt-aff-chain-w{position:relative;display:block;width:720px;margin-right:-60px}
+#fyt-aff .fyt-aff-chain{width:100%;display:block;mix-blend-mode:multiply}
+#fyt-aff .fyt-aff-k2{display:block;font:700 12px 'FYT Aff Inter';letter-spacing:.14em;text-transform:uppercase;color:#1560FF;margin-bottom:22px}
+#fyt-aff .fyt-aff-p30{font:900 350px/.74 'FYT Aff Unbounded';letter-spacing:-.075em;margin-left:-14px;background:linear-gradient(90deg,#000 0%,#000 55%,#1560FF 100%);-webkit-background-clip:text;color:transparent}
+#fyt-aff .fyt-aff-p30 small{font-size:.4em;letter-spacing:-.04em}
+#fyt-aff .fyt-aff-pr h2{font:800 64px/1.08 'FYT Aff Unbounded';text-transform:uppercase;letter-spacing:-.03em;margin-bottom:26px;padding-bottom:.06em}
+#fyt-aff .fyt-aff-pr p{font-size:19px;color:#3d4556;max-width:470px}
+#fyt-aff .fyt-aff-facts{margin-top:90px;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #000}
+#fyt-aff .fyt-aff-fact{padding:30px 30px 34px 0;border-bottom:1px solid #dfe3ea}
+#fyt-aff .fyt-aff-fact:nth-child(3n+2),#fyt-aff .fyt-aff-fact:nth-child(3n){padding-left:30px;border-left:1px solid #dfe3ea}
+#fyt-aff .fyt-aff-ic3{width:84px;height:84px;display:block;margin:-6px 0 6px -10px;mix-blend-mode:multiply}
+#fyt-aff .fyt-aff-fact .fyt-aff-k{font:700 12px 'FYT Aff Inter';letter-spacing:.14em;text-transform:uppercase;color:#1560FF}
+#fyt-aff .fyt-aff-fact h3{font:700 26px/1.1 'FYT Aff Unbounded';letter-spacing:-.02em;margin:14px 0 10px}
+#fyt-aff .fyt-aff-fact p{font-size:15.5px;color:#4a5265}
+#fyt-aff .fyt-aff-steps{padding:130px 0 120px;position:relative;overflow-x:clip;overflow-y:visible}
+#fyt-aff .fyt-aff-sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:80px}
+#fyt-aff .fyt-aff-sh h2{font-size:78px;font-weight:800;line-height:1.08;padding-bottom:.1em;overflow:visible}
+#fyt-aff .fyt-aff-sh p{max-width:380px;color:var(--mut)}
+#fyt-aff .fyt-aff-trio{display:block;width:1280px;margin:-36px auto -40px;-webkit-mask-image:linear-gradient(#000 72%,transparent)}
+#fyt-aff .fyt-aff-rail{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;text-align:center}
+#fyt-aff .fyt-aff-st p{margin:0 auto}
+#fyt-aff .fyt-aff-node{margin:0 auto}
+#fyt-aff .fyt-aff-rail:before{content:"";position:absolute;left:0;right:0;top:34px;height:2px;background:linear-gradient(90deg,#1560FF,#4F93FE 45%,#A8E8FF);box-shadow:0 0 18px rgba(79,147,254,.8)}
+#fyt-aff .fyt-aff-node{width:70px;height:70px;border-radius:50%;background:#000;box-shadow:inset 0 0 0 2px #4F93FE,0 0 40px rgba(79,147,254,.6);display:grid;place-items:center;font:700 20px 'FYT Aff Unbounded';position:relative}
+#fyt-aff .fyt-aff-st h3{font:800 34px/1 'FYT Aff Unbounded';text-transform:uppercase;letter-spacing:-.03em;margin:40px 0 14px}
+#fyt-aff .fyt-aff-st p{color:var(--mut);max-width:340px}
+#fyt-aff .fyt-aff-code{display:inline-flex;margin-top:20px;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(168,232,255,.35);font:700 16px 'FYT Aff Unbounded';letter-spacing:.06em}
+#fyt-aff .fyt-aff-code em{font:500 12px 'FYT Aff Inter';font-style:normal;color:var(--b3);letter-spacing:0}
+#fyt-aff .fyt-aff-calc{padding:30px 0 140px;text-align:center;position:relative}
+#fyt-aff .fyt-aff-calc .fyt-aff-box{position:relative;border-radius:40px;padding:70px 90px 54px;background:radial-gradient(120% 90% at 50% 0%,rgba(21,96,255,.28),rgba(255,255,255,.02) 60%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+#fyt-aff .fyt-aff-pie{display:block;width:360px;margin:-200px auto -40px;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent)}
+#fyt-aff .fyt-aff-calc{padding-top:140px!important}
+#fyt-aff .fyt-aff-tag{display:inline-block;padding:7px 14px;border-radius:999px;font:700 12px 'FYT Aff Inter';letter-spacing:.14em;text-transform:uppercase;color:#000;background:#A8E8FF}
+#fyt-aff .fyt-aff-calc h2{font-size:50px;font-weight:800;margin:24px 0 8px;line-height:1.08;padding-bottom:.08em}
+#fyt-aff .fyt-aff-calc .fyt-aff-k{color:var(--mut);margin-top:40px}
+#fyt-aff .fyt-aff-calc .fyt-aff-v{font:800 150px/1.05 'FYT Aff Unbounded';letter-spacing:-.06em;margin:12px 0 6px;padding-bottom:.08em}
+#fyt-aff .fyt-aff-calc .fyt-aff-y{color:var(--mut);font-size:18px}
+#fyt-aff .fyt-aff-calc .fyt-aff-y b{color:#fff}
+#fyt-aff .fyt-aff-sls{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin:54px 0 40px;text-align:left}
+#fyt-aff .fyt-aff-sl label{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-bottom:16px}
+#fyt-aff .fyt-aff-sl label b{color:#fff;font:700 20px 'FYT Aff Unbounded'}
+#fyt-aff input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:9px;background:linear-gradient(90deg,#1560FF,#A8E8FF) 0/var(--p,50%) 100% no-repeat,rgba(255,255,255,.12)}
+#fyt-aff input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 0 0 7px rgba(79,147,254,.28)}
+#fyt-aff .fyt-aff-calc .fyt-aff-note{font-size:13px;color:rgba(255,255,255,.48);max-width:820px;margin:0 auto;border-top:1px solid var(--line);padding-top:22px}
+#fyt-aff .fyt-aff-proof{padding:0 0 120px}
+#fyt-aff .fyt-aff-phd{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px}
+#fyt-aff .fyt-aff-phd h2{font-size:44px;font-weight:800;line-height:1.08;padding-bottom:.06em}
+#fyt-aff .fyt-aff-phd p{color:var(--mut);max-width:340px}
+#fyt-aff .fyt-aff-proofg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+#fyt-aff .fyt-aff-pc{position:relative;border-radius:28px;padding:32px;overflow:hidden;min-height:250px;display:flex;flex-direction:column}
+#fyt-aff .fyt-aff-pc.fyt-aff-rate,#fyt-aff .fyt-aff-pc.fyt-aff-trd{background:radial-gradient(120% 100% at 100% 0%,rgba(21,96,255,.55),rgba(5,7,13,1) 60%);color:#fff;box-shadow:inset 0 0 0 1px rgba(168,232,255,.25),0 30px 60px -30px rgba(21,96,255,.6)}
+#fyt-aff .fyt-aff-pc.fyt-aff-rate:after,#fyt-aff .fyt-aff-pc.fyt-aff-trd:after{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(168,232,255,.7),transparent)}
+#fyt-aff .fyt-aff-pk{font:600 12px 'FYT Aff Inter';letter-spacing:.12em;text-transform:uppercase;color:#A8E8FF}
+#fyt-aff .fyt-aff-big4{font:800 72px/1.08 'FYT Aff Unbounded';white-space:nowrap;letter-spacing:-.05em;margin-top:22px;padding-bottom:.12em;background:linear-gradient(90deg,#fff,#A8E8FF);-webkit-background-clip:text;color:transparent}
+#fyt-aff .fyt-aff-big4 small{font-size:.3em;letter-spacing:0;-webkit-text-fill-color:rgba(255,255,255,.5)}
+#fyt-aff .fyt-aff-big4 .fyt-aff-pl{-webkit-text-fill-color:#4F93FE}
+#fyt-aff .fyt-aff-pc p{margin-top:auto;padding-top:14px;font-size:15px;color:rgba(255,255,255,.65)}
+#fyt-aff .fyt-aff-pc.fyt-aff-quote{background:radial-gradient(120% 100% at 0% 0%,rgba(21,96,255,.4),rgba(5,7,13,1) 62%);color:#fff;box-shadow:inset 0 0 0 1px rgba(168,232,255,.25),0 30px 60px -30px rgba(21,96,255,.6);border:0}
+#fyt-aff .fyt-aff-qm{font:800 120px/0.7 'FYT Aff Unbounded';color:#1560FF;opacity:.9;height:60px}
+#fyt-aff .fyt-aff-pc .fyt-aff-ph{font:700 11px 'FYT Aff Inter';letter-spacing:.14em;text-transform:uppercase;color:#1560FF;margin-top:18px}
+#fyt-aff .fyt-aff-pc .fyt-aff-q{font:600 24px/1.3 'FYT Aff Unbounded';margin-top:12px;letter-spacing:-.01em}
+#fyt-aff .fyt-aff-pc.fyt-aff-quote:after{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(168,232,255,.7),transparent)}
+#fyt-aff .fyt-aff-who{margin-top:auto;padding-top:18px;font:600 12px 'FYT Aff Inter';letter-spacing:.12em;text-transform:uppercase;color:#A8E8FF}
+#fyt-aff .fyt-aff-band{background:var(--g);color:#000;padding:80px 0;overflow-x:clip;overflow-y:visible;position:relative}
+#fyt-aff .fyt-aff-band .fyt-aff-wrap{display:flex;justify-content:space-between;align-items:center;gap:40px}
+#fyt-aff .fyt-aff-band h2{font-size:84px;font-weight:900;color:#000;line-height:1.08;padding-bottom:.1em}
+#fyt-aff .fyt-aff-band .fyt-aff-btn{background:#000;color:#fff;box-shadow:0 20px 50px -10px rgba(0,0,0,.5)}
+#fyt-aff .fyt-aff-join{padding:110px 0 110px}
+#fyt-aff .fyt-aff-jg{display:grid;grid-template-columns:1fr 620px;gap:90px;align-items:start}
+#fyt-aff .fyt-aff-jg h2.fyt-aff-U{font-size:44px;font-weight:800;margin-bottom:34px}
+#fyt-aff .fyt-aff-faq-i{border-top:1px solid var(--line);padding:24px 0}
+#fyt-aff .fyt-aff-faq-i:last-child{border-bottom:1px solid var(--line)}
+#fyt-aff .fyt-aff-faq-q{display:flex;justify-content:space-between;gap:20px;font:600 18px 'FYT Aff Inter';cursor:pointer}
+#fyt-aff .fyt-aff-faq-q:after{content:"";flex:none;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);background:radial-gradient(circle,#fff 0 1px,transparent 1.5px) center/100% 100%,linear-gradient(#fff,#fff) center/12px 1.5px no-repeat,linear-gradient(#fff,#fff) center/1.5px 12px no-repeat}
+#fyt-aff .fyt-aff-faq-i.fyt-aff-open .fyt-aff-faq-q:after{background:linear-gradient(#000,#000) center/12px 1.5px no-repeat,var(--g);box-shadow:none}
+#fyt-aff .fyt-aff-faq-i.fyt-aff-open{background:rgba(255,255,255,.045);border-radius:22px;padding:24px 22px;border-color:transparent;box-shadow:inset 0 0 0 1px rgba(168,232,255,.18)}
+#fyt-aff .fyt-aff-faq-a{display:none;color:var(--mut);font-size:16px;margin-top:12px;max-width:900px}
+#fyt-aff .fyt-aff-faq-i.fyt-aff-open .fyt-aff-faq-a{display:block}
+#fyt-aff .fyt-aff-form{background:#fff;color:#0a0d14;border-radius:32px;padding:44px;box-shadow:0 50px 140px -30px rgba(21,96,255,.6)}
+#fyt-aff .fyt-aff-form h3{font:800 28px/1 'FYT Aff Unbounded';text-transform:uppercase;letter-spacing:-.03em}
+#fyt-aff .fyt-aff-form .fyt-aff-fs{color:#5b6478;font-size:14px;margin:10px 0 28px}
+#fyt-aff .fyt-aff-f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#fyt-aff .fyt-aff-fld{margin-bottom:12px}
+#fyt-aff .fyt-aff-fld label{display:block;font:600 12.5px 'FYT Aff Inter';color:#30384a;margin-bottom:7px}
+#fyt-aff .fyt-aff-fld label em{font-style:normal;color:#1560FF;font-size:10.5px;letter-spacing:.08em;margin-left:6px}
+#fyt-aff .fyt-aff-fld .fyt-aff-in{height:50px;border-radius:12px;background:#f2f4f8;box-shadow:inset 0 0 0 1px #e1e5ec;display:flex;align-items:center;padding:0 16px;font-size:15px;color:#9aa3b5}
+#fyt-aff .fyt-aff-fld .fyt-aff-in.fyt-aff-sel:after{content:"▾";margin-left:auto}
+#fyt-aff .fyt-aff-fld .fyt-aff-in.fyt-aff-ta{height:80px;align-items:flex-start;padding-top:14px}
+#fyt-aff .fyt-aff-terms{display:flex;gap:10px;align-items:center;font-size:13px;color:#5b6478;margin:16px 0 22px}
+#fyt-aff .fyt-aff-terms i{width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #b9c1d0}
+#fyt-aff .fyt-aff-form .fyt-aff-btn{width:100%;height:62px;font-size:17px}
+#fyt-aff footer{border-top:1px solid var(--line);padding:56px 0 48px;font-size:13px;color:rgba(255,255,255,.45)}
+#fyt-aff footer .fyt-aff-ft1{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+#fyt-aff footer img{height:40px}
+#fyt-aff footer .fyt-aff-fl{display:flex;gap:28px}
+#fyt-aff footer .fyt-aff-fl a{color:rgba(255,255,255,.7);text-decoration:none;font-size:14px}
+#fyt-aff footer .fyt-aff-disc{max-width:860px;line-height:1.6;border-top:1px solid var(--line);padding-top:24px}
+#fyt-aff footer .fyt-aff-cr{margin-top:14px}
+#fyt-aff .fyt-aff-pre b{color:#4F93FE;margin-right:4px;font-weight:600}
+#fyt-aff .fyt-aff-fnote{font-size:12.5px;text-align:center;margin-top:14px;opacity:.6}
+#fyt-aff .fyt-aff-stars{display:flex;gap:4px;margin:10px 0 4px}
+#fyt-aff .fyt-aff-stars i{width:22px;height:22px;background:linear-gradient(135deg,#4F93FE,#A8E8FF);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+@media (max-width:900px){#fyt-aff{--pad:22px}
+#fyt-aff{font-size:16px}
+#fyt-aff nav{grid-template-columns:auto 1fr;height:66px}
+#fyt-aff nav .fyt-aff-l{display:none}
+#fyt-aff nav img{height:30px}
+#fyt-aff nav .fyt-aff-r a.fyt-aff-t{display:none}
+#fyt-aff nav{display:flex;justify-content:space-between}
+#fyt-aff .fyt-aff-pill{font-size:9.5px;letter-spacing:.1em;padding:8px 12px;white-space:nowrap}
+#fyt-aff .fyt-aff-h-top{font-size:42px;margin-top:20px;white-space:normal;line-height:1.12;padding-bottom:.08em}
+#fyt-aff .fyt-aff-h-art{width:100%;margin:-62px auto -172px;max-width:none}
+#fyt-aff .fyt-aff-hero>.fyt-aff-wrap:last-of-type{display:flex;flex-direction:column}
+#fyt-aff .fyt-aff-hero .fyt-aff-sub{order:3}
+#fyt-aff .fyt-aff-micro{order:4}
+#fyt-aff .fyt-aff-ctas{order:2;margin-top:20px!important}
+#fyt-aff .fyt-aff-demo{font-size:10.5px;padding:7px 12px;line-height:1.4}
+#fyt-aff .fyt-aff-h-bot{font-size:26px;padding:14px 10px 22px;line-height:1.18;background:linear-gradient(transparent,rgba(0,0,0,.88) 25%,rgba(0,0,0,.88) 75%,transparent)}
+#fyt-aff .fyt-aff-hero .fyt-aff-glow{top:300px;width:600px}
+#fyt-aff .fyt-aff-hero .fyt-aff-sub{font-size:16.5px;margin-top:20px}
+#fyt-aff .fyt-aff-ctas{flex-direction:column;margin-top:26px}
+#fyt-aff .fyt-aff-ctas .fyt-aff-btn{width:100%}
+#fyt-aff .fyt-aff-mq{padding:16px 0}
+#fyt-aff .fyt-aff-mq div{font-size:16px;gap:28px}
+#fyt-aff .fyt-aff-poster{padding:80px 0}
+#fyt-aff .fyt-aff-pg{grid-template-columns:1fr;gap:28px}
+#fyt-aff .fyt-aff-pr{order:0}
+#fyt-aff .fyt-aff-chain-w{order:1;width:100%;max-width:100%;margin:8px 0 0}
+#fyt-aff .fyt-aff-pr h2{font-size:34px;line-height:1.14;margin-bottom:16px;padding-bottom:.08em}
+#fyt-aff .fyt-aff-pr p{font-size:16.5px}
+#fyt-aff .fyt-aff-facts{grid-template-columns:1fr 1fr;margin-top:56px;column-gap:20px}
+#fyt-aff .fyt-aff-ic3{width:60px;height:60px}
+#fyt-aff .fyt-aff-fact p{font-size:13.5px}
+#fyt-aff .fyt-aff-fact,#fyt-aff .fyt-aff-fact:nth-child(3n+2),#fyt-aff .fyt-aff-fact:nth-child(3n){padding:22px 0;border-left:0}
+#fyt-aff .fyt-aff-fact h3{font-size:17px}
+#fyt-aff .fyt-aff-steps{padding:80px 0}
+#fyt-aff .fyt-aff-sh{flex-direction:column;align-items:start;gap:16px;margin-bottom:28px}
+#fyt-aff .fyt-aff-sh h2{font-size:40px;line-height:1.14;padding-bottom:.12em}
+#fyt-aff .fyt-aff-trio{width:100%;max-width:100%;margin:8px 0 24px}
+#fyt-aff .fyt-aff-rail{grid-template-columns:1fr;gap:34px;padding-left:90px;text-align:left}
+#fyt-aff .fyt-aff-st p{margin:0}
+#fyt-aff .fyt-aff-rail:before{left:34px;right:auto;top:0;bottom:0;width:2px;height:auto}
+#fyt-aff .fyt-aff-node{position:absolute;left:-90px;top:0;width:60px;height:60px;margin-left:5px}
+#fyt-aff .fyt-aff-st{position:relative}
+#fyt-aff .fyt-aff-st h3{font-size:24px;margin:6px 0 8px}
+#fyt-aff .fyt-aff-calc{padding:80px 0!important}
+#fyt-aff .fyt-aff-calc .fyt-aff-box{display:flex;flex-direction:column;padding:40px 22px 30px;border-radius:28px}
+#fyt-aff .fyt-aff-calc .fyt-aff-tag{order:1;align-self:center}
+#fyt-aff .fyt-aff-calc h2{order:2;font-size:30px;line-height:1.14;padding-bottom:.1em}
+#fyt-aff .fyt-aff-pie{order:3;width:220px;margin:16px auto 8px;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent)}
+#fyt-aff .fyt-aff-calc .fyt-aff-k{order:4}
+#fyt-aff .fyt-aff-calc .fyt-aff-v{order:5;font-size:70px}
+#fyt-aff .fyt-aff-calc .fyt-aff-y{order:6}
+#fyt-aff .fyt-aff-sls{order:7;grid-template-columns:1fr;gap:30px;margin:28px 0 24px}
+#fyt-aff .fyt-aff-calc .fyt-aff-note{order:8}
+#fyt-aff .fyt-aff-proof{padding:80px 0}
+#fyt-aff .fyt-aff-phd{flex-direction:column;align-items:start;gap:16px}
+#fyt-aff .fyt-aff-phd h2{font-size:30px;line-height:1.14;padding-bottom:.08em}
+#fyt-aff .fyt-aff-proofg{grid-template-columns:1fr;gap:16px}
+#fyt-aff .fyt-aff-pc{min-height:0;padding:24px}
+#fyt-aff .fyt-aff-big4{font-size:60px;margin-top:14px;padding-bottom:.14em}
+#fyt-aff .fyt-aff-pc .fyt-aff-q{font-size:19px}
+#fyt-aff .fyt-aff-qm{font-size:90px;height:44px}
+#fyt-aff .fyt-aff-band{padding:72px 0}
+#fyt-aff .fyt-aff-band .fyt-aff-wrap{flex-direction:column;align-items:start;gap:24px}
+#fyt-aff .fyt-aff-band h2{font-size:42px;line-height:1.14;padding-bottom:.12em}
+#fyt-aff .fyt-aff-band .fyt-aff-btn{width:100%}
+#fyt-aff .fyt-aff-join{padding:80px 0}
+#fyt-aff .fyt-aff-jg{grid-template-columns:1fr;gap:48px}
+#fyt-aff .fyt-aff-jg h2.fyt-aff-U{font-size:30px;line-height:1.14;padding-bottom:.08em;margin-bottom:24px}
+#fyt-aff .fyt-aff-jg>div:first-child{order:2}
+#fyt-aff .fyt-aff-form{padding:26px 22px;border-radius:26px}
+#fyt-aff .fyt-aff-f2{grid-template-columns:1fr;gap:0}
+#fyt-aff .fyt-aff-form h3{font-size:22px}
+#fyt-aff .fyt-aff-faq-q{font-size:16px}
+#fyt-aff footer .fyt-aff-ft1{flex-direction:column;align-items:flex-start;gap:20px}
+#fyt-aff footer .fyt-aff-fl{flex-wrap:wrap;gap:14px 20px}}
+@media (min-width:901px) and (max-width:1039px){#fyt-aff{zoom:.62}}
+@media (min-width:1040px) and (max-width:1199px){#fyt-aff{zoom:.72}}
+@media (min-width:1200px) and (max-width:1319px){#fyt-aff{zoom:.83}}
+@media (min-width:1320px) and (max-width:1439px){#fyt-aff{zoom:.91}}
+
+/* ===== Byte additions: theme-proofing, real form controls, motion states. Static look = design. ===== */
+#fyt-aff{position:relative;isolation:isolate;text-align:left}
+#fyt-aff a.fyt-aff-na,#fyt-aff a.fyt-aff-demo-a{color:inherit;text-decoration:none}
+#fyt-aff nav .fyt-aff-l a.fyt-aff-on{color:#fff}
+#fyt-aff a.fyt-aff-lg{display:block;line-height:0;justify-self:center}
+#fyt-aff footer a.fyt-aff-lg{justify-self:auto}
+#fyt-aff img{max-width:none;border:0;border-radius:0;box-shadow:none}
+#fyt-aff .fyt-aff-h-art{max-width:none}
+#fyt-aff h1,#fyt-aff h2,#fyt-aff h3{color:inherit}
+#fyt-aff .fyt-aff-poster h2,#fyt-aff .fyt-aff-form h3{color:inherit}
+#fyt-aff .fyt-aff-poster{color:#000}#fyt-aff .fyt-aff-band h2{color:#000}
+#fyt-aff button.fyt-aff-btn{cursor:pointer;font-family:'FYT Aff Inter',system-ui,sans-serif;line-height:1;text-transform:none;letter-spacing:normal;white-space:nowrap}
+#fyt-aff .fyt-aff-btn:focus-visible,#fyt-aff a:focus-visible,#fyt-aff button:focus-visible,#fyt-aff .fyt-aff-faq-q:focus-visible{outline:2px solid #A8E8FF;outline-offset:3px}
+/* real inputs styled exactly like the design's .in boxes */
+#fyt-aff .fyt-aff-fld input.fyt-aff-in,#fyt-aff .fyt-aff-fld button.fyt-aff-in{width:100%;border:0;margin:0;outline:0;font:400 15px 'FYT Aff Inter',system-ui,sans-serif;color:#0a0d14;-webkit-appearance:none;appearance:none;transition:box-shadow .16s cubic-bezier(.16,1,.3,1)}
+#fyt-aff .fyt-aff-fld .fyt-aff-in::placeholder,#fyt-aff .fyt-aff-pin::placeholder{color:#9aa3b5;opacity:1}
+#fyt-aff .fyt-aff-pin{flex:1;min-width:0;height:100%;border:0;margin:0;padding:0;background:transparent;outline:0;box-shadow:none;border-radius:0;font:400 15px 'FYT Aff Inter',system-ui,sans-serif;color:#0a0d14;-webkit-appearance:none}
+#fyt-aff .fyt-aff-pre b{flex:none}
+#fyt-aff .fyt-aff-fld button.fyt-aff-sel{text-align:left;cursor:pointer;color:#9aa3b5;letter-spacing:normal;text-transform:none;line-height:1.55}
+#fyt-aff .fyt-aff-fld button.fyt-aff-sel.fyt-aff-has{color:#0a0d14}
+#fyt-aff .fyt-aff-sel .fyt-aff-sv{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fyt-aff .fyt-aff-fld .fyt-aff-in:focus,#fyt-aff .fyt-aff-fld .fyt-aff-in:focus-within,#fyt-aff .fyt-aff-sel[aria-expanded=true]{box-shadow:inset 0 0 0 1px #e1e5ec,0 0 0 3px rgba(21,96,255,.35)}
+#fyt-aff .fyt-aff-fld .fyt-aff-in.fyt-aff-bad{box-shadow:inset 0 0 0 1px #e5484d,0 0 0 3px rgba(229,72,77,.18)}
+#fyt-aff .fyt-aff-cbx{position:relative}
+#fyt-aff .fyt-aff-lbx{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);max-height:280px;overflow:auto;margin:0;padding:6px;list-style:none;background:#fff;border-radius:12px;box-shadow:0 0 0 1px #e1e5ec,0 24px 60px -12px rgba(10,13,20,.35);opacity:0;transform:translateY(6px);transition:opacity .18s cubic-bezier(.16,1,.3,1),transform .18s cubic-bezier(.16,1,.3,1)}
+#fyt-aff .fyt-aff-lbx.fyt-aff-open{opacity:1;transform:none}
+#fyt-aff .fyt-aff-lbx li{padding:9px 12px;border-radius:8px;font-size:14.5px;color:#0a0d14;cursor:pointer;line-height:1.3}
+#fyt-aff .fyt-aff-lbx li[aria-selected=true],#fyt-aff .fyt-aff-lbx li.fyt-aff-act{background:#f2f4f8;color:#1560FF}
+#fyt-aff .fyt-aff-terms{cursor:pointer;position:relative}
+#fyt-aff .fyt-aff-tcb{position:absolute;opacity:0;width:18px;height:18px;margin:0;left:0;top:50%;transform:translateY(-50%)}
+#fyt-aff .fyt-aff-terms i{flex:none;display:grid;place-items:center;transition:background-color .16s,box-shadow .16s}
+#fyt-aff .fyt-aff-tcb:checked+i{background:#1560FF;box-shadow:none}
+#fyt-aff .fyt-aff-tcb:checked+i:after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+#fyt-aff .fyt-aff-tcb:focus-visible+i{outline:2px solid #1560FF;outline-offset:2px}
+#fyt-aff .fyt-aff-terms.fyt-aff-bad i{box-shadow:inset 0 0 0 1.5px #e5484d}
+#fyt-aff a.fyt-aff-tl{color:inherit;text-decoration:none}
+#fyt-aff .fyt-aff-msg{margin-top:12px;font-size:13.5px;line-height:1.45;color:#c62a2f;text-align:center}
+#fyt-aff .fyt-aff-msg.fyt-aff-ok{color:#1560FF}
+#fyt-aff .fyt-aff-faq-q{-webkit-user-select:none;user-select:none}
+.fyt-aff-src{display:none!important}
+/* footer link hover underline */
+#fyt-aff footer .fyt-aff-fl a{position:relative;transition:color .25s}
+#fyt-aff footer .fyt-aff-fl a:hover{color:#fff}
+#fyt-aff.fyt-aff-m footer .fyt-aff-fl a:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+#fyt-aff.fyt-aff-m footer .fyt-aff-fl a:hover:after{transform:scaleX(1)}
+/* CTA hovers */
+#fyt-aff .fyt-aff-btn{transition:background-position .5s var(--fa-eo),background-color .25s,color .25s,box-shadow .25s,translate .25s var(--fa-eo)}
+#fyt-aff .fyt-aff-ctas .fyt-aff-btn{transition-property:background-position,background-color,color,box-shadow}
+#fyt-aff .fyt-aff-btn.fyt-aff-g{background:linear-gradient(90deg,#1560FF 0%,#4F93FE 22.5%,#A8E8FF 50%,#4F93FE 77.5%,#1560FF 100%) 0 0/200% 100%}
+#fyt-aff .fyt-aff-btn.fyt-aff-g:hover{background-position:12% 0;translate:var(--fa-mx,0px) calc(var(--fa-my,0px) - 2px);box-shadow:0 0 0 6px rgba(21,96,255,.22),0 22px 64px -8px rgba(21,96,255,.95),inset 0 1px 0 rgba(255,255,255,.45)}
+#fyt-aff .fyt-aff-btn.fyt-aff-o:hover{background-color:rgba(255,255,255,.08)}
+#fyt-aff .fyt-aff-band .fyt-aff-btn:hover{background:#fff;color:#000}
+#fyt-aff.fyt-aff-rm .fyt-aff-btn{transition:background-color .2s,color .2s}
+
+/* ======= motion (only with .fyt-aff-m = JS on + motion allowed) ======= */
+#fyt-aff{--fa-eo:cubic-bezier(.16,1,.3,1);--fa-io:cubic-bezier(.65,0,.35,1);--fa-sp:cubic-bezier(.34,1.56,.64,1)}
+#fyt-aff.fyt-aff-m [data-rv]{opacity:0;transform:translateY(32px);transition:opacity .8s var(--fa-eo),transform .8s var(--fa-eo);transition-delay:var(--fa-d,0s)}
+#fyt-aff.fyt-aff-rm [data-rv]{opacity:0;transition:opacity .15s linear}
+#fyt-aff [data-rv].fyt-aff-in-v{opacity:1;transform:none}
+/* hero letters */
+#fyt-aff .fyt-aff-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+#fyt-aff .fyt-aff-ch{display:inline-block;transform:translateY(110%);transition:transform .9s var(--fa-eo)}
+#fyt-aff .fyt-aff-go .fyt-aff-ch{transform:none}
+#fyt-aff.fyt-aff-m .fyt-aff-h-bot{background:none}
+#fyt-aff.fyt-aff-m .fyt-aff-h-bot:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.6) 70%,transparent);opacity:0;transition:opacity .4s var(--fa-eo)}
+#fyt-aff.fyt-aff-m .fyt-aff-h-bot.fyt-aff-scrim:before{opacity:1}
+@media (max-width:900px){#fyt-aff.fyt-aff-m .fyt-aff-h-bot:before{background:linear-gradient(transparent,rgba(0,0,0,.88) 25%,rgba(0,0,0,.88) 75%,transparent)}}
+#fyt-aff.fyt-aff-m .fyt-aff-h-art{scale:1.06;filter:blur(10px);opacity:0;transition:scale 1.4s var(--fa-eo),filter 1.4s var(--fa-eo),opacity 1s var(--fa-eo);will-change:transform}
+#fyt-aff.fyt-aff-m .fyt-aff-h-art.fyt-aff-go{scale:1;filter:none;opacity:1}
+#fyt-aff.fyt-aff-m .fyt-aff-glow{animation:fyt-aff-breathe 4s var(--fa-io) infinite alternate}
+@keyframes fyt-aff-breathe{from{opacity:1}to{opacity:.8}}
+#fyt-aff.fyt-aff-m .fyt-aff-ctas,#fyt-aff.fyt-aff-m .fyt-aff-sub,#fyt-aff.fyt-aff-m .fyt-aff-micro,#fyt-aff.fyt-aff-m .fyt-aff-pill,#fyt-aff.fyt-aff-m .fyt-aff-hero nav{opacity:0;transform:translateY(16px);transition:opacity .8s var(--fa-eo),transform .8s var(--fa-eo)}
+#fyt-aff.fyt-aff-m .fyt-aff-hero.fyt-aff-go .fyt-aff-ctas,#fyt-aff.fyt-aff-m .fyt-aff-hero.fyt-aff-go .fyt-aff-sub,#fyt-aff.fyt-aff-m .fyt-aff-hero.fyt-aff-go .fyt-aff-micro,#fyt-aff.fyt-aff-m .fyt-aff-hero.fyt-aff-go .fyt-aff-pill,#fyt-aff.fyt-aff-m .fyt-aff-hero.fyt-aff-go nav{opacity:1;transform:none}
+#fyt-aff.fyt-aff-m .fyt-aff-hero.fyt-aff-go .fyt-aff-ctas{transition-delay:1.25s}#fyt-aff.fyt-aff-m .fyt-aff-hero.fyt-aff-go .fyt-aff-sub{transition-delay:1.35s}#fyt-aff.fyt-aff-m .fyt-aff-hero.fyt-aff-go .fyt-aff-micro{transition-delay:1.45s}
+#fyt-aff .fyt-aff-ctas .fyt-aff-btn{translate:var(--fa-mx,0) var(--fa-my,0)}
+/* poster wipe */
+#fyt-aff.fyt-aff-m .fyt-aff-poster{background:transparent;position:relative}
+#fyt-aff.fyt-aff-m .fyt-aff-poster:before{content:"";position:absolute;inset:0;background:#fff;clip-path:circle(0% at var(--fa-wx,50%) var(--fa-wy,0%));transition:clip-path .9s var(--fa-io);z-index:0}
+#fyt-aff.fyt-aff-m .fyt-aff-poster.fyt-aff-go:before{clip-path:circle(150% at var(--fa-wx,50%) var(--fa-wy,0%))}
+#fyt-aff.fyt-aff-m .fyt-aff-poster.fyt-aff-done{background:#fff}
+#fyt-aff.fyt-aff-m .fyt-aff-poster>.fyt-aff-wrap{position:relative;z-index:1}
+#fyt-aff.fyt-aff-m .fyt-aff-pr>*,#fyt-aff.fyt-aff-m .fyt-aff-pr .fyt-aff-ln{clip-path:inset(0 0 100% 0);transform:translateY(24px);transition:clip-path .8s var(--fa-eo),transform .8s var(--fa-eo);transition-delay:var(--fa-d,0s)}
+#fyt-aff.fyt-aff-m .fyt-aff-pr>h2{clip-path:none;transform:none}
+#fyt-aff .fyt-aff-pr .fyt-aff-ln{display:block}
+#fyt-aff.fyt-aff-m .fyt-aff-poster.fyt-aff-go .fyt-aff-pr>*,#fyt-aff.fyt-aff-m .fyt-aff-poster.fyt-aff-go .fyt-aff-pr .fyt-aff-ln{clip-path:inset(0 0 -20% 0);transform:none}
+#fyt-aff.fyt-aff-m .fyt-aff-chain{opacity:0;transform:translateX(120px) rotate(4deg);transition:opacity 1s var(--fa-eo),transform 1s var(--fa-eo);transition-delay:.2s}
+#fyt-aff.fyt-aff-m .fyt-aff-poster.fyt-aff-go .fyt-aff-chain{opacity:1;transform:none}
+#fyt-aff .fyt-aff-halo{position:absolute;left:79.5%;top:34%;width:20%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.8);border-radius:50%;pointer-events:none;opacity:0;mix-blend-mode:multiply;background:radial-gradient(closest-side,rgba(21,96,255,.55),rgba(21,96,255,0))}
+#fyt-aff.fyt-aff-m .fyt-aff-chain-w.fyt-aff-pulse .fyt-aff-halo{animation:fyt-aff-halo .8s var(--fa-io)}
+@keyframes fyt-aff-halo{50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
+/* facts grid */
+#fyt-aff.fyt-aff-m .fyt-aff-facts{border-top-color:transparent;position:relative}
+#fyt-aff.fyt-aff-m .fyt-aff-facts:before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:#000;transform:scaleX(0);transform-origin:left;transition:transform .7s var(--fa-eo)}
+#fyt-aff.fyt-aff-m .fyt-aff-fact{position:relative;border-bottom-color:transparent}
+#fyt-aff.fyt-aff-m .fyt-aff-fact:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#dfe3ea;transform:scaleX(0);transform-origin:left;transition:transform .7s var(--fa-eo);transition-delay:var(--fa-d,0s)}
+#fyt-aff.fyt-aff-m .fyt-aff-fact:nth-child(3n+2),#fyt-aff.fyt-aff-m .fyt-aff-fact:nth-child(3n){border-left-color:transparent}
+#fyt-aff.fyt-aff-m .fyt-aff-fact:nth-child(3n+2):before,#fyt-aff.fyt-aff-m .fyt-aff-fact:nth-child(3n):before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:1px;background:#dfe3ea;transform:scaleY(0);transform-origin:top;transition:transform .7s var(--fa-eo);transition-delay:var(--fa-d,0s)}
+#fyt-aff.fyt-aff-m .fyt-aff-facts.fyt-aff-go:before,#fyt-aff.fyt-aff-m .fyt-aff-facts.fyt-aff-go .fyt-aff-fact:after{transform:none}
+#fyt-aff.fyt-aff-m .fyt-aff-facts.fyt-aff-go .fyt-aff-fact:before{transform:none}
+#fyt-aff.fyt-aff-m .fyt-aff-fact .fyt-aff-k,#fyt-aff.fyt-aff-m .fyt-aff-fact h3,#fyt-aff.fyt-aff-m .fyt-aff-fact p{opacity:0;transform:translateY(14px);transition:opacity .6s var(--fa-eo),transform .6s var(--fa-eo);transition-delay:calc(var(--fa-d,0s) + .35s)}
+#fyt-aff.fyt-aff-m .fyt-aff-ic3{opacity:0;transform:scale(.85);transition:opacity .6s var(--fa-sp),transform .6s var(--fa-sp);transition-delay:var(--fa-i,0s)}
+#fyt-aff.fyt-aff-m .fyt-aff-facts.fyt-aff-go .fyt-aff-fact .fyt-aff-k,#fyt-aff.fyt-aff-m .fyt-aff-facts.fyt-aff-go .fyt-aff-fact h3,#fyt-aff.fyt-aff-m .fyt-aff-facts.fyt-aff-go .fyt-aff-fact p,#fyt-aff.fyt-aff-m .fyt-aff-facts.fyt-aff-go .fyt-aff-ic3{opacity:1;transform:none}
+#fyt-aff.fyt-aff-m .fyt-aff-facts.fyt-aff-done .fyt-aff-fact .fyt-aff-k{transition:transform .2s var(--fa-eo)}
+#fyt-aff.fyt-aff-m .fyt-aff-facts.fyt-aff-done .fyt-aff-ic3{transition:transform .25s var(--fa-eo)}
+#fyt-aff .fyt-aff-fact{transition:background-color .2s}
+#fyt-aff .fyt-aff-fact:hover{background-color:#f5f7fb}
+#fyt-aff.fyt-aff-m .fyt-aff-facts.fyt-aff-done .fyt-aff-fact:hover .fyt-aff-k{transform:translateX(4px)}
+#fyt-aff.fyt-aff-m .fyt-aff-facts.fyt-aff-done .fyt-aff-fact:hover .fyt-aff-ic3{transform:translateY(-4px) rotate(4deg)}
+/* steps rail, scrubbed */
+#fyt-aff.fyt-aff-m .fyt-aff-rail:before{transform:scaleX(var(--fa-rail,0));transform-origin:left}
+@media (max-width:900px){#fyt-aff.fyt-aff-m .fyt-aff-rail:before{transform:scaleY(var(--fa-rail,0));transform-origin:top}}
+#fyt-aff.fyt-aff-m .fyt-aff-node{box-shadow:inset 0 0 0 2px #4F93FE,0 0 0 rgba(79,147,254,0);color:rgba(255,255,255,.35);transition:box-shadow .5s var(--fa-eo),color .5s var(--fa-eo)}
+#fyt-aff.fyt-aff-m .fyt-aff-st.fyt-aff-lit .fyt-aff-node{box-shadow:inset 0 0 0 2px #4F93FE,0 0 40px rgba(79,147,254,.6);color:#fff}
+#fyt-aff.fyt-aff-m .fyt-aff-st h3,#fyt-aff.fyt-aff-m .fyt-aff-st p,#fyt-aff.fyt-aff-m .fyt-aff-st .fyt-aff-code{opacity:0;transform:translateY(16px);transition:opacity .6s var(--fa-eo),transform .6s var(--fa-eo)}
+#fyt-aff.fyt-aff-m .fyt-aff-st.fyt-aff-lit h3{opacity:1;transform:none;transition-delay:.15s}
+#fyt-aff.fyt-aff-m .fyt-aff-st.fyt-aff-lit p{opacity:1;transform:none;transition-delay:.25s}
+#fyt-aff.fyt-aff-m .fyt-aff-st.fyt-aff-lit .fyt-aff-code{opacity:1;transform:none;transition-delay:.35s}
+#fyt-aff .fyt-aff-trio-w{position:relative}
+#fyt-aff .fyt-aff-trio-w .fyt-aff-tsl{position:absolute;inset:0;width:100%;height:100%;display:block;transform:translateY(calc((1 - var(--fa-l,0)) * 20px));filter:brightness(calc(.55 + .45 * var(--fa-l,0)))}
+#fyt-aff .fyt-aff-trio-w>.fyt-aff-trio{visibility:hidden}
+/* calculator */
+#fyt-aff.fyt-aff-m .fyt-aff-pie{animation:fyt-aff-float 5s var(--fa-io) infinite;transition:scale .2s var(--fa-sp)}
+#fyt-aff.fyt-aff-m .fyt-aff-pie.fyt-aff-pop{scale:1.04}
+@keyframes fyt-aff-float{0%,100%{translate:0 0}25%{translate:0 -8px}75%{translate:0 8px}}
+#fyt-aff .fyt-aff-calc input[type=range]::-webkit-slider-thumb{transition:transform .15s var(--fa-eo)}
+#fyt-aff .fyt-aff-calc input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+#fyt-aff .fyt-aff-calc input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 7px rgba(79,147,254,.28);transition:transform .15s}
+#fyt-aff .fyt-aff-calc input[type=range]:active::-moz-range-thumb{transform:scale(1.15)}
+#fyt-aff .fyt-aff-calc input[type=range]{cursor:pointer}
+#fyt-aff.fyt-aff-m .fyt-aff-calc .fyt-aff-v{filter:drop-shadow(0 0 var(--fa-glow,0px) rgba(79,147,254,.75))}
+/* proof */
+#fyt-aff.fyt-aff-m .fyt-aff-pc{opacity:0;transform:translateY(32px);transition:opacity .8s var(--fa-eo),transform .8s var(--fa-eo);transition-delay:var(--fa-d,0s)}
+#fyt-aff.fyt-aff-m .fyt-aff-pc.fyt-aff-quote{transform:translateY(12px);transition:opacity .7s var(--fa-sp),transform .7s var(--fa-sp);transition-delay:var(--fa-d,0s)}
+#fyt-aff.fyt-aff-m .fyt-aff-proofg.fyt-aff-go .fyt-aff-pc{opacity:1;transform:none}
+#fyt-aff.fyt-aff-m .fyt-aff-pc.fyt-aff-rate:after{transform:scaleX(0);transform-origin:left;transition:transform .9s var(--fa-eo) .2s}
+#fyt-aff.fyt-aff-m .fyt-aff-proofg.fyt-aff-go .fyt-aff-pc.fyt-aff-rate:after{transform:none}
+#fyt-aff.fyt-aff-m .fyt-aff-stars i{opacity:.18;transition:opacity .3s var(--fa-eo)}
+#fyt-aff.fyt-aff-m .fyt-aff-stars i.fyt-aff-f{opacity:1}
+#fyt-aff.fyt-aff-m .fyt-aff-trd .fyt-aff-pl{opacity:0;transition:opacity .2s}
+#fyt-aff.fyt-aff-m .fyt-aff-trd .fyt-aff-pl.fyt-aff-f{opacity:1}
+/* band */
+#fyt-aff.fyt-aff-m .fyt-aff-band{background:linear-gradient(90deg,#1560FF 0%,#4F93FE 22.5%,#A8E8FF 50%,#4F93FE 77.5%,#1560FF 100%) 0 0/200% 100%;animation:fyt-aff-drift 12s linear infinite alternate}
+@keyframes fyt-aff-drift{to{background-position:100% 0}}
+#fyt-aff .fyt-aff-band .fyt-aff-ww{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+#fyt-aff .fyt-aff-band .fyt-aff-ww>span{display:inline-block;transform:translateY(110%);transition:transform .7s var(--fa-eo);transition-delay:var(--fa-d,0s)}
+#fyt-aff .fyt-aff-band.fyt-aff-go .fyt-aff-ww>span{transform:none}
+/* FAQ accordion */
+#fyt-aff.fyt-aff-m .fyt-aff-faq-a{display:grid;grid-template-rows:0fr;margin-top:0;transition:grid-template-rows .4s var(--fa-eo),margin-top .4s var(--fa-eo)}
+#fyt-aff.fyt-aff-m .fyt-aff-faq-a>div{overflow:hidden;min-height:0}
+#fyt-aff.fyt-aff-m .fyt-aff-faq-i.fyt-aff-open .fyt-aff-faq-a{grid-template-rows:1fr;margin-top:12px}
+#fyt-aff.fyt-aff-m .fyt-aff-faq-i{transition:background-color .3s var(--fa-eo),box-shadow .3s var(--fa-eo),padding .4s var(--fa-eo),border-radius .3s}
+#fyt-aff.fyt-aff-m .fyt-aff-faq-q:after{transition:transform .3s var(--fa-eo)}
+#fyt-aff.fyt-aff-m .fyt-aff-faq-i.fyt-aff-open .fyt-aff-faq-q:after{transform:rotate(360deg)}
+/* form */
+#fyt-aff.fyt-aff-m .fyt-aff-form{opacity:0;transform:translateY(48px);transition:opacity .9s var(--fa-eo),transform .9s var(--fa-eo)}
+#fyt-aff.fyt-aff-m .fyt-aff-form.fyt-aff-go{opacity:1;transform:none}
+#fyt-aff.fyt-aff-m .fyt-aff-form .fyt-aff-btn{position:relative;overflow:hidden}
+#fyt-aff.fyt-aff-m .fyt-aff-form .fyt-aff-btn:after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-150%);animation:fyt-aff-shim 4s var(--fa-io) infinite}
+@keyframes fyt-aff-shim{0%{transform:translateX(-150%)}22%,100%{transform:translateX(350%)}}
+/* reduced motion: never animate */
+@media (prefers-reduced-motion:reduce){#fyt-aff *,#fyt-aff *:before,#fyt-aff *:after{animation:none!important}}
+
+/* Vector 1:36 PM: mobile calculator top padding ~80px like other mobile sections (designer updating the crop) */
+@media (max-width:900px){#fyt-aff .fyt-aff-calc{padding-top:80px!important}}
+
+/* F7 form states */
+@media (max-width:900px){#fyt-aff .fyt-aff-form .fyt-aff-fld input,#fyt-aff .fyt-aff-form .fyt-aff-fld button.fyt-aff-in{font-size:16px}}
+#fyt-aff .fyt-aff-form .fyt-aff-btn:focus-visible,#fyt-aff .fyt-aff-form a:focus-visible{outline-color:#1560FF}
+#fyt-aff .fyt-aff-bad:focus-within,#fyt-aff .fyt-aff-fld .fyt-aff-bad:focus{box-shadow:inset 0 0 0 1px #e5484d,0 0 0 3px rgba(21,96,255,.35)}
+#fyt-aff .fyt-aff-lbx:focus{outline:none}
+#fyt-aff .fyt-aff-lbx li.fyt-aff-act,#fyt-aff .fyt-aff-lbx li[aria-selected=true]{background:rgba(21,96,255,.08);color:#1560FF}
+#fyt-aff .fyt-aff-lbx li:hover{background:#f2f4f8}
+#fyt-aff .fyt-aff-lbx li.fyt-aff-act:hover{background:rgba(21,96,255,.08)}
+
+</style>
+<div id="fyt-aff" class="fyt-aff">
+<div class="fyt-aff-demo" data-section="01-hero">Clients are assigned demo accounts with simulated funds for trading purposes. All trading activity is carried out in a simulated environment. <a class="fyt-aff-demo-a" href="https://fundingyourtrades.com/faq/"><u>Full details in FAQ section.</u></a></div>
+
+
+<header class="fyt-aff-hero" id="fyt-aff-hero" data-section="01-hero"><div class="fyt-aff-glow"></div>
+  <div class="fyt-aff-wrap">
+    <nav><div class="fyt-aff-l"><a class="fyt-aff-na" href="https://rewards.fundingyourtrades.com/">Rewards Proof</a><a class="fyt-aff-na fyt-aff-on" href="#" aria-current="page">Affiliate</a><a class="fyt-aff-na" href="https://fundingyourtrades.com/faq/">FAQ</a></div><a class="fyt-aff-lg" href="https://fundingyourtrades.com/" aria-label="Funding Your Trades home"><img src="/wp-content/react-home/wp-affiliate/fyt-aff-logo-white.png" alt="Funding Your Trades"></a><div class="fyt-aff-r"><a class="fyt-aff-t" style="color:inherit;text-decoration:none" href="https://fundingyourtrades.com/affiliate-account/" data-k="login">Already a partner? Log in</a><a class="fyt-aff-btn fyt-aff-sm fyt-aff-g" href="#fyt-aff-join" data-k="cta">Become an Affiliate</a></div></nav>
+    <span class="fyt-aff-pill"><i></i><span data-k="eyebrow">FYT Affiliate Program</span> · <span data-k="approval">Instant approval</span></span>
+    <h1 class="fyt-aff-U fyt-aff-h-top">Share one link.</h1>
+  </div>
+  <picture><source media="(max-width:900px)" srcset="/wp-content/react-home/wp-affiliate/fyt-aff-hero-3x4.jpg"><img class="fyt-aff-h-art" src="/wp-content/react-home/wp-affiliate/fyt-aff-hero-16x9.jpg" alt="30% chrome type with a glowing glass link through the zero" data-motion="link"></picture>
+  <div class="fyt-aff-wrap">
+    <h1 class="fyt-aff-U fyt-aff-h-bot">Earn <span class="fyt-aff-grad" data-rate>30%</span> on every purchase.</h1>
+    <div class="fyt-aff-ctas"><a class="fyt-aff-btn fyt-aff-g" href="#fyt-aff-join"><span data-k="cta">Become an Affiliate</span> →</a><a class="fyt-aff-btn fyt-aff-o" href="#fyt-aff-calc">See the maths</a></div>
+    <p class="fyt-aff-sub">Your audience buys accounts with your link or code. You earn <span data-rate>30%</span> of what they actually pay, every time they buy.</p>
+    <p class="fyt-aff-micro">Your audience gets <b>an extra <span data-disc>2%</span> off</b> with your code</p>
+  </div>
+</header>
+<div class="fyt-aff-mq" id="fyt-aff-marquee" data-section="02-marquee" data-motion="marquee"><div><span>30% flat</span><span class="fyt-aff-s">✦</span><span>Every purchase</span><span class="fyt-aff-s">✦</span><span>Instant approval</span><span class="fyt-aff-s">✦</span><span>60-day cookie</span><span class="fyt-aff-s">✦</span><span>Crypto or Rise</span><span class="fyt-aff-s">✦</span><span>+2% off for your audience</span><span class="fyt-aff-s">✦</span><span>30% flat</span><span class="fyt-aff-s">✦</span><span>Every purchase</span></div></div>
+
+
+<section class="fyt-aff-poster" id="fyt-aff-offer" data-section="03-offer"><div class="fyt-aff-wrap">
+  <div class="fyt-aff-pg">
+    <div class="fyt-aff-pr"><span class="fyt-aff-k2">The offer · flat <span data-rate>30%</span></span><h2>Of what they pay.<br><span style="color:#1560FF">Every time</span><br>they pay.</h2><p>A flat <span data-rate>30%</span> of what the trader actually pays after coupons, on each purchase they make, not just the first. One rate. No tiers.</p></div>
+    <span class="fyt-aff-chain-w"><img class="fyt-aff-chain" src="/wp-content/react-home/wp-affiliate/fyt-aff-white-chain.jpg" alt="" data-motion="chain"><i class="fyt-aff-halo"></i></span>
+  </div>
+  <div class="fyt-aff-facts">
+    <div class="fyt-aff-fact"><img class="fyt-aff-ic3" src="/wp-content/react-home/wp-affiliate/fyt-aff-ic-code.jpg" alt=""><div class="fyt-aff-k">Your audience</div><h3>Extra <span data-disc>2%</span> off</h3><p>Your personal code stacks an extra <span data-disc>2%</span> on top of any FYT promo.</p></div>
+    <div class="fyt-aff-fact"><img class="fyt-aff-ic3" src="/wp-content/react-home/wp-affiliate/fyt-aff-ic-pay.jpg" alt=""><div class="fyt-aff-k">Payouts</div><h3>Crypto or Rise</h3><p>Request a payout once you've earned <span data-min>$100</span> in commission.</p></div>
+    <div class="fyt-aff-fact"><img class="fyt-aff-ic3" src="/wp-content/react-home/wp-affiliate/fyt-aff-ic-cookie.jpg" alt=""><div class="fyt-aff-k">Tracking</div><h3><span data-cookie>60</span>-day cookie</h3><p>A click on your link stays yours for <span data-cookie>60</span> days. Track it all in a real-time dashboard.</p></div>
+    <div class="fyt-aff-fact"><img class="fyt-aff-ic3" src="/wp-content/react-home/wp-affiliate/fyt-aff-ic-approval.jpg" alt=""><div class="fyt-aff-k">Approval</div><h3>Instant</h3><p>Sign up and get your link and code straight away.</p></div>
+    <div class="fyt-aff-fact"><img class="fyt-aff-ic3" src="/wp-content/react-home/wp-affiliate/fyt-aff-ic-dashboard.jpg" alt=""><div class="fyt-aff-k">Content</div><h3>Creatives ready</h3><p>Banners, social assets and email templates, made for you.</p></div>
+    <div class="fyt-aff-fact"><img class="fyt-aff-ic3" src="/wp-content/react-home/wp-affiliate/fyt-aff-ic-manager.jpg" alt=""><div class="fyt-aff-k">Support</div><h3>A real manager</h3><p>A dedicated affiliate manager for questions, strategy and promo material.</p></div>
+  </div>
+</div></section>
+
+
+<section class="fyt-aff-steps" id="fyt-aff-steps" data-section="04-steps"><div class="fyt-aff-wrap">
+  <div class="fyt-aff-sh"><h2 class="fyt-aff-U">Three steps.<br><span class="fyt-aff-grad">Zero waiting.</span></h2><p>Approval is instant, so you can post your link the same day you sign up.</p></div>
+  <img class="fyt-aff-trio" src="/wp-content/react-home/wp-affiliate/fyt-aff-steps-trio.jpg" alt="" data-motion="trio">
+  <div class="fyt-aff-rail" data-motion="rail">
+    <div class="fyt-aff-st"><div class="fyt-aff-node">1</div><h3>Sign up</h3><p>Fill in the short form below. Approval is instant.</p></div>
+    <div class="fyt-aff-st"><div class="fyt-aff-node">2</div><h3>Share</h3><p>Post your link or personal code where your audience already is.</p><span class="fyt-aff-code">YOURCODE <em>+<span data-disc>2%</span> off for them</em></span></div>
+    <div class="fyt-aff-st"><div class="fyt-aff-node">3</div><h3>Get paid</h3><p>Earn <span data-rate>30%</span> on every purchase. Request a payout in crypto or via Rise from <span data-min>$100</span>.</p></div>
+  </div>
+</div></section>
+
+
+<section class="fyt-aff-calc" id="fyt-aff-calc" data-section="05-calculator"><div class="fyt-aff-wrap"><div class="fyt-aff-box" data-calc>
+  <img class="fyt-aff-pie" src="/wp-content/react-home/wp-affiliate/fyt-aff-calc-pie.jpg" alt="" data-motion="pie">
+  <span class="fyt-aff-tag">Illustrative</span>
+  <h2 class="fyt-aff-U">Do the maths.</h2>
+  <div class="fyt-aff-k">You could earn up to, per month</div>
+  <div class="fyt-aff-v fyt-aff-grad" data-o="month">$900</div>
+  <div class="fyt-aff-y">Up to <b data-o="year">$10,800</b> a year at a flat <span data-rate>30%</span></div>
+  <div class="fyt-aff-sls">
+    <div class="fyt-aff-sl"><label>Purchases by your referrals, per month <b data-o="refs">20</b></label><input type="range" name="refs" min="1" max="200" value="20"></div>
+    <div class="fyt-aff-sl"><label>Average order value <b data-o="aov">$150</b></label><input type="range" name="aov" min="20" max="1000" step="5" value="150"></div>
+  </div>
+  <p class="fyt-aff-note">Illustration only, not a forecast or promise of earnings. Commission = <span data-rate>30%</span> × purchases × what the trader actually pays after coupons (your audience's extra <span data-disc>2%</span> off included). Real results depend on your audience and activity.</p>
+</div></div></section>
+
+
+<section class="fyt-aff-proof" id="fyt-aff-proof" data-section="06-proof"><div class="fyt-aff-wrap">
+  <div class="fyt-aff-phd"><h2 class="fyt-aff-U">Traders already trust FYT.</h2><p>Your audience can check the brand before they buy.</p></div>
+  <div class="fyt-aff-proofg fyt-aff-proof-in">
+    <div class="fyt-aff-pc fyt-aff-rate"><div class="fyt-aff-pk">Trustindex</div><div class="fyt-aff-big4"><span class="fyt-aff-cnt" data-to="4.6" data-dec="1">4.6</span><small>/5</small></div><div class="fyt-aff-stars"><i></i><i></i><i></i><i></i><i></i></div><p>from 1,755 trader reviews</p></div>
+    <div class="fyt-aff-pc fyt-aff-trd"><div class="fyt-aff-pk">Traders rewarded</div><div class="fyt-aff-big4"><span class="fyt-aff-cnt" data-to="4026" data-dec="0">4,026</span><span class="fyt-aff-pl">+</span></div><p>traders already rewarded by FYT. A brand your audience can check.</p></div>
+    <div class="fyt-aff-pc fyt-aff-quote"><div class="fyt-aff-qm">“</div><div class="fyt-aff-q">Share your link once. Every time your audience buys, 30% is yours.</div><div class="fyt-aff-who"><span>FYT Affiliate Team</span></div></div>
+  </div>
+</div></section>
+
+
+<section class="fyt-aff-band" id="fyt-aff-cta-band" data-section="07-cta-band"><div class="fyt-aff-wrap"><h2 class="fyt-aff-U">Your code<br>is waiting.</h2><a class="fyt-aff-btn" href="#fyt-aff-join"><span data-k="cta">Become an Affiliate</span> →</a></div></section>
+
+
+<section class="fyt-aff-join" id="fyt-aff-join" data-section="08-faq-form"><div class="fyt-aff-wrap fyt-aff-jg">
+  <div>
+    <h2 class="fyt-aff-U">Before you sign up</h2>
+    <div class="fyt-aff-faq">
+      <div class="fyt-aff-faq-i fyt-aff-open"><div class="fyt-aff-faq-q">How is my commission calculated?</div><div class="fyt-aff-faq-a">A flat <span data-rate>30%</span> of what the trader actually pays at checkout, after coupons. A $100 checkout is $30 to you. That's an example, not a promise of earnings.</div></div>
+      <div class="fyt-aff-faq-i"><div class="fyt-aff-faq-q">Do I earn when they buy again?</div><div class="fyt-aff-faq-a">Yes. Every purchase is counted separately, so you earn <span data-rate>30%</span> each time your referral buys.</div></div>
+      <div class="fyt-aff-faq-i"><div class="fyt-aff-faq-q">How do I get paid?</div><div class="fyt-aff-faq-a">Once you've earned <span data-min>$100</span> in commission, request a payout in crypto or via Rise.</div></div>
+      <div class="fyt-aff-faq-i"><div class="fyt-aff-faq-q">How long is a click tracked?</div><div class="fyt-aff-faq-a"><span data-cookie>60</span> days from the click on your link (the cookie window).</div></div>
+      <div class="fyt-aff-faq-i"><div class="fyt-aff-faq-q">Is there an activity rule?</div><div class="fyt-aff-faq-a">Separate from link tracking: if you make no new sales for <span data-inact>60</span> days in a row, your rate moves to <span data-inact-rate>18%</span>. It returns to <span data-rate>30%</span> after <span data-recover>5</span> new sales.</div></div>
+      <div class="fyt-aff-faq-i"><div class="fyt-aff-faq-q">Who can join, and how fast?</div><div class="fyt-aff-faq-a">Trading creators, educators, community owners and YouTubers. Approval is instant.</div></div>
+    </div>
+  </div>
+    <form class="fyt-aff-form" id="fyt-aff-form" novalidate data-motion="form">
+    <h3>Get your code</h3><p class="fyt-aff-fs">Approval is instant. Your link and code live in your dashboard.</p>
+    <div class="fyt-aff-fld"><label for="fyt-aff-f-name">Full name</label><input class="fyt-aff-in" id="fyt-aff-f-name" name="fyt_aff_name" type="text" autocomplete="name" placeholder="Alex Morgan" required></div>
+    <div class="fyt-aff-fld"><label for="fyt-aff-f-email">Email</label><input class="fyt-aff-in" id="fyt-aff-f-email" name="fyt_aff_email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></div>
+    <div class="fyt-aff-fld"><label for="fyt-aff-f-handle">Social handle (X / IG / YouTube)</label><div class="fyt-aff-in fyt-aff-pre"><b>@</b><input class="fyt-aff-pin" id="fyt-aff-f-handle" name="fyt_aff_handle" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourhandle" required></div></div>
+    <div class="fyt-aff-f2"><div class="fyt-aff-fld"><label id="fyt-aff-f-country-l">Country</label><div class="fyt-aff-cbx"><button type="button" class="fyt-aff-in fyt-aff-sel" id="fyt-aff-f-country" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fyt-aff-f-country-l fyt-aff-f-country"><span class="fyt-aff-sv">Select your country</span></button><ul class="fyt-aff-lbx" role="listbox" tabindex="-1" aria-labelledby="fyt-aff-f-country-l" hidden><li role="option" id="fyt-aff-c-AF" data-v="AF" aria-selected="false">Afghanistan</li><li role="option" id="fyt-aff-c-AX" data-v="AX" aria-selected="false">Åland Islands</li><li role="option" id="fyt-aff-c-AL" data-v="AL" aria-selected="false">Albania</li><li role="option" id="fyt-aff-c-DZ" data-v="DZ" aria-selected="false">Algeria</li><li role="option" id="fyt-aff-c-AS" data-v="AS" aria-selected="false">American Samoa</li><li role="option" id="fyt-aff-c-AD" data-v="AD" aria-selected="false">Andorra</li><li role="option" id="fyt-aff-c-AO" data-v="AO" aria-selected="false">Angola</li><li role="option" id="fyt-aff-c-AI" data-v="AI" aria-selected="false">Anguilla</li><li role="option" id="fyt-aff-c-AQ" data-v="AQ" aria-selected="false">Antarctica</li><li role="option" id="fyt-aff-c-AG" data-v="AG" aria-selected="false">Antigua and Barbuda</li><li role="option" id="fyt-aff-c-AR" data-v="AR" aria-selected="false">Argentina</li><li role="option" id="fyt-aff-c-AM" data-v="AM" aria-selected="false">Armenia</li><li role="option" id="fyt-aff-c-AW" data-v="AW" aria-selected="false">Aruba</li><li role="option" id="fyt-aff-c-AU" data-v="AU" aria-selected="false">Australia</li><li role="option" id="fyt-aff-c-AT" data-v="AT" aria-selected="false">Austria</li><li role="option" id="fyt-aff-c-AZ" data-v="AZ" aria-selected="false">Azerbaijan</li><li role="option" id="fyt-aff-c-BS" data-v="BS" aria-selected="false">Bahamas</li><li role="option" id="fyt-aff-c-BH" data-v="BH" aria-selected="false">Bahrain</li><li role="option" id="fyt-aff-c-BD" data-v="BD" aria-selected="false">Bangladesh</li><li role="option" id="fyt-aff-c-BB" data-v="BB" aria-selected="false">Barbados</li><li role="option" id="fyt-aff-c-BY" data-v="BY" aria-selected="false">Belarus</li><li role="option" id="fyt-aff-c-BE" data-v="BE" aria-selected="false">Belgium</li><li role="option" id="fyt-aff-c-PW" data-v="PW" aria-selected="false">Belau</li><li role="option" id="fyt-aff-c-BZ" data-v="BZ" aria-selected="false">Belize</li><li role="option" id="fyt-aff-c-BJ" data-v="BJ" aria-selected="false">Benin</li><li role="option" id="fyt-aff-c-BM" data-v="BM" aria-selected="false">Bermuda</li><li role="option" id="fyt-aff-c-BT" data-v="BT" aria-selected="false">Bhutan</li><li role="option" id="fyt-aff-c-BO" data-v="BO" aria-selected="false">Bolivia</li><li role="option" id="fyt-aff-c-BQ" data-v="BQ" aria-selected="false">Bonaire, Saint Eustatius and Saba</li><li role="option" id="fyt-aff-c-BA" data-v="BA" aria-selected="false">Bosnia and Herzegovina</li><li role="option" id="fyt-aff-c-BW" data-v="BW" aria-selected="false">Botswana</li><li role="option" id="fyt-aff-c-BV" data-v="BV" aria-selected="false">Bouvet Island</li><li role="option" id="fyt-aff-c-BR" data-v="BR" aria-selected="false">Brazil</li><li role="option" id="fyt-aff-c-IO" data-v="IO" aria-selected="false">British Indian Ocean Territory</li><li role="option" id="fyt-aff-c-BN" data-v="BN" aria-selected="false">Brunei</li><li role="option" id="fyt-aff-c-BG" data-v="BG" aria-selected="false">Bulgaria</li><li role="option" id="fyt-aff-c-BF" data-v="BF" aria-selected="false">Burkina Faso</li><li role="option" id="fyt-aff-c-BI" data-v="BI" aria-selected="false">Burundi</li><li role="option" id="fyt-aff-c-KH" data-v="KH" aria-selected="false">Cambodia</li><li role="option" id="fyt-aff-c-CM" data-v="CM" aria-selected="false">Cameroon</li><li role="option" id="fyt-aff-c-CA" data-v="CA" aria-selected="false">Canada</li><li role="option" id="fyt-aff-c-CV" data-v="CV" aria-selected="false">Cape Verde</li><li role="option" id="fyt-aff-c-KY" data-v="KY" aria-selected="false">Cayman Islands</li><li role="option" id="fyt-aff-c-CF" data-v="CF" aria-selected="false">Central African Republic</li><li role="option" id="fyt-aff-c-TD" data-v="TD" aria-selected="false">Chad</li><li role="option" id="fyt-aff-c-CL" data-v="CL" aria-selected="false">Chile</li><li role="option" id="fyt-aff-c-CN" data-v="CN" aria-selected="false">China</li><li role="option" id="fyt-aff-c-CX" data-v="CX" aria-selected="false">Christmas Island</li><li role="option" id="fyt-aff-c-CC" data-v="CC" aria-selected="false">Cocos (Keeling) Islands</li><li role="option" id="fyt-aff-c-CO" data-v="CO" aria-selected="false">Colombia</li><li role="option" id="fyt-aff-c-KM" data-v="KM" aria-selected="false">Comoros</li><li role="option" id="fyt-aff-c-CG" data-v="CG" aria-selected="false">Congo (Brazzaville)</li><li role="option" id="fyt-aff-c-CD" data-v="CD" aria-selected="false">Congo (Kinshasa)</li><li role="option" id="fyt-aff-c-CK" data-v="CK" aria-selected="false">Cook Islands</li><li role="option" id="fyt-aff-c-CR" data-v="CR" aria-selected="false">Costa Rica</li><li role="option" id="fyt-aff-c-HR" data-v="HR" aria-selected="false">Croatia</li><li role="option" id="fyt-aff-c-CU" data-v="CU" aria-selected="false">Cuba</li><li role="option" id="fyt-aff-c-CW" data-v="CW" aria-selected="false">Cura&amp;ccedil;ao</li><li role="option" id="fyt-aff-c-CY" data-v="CY" aria-selected="false">Cyprus</li><li role="option" id="fyt-aff-c-CZ" data-v="CZ" aria-selected="false">Czech Republic</li><li role="option" id="fyt-aff-c-DK" data-v="DK" aria-selected="false">Denmark</li><li role="option" id="fyt-aff-c-DJ" data-v="DJ" aria-selected="false">Djibouti</li><li role="option" id="fyt-aff-c-DM" data-v="DM" aria-selected="false">Dominica</li><li role="option" id="fyt-aff-c-DO" data-v="DO" aria-selected="false">Dominican Republic</li><li role="option" id="fyt-aff-c-EC" data-v="EC" aria-selected="false">Ecuador</li><li role="option" id="fyt-aff-c-EG" data-v="EG" aria-selected="false">Egypt</li><li role="option" id="fyt-aff-c-SV" data-v="SV" aria-selected="false">El Salvador</li><li role="option" id="fyt-aff-c-GQ" data-v="GQ" aria-selected="false">Equatorial Guinea</li><li role="option" id="fyt-aff-c-ER" data-v="ER" aria-selected="false">Eritrea</li><li role="option" id="fyt-aff-c-EE" data-v="EE" aria-selected="false">Estonia</li><li role="option" id="fyt-aff-c-ET" data-v="ET" aria-selected="false">Ethiopia</li><li role="option" id="fyt-aff-c-FK" data-v="FK" aria-selected="false">Falkland Islands</li><li role="option" id="fyt-aff-c-FO" data-v="FO" aria-selected="false">Faroe Islands</li><li role="option" id="fyt-aff-c-FJ" data-v="FJ" aria-selected="false">Fiji</li><li role="option" id="fyt-aff-c-FI" data-v="FI" aria-selected="false">Finland</li><li role="option" id="fyt-aff-c-FR" data-v="FR" aria-selected="false">France</li><li role="option" id="fyt-aff-c-GF" data-v="GF" aria-selected="false">French Guiana</li><li role="option" id="fyt-aff-c-PF" data-v="PF" aria-selected="false">French Polynesia</li><li role="option" id="fyt-aff-c-TF" data-v="TF" aria-selected="false">French Southern Territories</li><li role="option" id="fyt-aff-c-GA" data-v="GA" aria-selected="false">Gabon</li><li role="option" id="fyt-aff-c-GM" data-v="GM" aria-selected="false">Gambia</li><li role="option" id="fyt-aff-c-GE" data-v="GE" aria-selected="false">Georgia</li><li role="option" id="fyt-aff-c-DE" data-v="DE" aria-selected="false">Germany</li><li role="option" id="fyt-aff-c-GH" data-v="GH" aria-selected="false">Ghana</li><li role="option" id="fyt-aff-c-GI" data-v="GI" aria-selected="false">Gibraltar</li><li role="option" id="fyt-aff-c-GR" data-v="GR" aria-selected="false">Greece</li><li role="option" id="fyt-aff-c-GL" data-v="GL" aria-selected="false">Greenland</li><li role="option" id="fyt-aff-c-GD" data-v="GD" aria-selected="false">Grenada</li><li role="option" id="fyt-aff-c-GP" data-v="GP" aria-selected="false">Guadeloupe</li><li role="option" id="fyt-aff-c-GU" data-v="GU" aria-selected="false">Guam</li><li role="option" id="fyt-aff-c-GT" data-v="GT" aria-selected="false">Guatemala</li><li role="option" id="fyt-aff-c-GG" data-v="GG" aria-selected="false">Guernsey</li><li role="option" id="fyt-aff-c-GN" data-v="GN" aria-selected="false">Guinea</li><li role="option" id="fyt-aff-c-GW" data-v="GW" aria-selected="false">Guinea-Bissau</li><li role="option" id="fyt-aff-c-GY" data-v="GY" aria-selected="false">Guyana</li><li role="option" id="fyt-aff-c-HT" data-v="HT" aria-selected="false">Haiti</li><li role="option" id="fyt-aff-c-HM" data-v="HM" aria-selected="false">Heard Island and McDonald Islands</li><li role="option" id="fyt-aff-c-HN" data-v="HN" aria-selected="false">Honduras</li><li role="option" id="fyt-aff-c-HK" data-v="HK" aria-selected="false">Hong Kong</li><li role="option" id="fyt-aff-c-HU" data-v="HU" aria-selected="false">Hungary</li><li role="option" id="fyt-aff-c-IS" data-v="IS" aria-selected="false">Iceland</li><li role="option" id="fyt-aff-c-IN" data-v="IN" aria-selected="false">India</li><li role="option" id="fyt-aff-c-ID" data-v="ID" aria-selected="false">Indonesia</li><li role="option" id="fyt-aff-c-IR" data-v="IR" aria-selected="false">Iran</li><li role="option" id="fyt-aff-c-IQ" data-v="IQ" aria-selected="false">Iraq</li><li role="option" id="fyt-aff-c-IE" data-v="IE" aria-selected="false">Ireland</li><li role="option" id="fyt-aff-c-IM" data-v="IM" aria-selected="false">Isle of Man</li><li role="option" id="fyt-aff-c-IL" data-v="IL" aria-selected="false">Israel</li><li role="option" id="fyt-aff-c-IT" data-v="IT" aria-selected="false">Italy</li><li role="option" id="fyt-aff-c-CI" data-v="CI" aria-selected="false">Ivory Coast</li><li role="option" id="fyt-aff-c-JM" data-v="JM" aria-selected="false">Jamaica</li><li role="option" id="fyt-aff-c-JP" data-v="JP" aria-selected="false">Japan</li><li role="option" id="fyt-aff-c-JE" data-v="JE" aria-selected="false">Jersey</li><li role="option" id="fyt-aff-c-JO" data-v="JO" aria-selected="false">Jordan</li><li role="option" id="fyt-aff-c-KZ" data-v="KZ" aria-selected="false">Kazakhstan</li><li role="option" id="fyt-aff-c-KE" data-v="KE" aria-selected="false">Kenya</li><li role="option" id="fyt-aff-c-KI" data-v="KI" aria-selected="false">Kiribati</li><li role="option" id="fyt-aff-c-KW" data-v="KW" aria-selected="false">Kuwait</li><li role="option" id="fyt-aff-c-KG" data-v="KG" aria-selected="false">Kyrgyzstan</li><li role="option" id="fyt-aff-c-LA" data-v="LA" aria-selected="false">Laos</li><li role="option" id="fyt-aff-c-LV" data-v="LV" aria-selected="false">Latvia</li><li role="option" id="fyt-aff-c-LB" data-v="LB" aria-selected="false">Lebanon</li><li role="option" id="fyt-aff-c-LS" data-v="LS" aria-selected="false">Lesotho</li><li role="option" id="fyt-aff-c-LR" data-v="LR" aria-selected="false">Liberia</li><li role="option" id="fyt-aff-c-LY" data-v="LY" aria-selected="false">Libya</li><li role="option" id="fyt-aff-c-LI" data-v="LI" aria-selected="false">Liechtenstein</li><li role="option" id="fyt-aff-c-LT" data-v="LT" aria-selected="false">Lithuania</li><li role="option" id="fyt-aff-c-LU" data-v="LU" aria-selected="false">Luxembourg</li><li role="option" id="fyt-aff-c-MO" data-v="MO" aria-selected="false">Macao</li><li role="option" id="fyt-aff-c-MK" data-v="MK" aria-selected="false">North Macedonia</li><li role="option" id="fyt-aff-c-MG" data-v="MG" aria-selected="false">Madagascar</li><li role="option" id="fyt-aff-c-MW" data-v="MW" aria-selected="false">Malawi</li><li role="option" id="fyt-aff-c-MY" data-v="MY" aria-selected="false">Malaysia</li><li role="option" id="fyt-aff-c-MV" data-v="MV" aria-selected="false">Maldives</li><li role="option" id="fyt-aff-c-ML" data-v="ML" aria-selected="false">Mali</li><li role="option" id="fyt-aff-c-MT" data-v="MT" aria-selected="false">Malta</li><li role="option" id="fyt-aff-c-MH" data-v="MH" aria-selected="false">Marshall Islands</li><li role="option" id="fyt-aff-c-MQ" data-v="MQ" aria-selected="false">Martinique</li><li role="option" id="fyt-aff-c-MR" data-v="MR" aria-selected="false">Mauritania</li><li role="option" id="fyt-aff-c-MU" data-v="MU" aria-selected="false">Mauritius</li><li role="option" id="fyt-aff-c-YT" data-v="YT" aria-selected="false">Mayotte</li><li role="option" id="fyt-aff-c-MX" data-v="MX" aria-selected="false">Mexico</li><li role="option" id="fyt-aff-c-FM" data-v="FM" aria-selected="false">Micronesia</li><li role="option" id="fyt-aff-c-MD" data-v="MD" aria-selected="false">Moldova</li><li role="option" id="fyt-aff-c-MC" data-v="MC" aria-selected="false">Monaco</li><li role="option" id="fyt-aff-c-MN" data-v="MN" aria-selected="false">Mongolia</li><li role="option" id="fyt-aff-c-ME" data-v="ME" aria-selected="false">Montenegro</li><li role="option" id="fyt-aff-c-MS" data-v="MS" aria-selected="false">Montserrat</li><li role="option" id="fyt-aff-c-MA" data-v="MA" aria-selected="false">Morocco</li><li role="option" id="fyt-aff-c-MZ" data-v="MZ" aria-selected="false">Mozambique</li><li role="option" id="fyt-aff-c-MM" data-v="MM" aria-selected="false">Myanmar</li><li role="option" id="fyt-aff-c-NA" data-v="NA" aria-selected="false">Namibia</li><li role="option" id="fyt-aff-c-NR" data-v="NR" aria-selected="false">Nauru</li><li role="option" id="fyt-aff-c-NP" data-v="NP" aria-selected="false">Nepal</li><li role="option" id="fyt-aff-c-NL" data-v="NL" aria-selected="false">Netherlands</li><li role="option" id="fyt-aff-c-NC" data-v="NC" aria-selected="false">New Caledonia</li><li role="option" id="fyt-aff-c-NZ" data-v="NZ" aria-selected="false">New Zealand</li><li role="option" id="fyt-aff-c-NI" data-v="NI" aria-selected="false">Nicaragua</li><li role="option" id="fyt-aff-c-NE" data-v="NE" aria-selected="false">Niger</li><li role="option" id="fyt-aff-c-NG" data-v="NG" aria-selected="false">Nigeria</li><li role="option" id="fyt-aff-c-NU" data-v="NU" aria-selected="false">Niue</li><li role="option" id="fyt-aff-c-NF" data-v="NF" aria-selected="false">Norfolk Island</li><li role="option" id="fyt-aff-c-MP" data-v="MP" aria-selected="false">Northern Mariana Islands</li><li role="option" id="fyt-aff-c-KP" data-v="KP" aria-selected="false">North Korea</li><li role="option" id="fyt-aff-c-NO" data-v="NO" aria-selected="false">Norway</li><li role="option" id="fyt-aff-c-OM" data-v="OM" aria-selected="false">Oman</li><li role="option" id="fyt-aff-c-PK" data-v="PK" aria-selected="false">Pakistan</li><li role="option" id="fyt-aff-c-PS" data-v="PS" aria-selected="false">Palestinian Territory</li><li role="option" id="fyt-aff-c-PA" data-v="PA" aria-selected="false">Panama</li><li role="option" id="fyt-aff-c-PG" data-v="PG" aria-selected="false">Papua New Guinea</li><li role="option" id="fyt-aff-c-PY" data-v="PY" aria-selected="false">Paraguay</li><li role="option" id="fyt-aff-c-PE" data-v="PE" aria-selected="false">Peru</li><li role="option" id="fyt-aff-c-PH" data-v="PH" aria-selected="false">Philippines</li><li role="option" id="fyt-aff-c-PN" data-v="PN" aria-selected="false">Pitcairn</li><li role="option" id="fyt-aff-c-PL" data-v="PL" aria-selected="false">Poland</li><li role="option" id="fyt-aff-c-PT" data-v="PT" aria-selected="false">Portugal</li><li role="option" id="fyt-aff-c-PR" data-v="PR" aria-selected="false">Puerto Rico</li><li role="option" id="fyt-aff-c-QA" data-v="QA" aria-selected="false">Qatar</li><li role="option" id="fyt-aff-c-RE" data-v="RE" aria-selected="false">Reunion</li><li role="option" id="fyt-aff-c-RO" data-v="RO" aria-selected="false">Romania</li><li role="option" id="fyt-aff-c-RU" data-v="RU" aria-selected="false">Russia</li><li role="option" id="fyt-aff-c-RW" data-v="RW" aria-selected="false">Rwanda</li><li role="option" id="fyt-aff-c-BL" data-v="BL" aria-selected="false">Saint Barth&amp;eacute;lemy</li><li role="option" id="fyt-aff-c-SH" data-v="SH" aria-selected="false">Saint Helena</li><li role="option" id="fyt-aff-c-KN" data-v="KN" aria-selected="false">Saint Kitts and Nevis</li><li role="option" id="fyt-aff-c-LC" data-v="LC" aria-selected="false">Saint Lucia</li><li role="option" id="fyt-aff-c-MF" data-v="MF" aria-selected="false">Saint Martin (French part)</li><li role="option" id="fyt-aff-c-SX" data-v="SX" aria-selected="false">Saint Martin (Dutch part)</li><li role="option" id="fyt-aff-c-PM" data-v="PM" aria-selected="false">Saint Pierre and Miquelon</li><li role="option" id="fyt-aff-c-VC" data-v="VC" aria-selected="false">Saint Vincent and the Grenadines</li><li role="option" id="fyt-aff-c-SM" data-v="SM" aria-selected="false">San Marino</li><li role="option" id="fyt-aff-c-ST" data-v="ST" aria-selected="false">S&amp;atilde;o Tom&amp;eacute; and Pr&amp;iacute;ncipe</li><li role="option" id="fyt-aff-c-SA" data-v="SA" aria-selected="false">Saudi Arabia</li><li role="option" id="fyt-aff-c-SN" data-v="SN" aria-selected="false">Senegal</li><li role="option" id="fyt-aff-c-RS" data-v="RS" aria-selected="false">Serbia</li><li role="option" id="fyt-aff-c-SC" data-v="SC" aria-selected="false">Seychelles</li><li role="option" id="fyt-aff-c-SL" data-v="SL" aria-selected="false">Sierra Leone</li><li role="option" id="fyt-aff-c-SG" data-v="SG" aria-selected="false">Singapore</li><li role="option" id="fyt-aff-c-SK" data-v="SK" aria-selected="false">Slovakia</li><li role="option" id="fyt-aff-c-SI" data-v="SI" aria-selected="false">Slovenia</li><li role="option" id="fyt-aff-c-SB" data-v="SB" aria-selected="false">Solomon Islands</li><li role="option" id="fyt-aff-c-SO" data-v="SO" aria-selected="false">Somalia</li><li role="option" id="fyt-aff-c-ZA" data-v="ZA" aria-selected="false">South Africa</li><li role="option" id="fyt-aff-c-GS" data-v="GS" aria-selected="false">South Georgia/Sandwich Islands</li><li role="option" id="fyt-aff-c-KR" data-v="KR" aria-selected="false">South Korea</li><li role="option" id="fyt-aff-c-SS" data-v="SS" aria-selected="false">South Sudan</li><li role="option" id="fyt-aff-c-ES" data-v="ES" aria-selected="false">Spain</li><li role="option" id="fyt-aff-c-LK" data-v="LK" aria-selected="false">Sri Lanka</li><li role="option" id="fyt-aff-c-SD" data-v="SD" aria-selected="false">Sudan</li><li role="option" id="fyt-aff-c-SR" data-v="SR" aria-selected="false">Suriname</li><li role="option" id="fyt-aff-c-SJ" data-v="SJ" aria-selected="false">Svalbard and Jan Mayen</li><li role="option" id="fyt-aff-c-SZ" data-v="SZ" aria-selected="false">Swaziland</li><li role="option" id="fyt-aff-c-SE" data-v="SE" aria-selected="false">Sweden</li><li role="option" id="fyt-aff-c-CH" data-v="CH" aria-selected="false">Switzerland</li><li role="option" id="fyt-aff-c-SY" data-v="SY" aria-selected="false">Syria</li><li role="option" id="fyt-aff-c-TW" data-v="TW" aria-selected="false">Taiwan</li><li role="option" id="fyt-aff-c-TJ" data-v="TJ" aria-selected="false">Tajikistan</li><li role="option" id="fyt-aff-c-TZ" data-v="TZ" aria-selected="false">Tanzania</li><li role="option" id="fyt-aff-c-TH" data-v="TH" aria-selected="false">Thailand</li><li role="option" id="fyt-aff-c-TL" data-v="TL" aria-selected="false">Timor-Leste</li><li role="option" id="fyt-aff-c-TG" data-v="TG" aria-selected="false">Togo</li><li role="option" id="fyt-aff-c-TK" data-v="TK" aria-selected="false">Tokelau</li><li role="option" id="fyt-aff-c-TO" data-v="TO" aria-selected="false">Tonga</li><li role="option" id="fyt-aff-c-TT" data-v="TT" aria-selected="false">Trinidad and Tobago</li><li role="option" id="fyt-aff-c-TN" data-v="TN" aria-selected="false">Tunisia</li><li role="option" id="fyt-aff-c-TR" data-v="TR" aria-selected="false">Turkey</li><li role="option" id="fyt-aff-c-TM" data-v="TM" aria-selected="false">Turkmenistan</li><li role="option" id="fyt-aff-c-TC" data-v="TC" aria-selected="false">Turks and Caicos Islands</li><li role="option" id="fyt-aff-c-TV" data-v="TV" aria-selected="false">Tuvalu</li><li role="option" id="fyt-aff-c-UG" data-v="UG" aria-selected="false">Uganda</li><li role="option" id="fyt-aff-c-UA" data-v="UA" aria-selected="false">Ukraine</li><li role="option" id="fyt-aff-c-AE" data-v="AE" aria-selected="false">United Arab Emirates</li><li role="option" id="fyt-aff-c-GB" data-v="GB" aria-selected="false">United Kingdom (UK)</li><li role="option" id="fyt-aff-c-US" data-v="US" aria-selected="false">United States (US)</li><li role="option" id="fyt-aff-c-UM" data-v="UM" aria-selected="false">United States (US) Minor Outlying Islands</li><li role="option" id="fyt-aff-c-UY" data-v="UY" aria-selected="false">Uruguay</li><li role="option" id="fyt-aff-c-UZ" data-v="UZ" aria-selected="false">Uzbekistan</li><li role="option" id="fyt-aff-c-VU" data-v="VU" aria-selected="false">Vanuatu</li><li role="option" id="fyt-aff-c-VA" data-v="VA" aria-selected="false">Vatican</li><li role="option" id="fyt-aff-c-VE" data-v="VE" aria-selected="false">Venezuela</li><li role="option" id="fyt-aff-c-VN" data-v="VN" aria-selected="false">Vietnam</li><li role="option" id="fyt-aff-c-VG" data-v="VG" aria-selected="false">Virgin Islands (British)</li><li role="option" id="fyt-aff-c-VI" data-v="VI" aria-selected="false">Virgin Islands (US)</li><li role="option" id="fyt-aff-c-WF" data-v="WF" aria-selected="false">Wallis and Futuna</li><li role="option" id="fyt-aff-c-EH" data-v="EH" aria-selected="false">Western Sahara</li><li role="option" id="fyt-aff-c-WS" data-v="WS" aria-selected="false">Samoa</li><li role="option" id="fyt-aff-c-YE" data-v="YE" aria-selected="false">Yemen</li><li role="option" id="fyt-aff-c-ZM" data-v="ZM" aria-selected="false">Zambia</li><li role="option" id="fyt-aff-c-ZW" data-v="ZW" aria-selected="false">Zimbabwe</li></ul><input type="hidden" name="fyt_aff_country" value=""></div></div><div class="fyt-aff-fld"><label for="fyt-aff-f-pass">Password</label><input class="fyt-aff-in" id="fyt-aff-f-pass" name="fyt_aff_pass" type="password" autocomplete="new-password" placeholder="••••••••" required></div></div>
+    <label class="fyt-aff-terms"><input class="fyt-aff-tcb" type="checkbox" name="fyt_aff_terms" required><i></i><span>I agree to the <a class="fyt-aff-tl" href="https://fundingyourtrades.com/terms-of-services/" target="_blank" rel="noopener">Affiliate Terms &amp; Conditions</a></span></label>
+    <button class="fyt-aff-btn fyt-aff-g" type="submit"><span data-k="cta">Become an Affiliate</span><span class="fyt-aff-ar">→</span></button>
+    <p class="fyt-aff-fnote"><span data-min>$100</span> minimum payout request</p>
+    <p class="fyt-aff-msg" role="alert" hidden></p>
+  </form>
+</div></section>
+<footer id="fyt-aff-footer" data-section="09-footer"><div class="fyt-aff-wrap">
+  <div class="fyt-aff-ft1"><a class="fyt-aff-lg" href="https://fundingyourtrades.com/" aria-label="Funding Your Trades home"><img src="/wp-content/react-home/wp-affiliate/fyt-aff-logo-white.png" alt="Funding Your Trades"></a><nav class="fyt-aff-fl"><a href="https://fundingyourtrades.com/terms-of-services/">Affiliate Terms</a><a href="https://fundingyourtrades.com/privacy-policy/">Privacy</a><a href="https://rewards.fundingyourtrades.com/">Rewards Proof</a><a href="https://fundingyourtrades.com/contact/">Contact</a><a href="https://fundingyourtrades.com/affiliate-account/">Affiliate Login</a></nav></div>
+  <p class="fyt-aff-disc">Clients are assigned demo accounts with simulated funds for trading purposes. All trading activity is carried out in a simulated environment. Commission examples on this page are illustrative and are not a guarantee of earnings.</p>
+  <p class="fyt-aff-cr">© 2026 Funding Your Trades</p>
+</div></footer>
+</div>
+<script id="fyt-aff-js">
+/* FYT affiliate page B "The Link". No dependencies. Motion per NEW DESIGNER's motion-spec.md. */
+(function(){
+var root=document.getElementById('fyt-aff'); if(!root||root.dataset.ready)return; root.dataset.ready='1';
+/* ==== single source of copy & offer numbers (from the design's copy.js) ==== */
+var COPY={rate:30,minPayout:100,audienceDiscount:2,inactivityDays:60,inactivityRate:18,recoverSales:5,cta:"Become an Affiliate",login:"Already a partner? Log in",eyebrow:"FYT Affiliate Program",cookieDays:60,approval:"Instant approval",payMethods:"Crypto or Rise"};
+/* SliceWP field names. COUNTRY_FIELD must match the custom field "Name" created in SliceWP (see README-INSTALL.md). */
+var CFG={COUNTRY_FIELD:'country',WEBSITE_FALLBACK:'https://x.com/{h}',HNP_WAIT_MS:2500};
+var $=function(s,c){return (c||root).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||root).querySelectorAll(s))};
+function each(s,f){$$(s).forEach(f)}
+each('[data-k]',function(el){var v=COPY[el.dataset.k];if(v!==undefined)el.textContent=v});
+each('[data-rate]',function(el){el.textContent=COPY.rate+'%'});
+each('[data-min]',function(el){el.textContent='$'+COPY.minPayout});
+each('[data-disc]',function(el){el.textContent=COPY.audienceDiscount+'%'});
+each('[data-inact]',function(el){el.textContent=COPY.inactivityDays});
+each('[data-inact-rate]',function(el){el.textContent=COPY.inactivityRate+'%'});
+each('[data-cookie]',function(el){el.textContent=COPY.cookieDays});
+each('[data-recover]',function(el){el.textContent=COPY.recoverSales});
+
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+root.classList.add(RM?'fyt-aff-rm':'fyt-aff-m');
+var eo=function(t){return 1-Math.pow(1-t,4)}; /* close to cubic-bezier(.16,1,.3,1) */
+function tween(ms,fn,done,ease){var t0=performance.now();(function f(n){var t=Math.min(1,(n-t0)/ms);fn((ease||eo)(t));if(t<1)requestAnimationFrame(f);else if(done)done()})(t0)}
+function onEnter(el,cb,opt){if(!el)return;if(!('IntersectionObserver' in window)){cb();return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();cb()}})},opt||{threshold:.2});io.observe(el)}
+var fmt=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+
+/* ==== default scroll reveal ==== */
+['.fyt-aff-sh>*','.fyt-aff-phd>*','.fyt-aff-calc .fyt-aff-box','.fyt-aff-jg>div:first-child>h2','.fyt-aff-faq-i','footer .fyt-aff-ft1','footer .fyt-aff-disc','footer .fyt-aff-cr','.fyt-aff-trio-w,.fyt-aff-trio'].forEach(function(s){
+  $$(s).forEach(function(el,i){el.setAttribute('data-rv','');el.style.setProperty('--fa-d',(RM?0:(i%6)*.09)+'s')})});
+each('[data-rv]',function(el){onEnter(el,function(){el.classList.add('fyt-aff-in-v')})});
+
+/* ==== calculator (always) ==== */
+var box=$('[data-calc]'),calcVal=null;
+if(box){var r=$('[name=refs]',box),a=$('[name=aov]',box),om=$$('[data-o=month]',box),oy=$$('[data-o=year]',box),pie=$('.fyt-aff-pie',box),shown=0,anim=0,ready=RM;
+  var maxM=r.max*a.max*COPY.rate/100;
+  function paint(m){om.forEach(function(e){e.textContent=fmt(m)});oy.forEach(function(e){e.textContent=fmt(m*12)});if(!RM)box.style.setProperty('--fa-glow',(Math.min(1,Math.sqrt(m/maxM))*40).toFixed(1)+'px')}
+  function target(){return (+r.value)*(+a.value)*COPY.rate/100}
+  function upd(fromInput){
+    $('[data-o=refs]',box).textContent=r.value;$('[data-o=aov]',box).textContent=fmt(+a.value);
+    [r,a].forEach(function(s){s.style.setProperty('--p',((s.value-s.min)/(s.max-s.min)*100)+'%')});
+    var to=target();
+    if(!ready||RM){if(RM)paint(to);shown=to;return}
+    var from=shown,id=++anim;tween(300,function(t){if(id!==anim)return;shown=from+(to-from)*t;paint(shown)});
+    if(fromInput&&pie){pie.classList.add('fyt-aff-pop');clearTimeout(pie._t);pie._t=setTimeout(function(){pie.classList.remove('fyt-aff-pop')},200)}
+  }
+  r.addEventListener('input',function(){upd(1)});a.addEventListener('input',function(){upd(1)});upd();
+  if(!RM){paint(0);onEnter(box,function(){var to=target();tween(1400,function(t){shown=to*t;paint(shown)},function(){ready=true})})}
+}
+
+/* ==== FAQ (works without motion too) ==== */
+each('.fyt-aff-faq-i',function(it,i){var q=$('.fyt-aff-faq-q',it),ans=$('.fyt-aff-faq-a',it);
+  if(!RM){var inner=document.createElement('div');while(ans.firstChild)inner.appendChild(ans.firstChild);ans.appendChild(inner)}
+  ans.id='fyt-aff-faq-a-'+i;q.setAttribute('role','button');q.tabIndex=0;q.setAttribute('aria-controls',ans.id);
+  var sync=function(){q.setAttribute('aria-expanded',it.classList.contains('fyt-aff-open')?'true':'false')};sync();
+  var tog=function(){it.classList.toggle('fyt-aff-open');sync()};
+  q.addEventListener('click',tog);q.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
+});
+
+var hero=$('.fyt-aff-hero'),join=$('#fyt-aff-join');
+
+/* ==== form: 5 design fields -> real SliceWP registration form ==== */
+var form=$('#fyt-aff-form'),msg=$('.fyt-aff-msg',form);
+var real=document.getElementById('slicewp-affiliate-register-form');
+if(real){var holder=real.closest('.elementor-widget-shortcode')||real.parentElement;
+  /* surface SliceWP notices (errors after a failed post, success) inside the design form */
+  var notes=$$('.slicewp-user-notice, .slicewp-notice',holder.parentElement||document).map(function(n){return n.textContent.trim()}).filter(Boolean);
+  if(holder&&!root.contains(holder))holder.classList.add('fyt-aff-src');
+  if(notes.length){msg.hidden=false;msg.textContent=notes.join(' ');if(/success/i.test(holder.className+notes.join(' ')))msg.classList.add('fyt-aff-ok');setTimeout(function(){join.scrollIntoView()},300)}
+}
+/* country listbox */
+var cb=$('#fyt-aff-f-country'),lb=$('.fyt-aff-lbx',form),cv=$('[name=fyt_aff_country]',form),opts=$$('li',lb),act=-1,typed='',tt;
+function setAct(i){if(act>-1)opts[act].classList.remove('fyt-aff-act');act=Math.max(0,Math.min(opts.length-1,i));opts[act].classList.add('fyt-aff-act');lb.setAttribute('aria-activedescendant',opts[act].id);var o=opts[act];if(o.offsetTop<lb.scrollTop)lb.scrollTop=o.offsetTop;else if(o.offsetTop+o.offsetHeight>lb.scrollTop+lb.clientHeight)lb.scrollTop=o.offsetTop+o.offsetHeight-lb.clientHeight}
+function openL(){lb.hidden=false;cb.setAttribute('aria-expanded','true');requestAnimationFrame(function(){lb.classList.add('fyt-aff-open')});var s=opts.findIndex(function(o){return o.dataset.v===cv.value});setAct(s>-1?s:0);lb.focus({preventScroll:true})}
+function closeL(f){lb.classList.remove('fyt-aff-open');cb.setAttribute('aria-expanded','false');setTimeout(function(){if(cb.getAttribute('aria-expanded')==='false')lb.hidden=true},RM?0:180);if(f)cb.focus()}
+function pick(i){var o=opts[i];opts.forEach(function(x){x.setAttribute('aria-selected','false')});o.setAttribute('aria-selected','true');cv.value=o.dataset.v;$('.fyt-aff-sv',cb).textContent=o.textContent;cb.classList.add('fyt-aff-has');cb.classList.remove('fyt-aff-bad');closeL(true)}
+cb.addEventListener('click',function(){cb.getAttribute('aria-expanded')==='true'?closeL():openL()});
+cb.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='Enter'||e.key===' '){e.preventDefault();openL()}});
+lb.addEventListener('keydown',function(e){var k=e.key;
+  if(k==='ArrowDown'){e.preventDefault();setAct(act+1)}else if(k==='ArrowUp'){e.preventDefault();setAct(act-1)}
+  else if(k==='Home'){e.preventDefault();setAct(0)}else if(k==='End'){e.preventDefault();setAct(opts.length-1)}
+  else if(k==='Enter'||k===' '){e.preventDefault();pick(act)}else if(k==='Escape'||k==='Tab'){closeL(k==='Escape')}
+  else if(k.length===1){clearTimeout(tt);typed+=k.toLowerCase();tt=setTimeout(function(){typed=''},600);var i=opts.findIndex(function(o){return o.textContent.toLowerCase().indexOf(typed)===0});if(i>-1)setAct(i)}});
+lb.addEventListener('click',function(e){var li=e.target.closest('li');if(li)pick(opts.indexOf(li))});
+document.addEventListener('click',function(e){if(!e.target.closest('.fyt-aff-cbx')&&cb.getAttribute('aria-expanded')==='true')closeL()});
+
+function slug(s){return (s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9._-]/g,'').replace(/^[._-]+|[._-]+$/g,'').slice(0,40)}
+function siteFrom(h){h=(h||'').trim();if(/^https?:\/\//i.test(h))return h;if(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(h))return 'https://'+h;var u=h.replace(/^@+/,'').replace(/[^\w.]/g,'');return u?CFG.WEBSITE_FALLBACK.replace('{h}',u):''}
+function setF(n,v){var el=real.querySelector('[name="'+n+'"]');if(!el)return false;if(el.type==='checkbox')el.checked=!!v;else{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))}return true}
+function say(t,ok){msg.hidden=!t;msg.textContent=t||'';msg.classList.toggle('fyt-aff-ok',!!ok)}
+form.addEventListener('input',function(e){var f=e.target.closest('.fyt-aff-in')||e.target.closest('.fyt-aff-pre');if(f)f.classList.remove('fyt-aff-bad');if(e.target.type==='checkbox')e.target.closest('.fyt-aff-terms').classList.remove('fyt-aff-bad')});
+form.addEventListener('submit',function(e){e.preventDefault();
+  var name=$('#fyt-aff-f-name').value.trim(),email=$('#fyt-aff-f-email').value.trim(),handle=$('#fyt-aff-f-handle').value.trim().replace(/^@+/,''),pass=$('#fyt-aff-f-pass').value,terms=$('.fyt-aff-tcb',form).checked,ctry=cv.value;
+  var bad=[];
+  if(!name)bad.push($('#fyt-aff-f-name'));
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))bad.push($('#fyt-aff-f-email'));
+  if(!handle)bad.push($('.fyt-aff-pre',form));
+  if(!ctry)bad.push(cb);
+  if(!pass)bad.push($('#fyt-aff-f-pass'));
+  bad.forEach(function(b){b.classList.add('fyt-aff-bad')});
+  if(!terms){$('.fyt-aff-terms',form).classList.add('fyt-aff-bad')}
+  if(bad.length||!terms){say(bad.length?'Please fill in every field.':'Please accept the Affiliate Terms & Conditions.');(bad[0]&&bad[0].focus?bad[0]:$('.fyt-aff-tcb',form)).focus&&(bad[0]||$('.fyt-aff-tcb',form)).focus();return}
+  if(!real){say('Preview only: the SliceWP form is not on this page, so nothing was submitted.');return}
+  if(!real.querySelector('[name=slicewp_token]')){say('Sign-up is temporarily unavailable. Please refresh the page.');return}
+  var parts=name.split(/\s+/),first=parts.shift(),last=parts.join(' ')||first;
+  var cname=$('.fyt-aff-sv',cb).textContent;
+  var login=(slug(email.split('@')[0])||'affiliate')+'-'+Math.floor(1000+Math.random()*9000);
+  setF('first_name',first);setF('last_name',last);setF('user_login',login);setF('user_email',email);setF('payment_email',email);
+  setF('password',pass);setF('password_confirm',pass);setF('website',siteFrom(handle));
+  setF('promotional_methods','Social handle: @'+handle+'\nCountry: '+cname+' ('+ctry+')');
+  setF(CFG.COUNTRY_FIELD,ctry);setF('terms_conditions',1);
+  var btn=$('button[type=submit]',form);btn.setAttribute('aria-busy','true');btn.disabled=true;say('');
+  /* SliceWP's own script fills its honeypot ~1.5s after load. We wait for it, we never fill it ourselves. */
+  var t0=Date.now();(function go(){var h=real.querySelector('[name=slicewp_hnp]');
+    if(h&&h.value){HTMLFormElement.prototype.submit.call(real);return}
+    if(Date.now()-t0<CFG.HNP_WAIT_MS){setTimeout(go,150);return}
+    btn.disabled=false;btn.removeAttribute('aria-busy');say('Sign-up could not start. Please refresh the page and try again.')})();
+});
+
+if(RM)return; /* ================= motion only below ================= */
+
+/* hero headline: per-letter rise */
+function splitLetters(el){var n=0;
+  (function walk(node){Array.prototype.slice.call(node.childNodes).forEach(function(c){
+    if(c.nodeType===3){var frag=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){frag.appendChild(document.createTextNode(w));return}
+        var ws=document.createElement('span');ws.className='fyt-aff-w';w.split('').forEach(function(ch){var s=document.createElement('span');s.className='fyt-aff-ch';s.textContent=ch;s.style.transitionDelay=(n++*22)+'ms';ws.appendChild(s)});frag.appendChild(ws)});c.parentNode.replaceChild(frag,c)}
+    else if(c.nodeType===1){if(c.classList.contains('fyt-aff-grad')){var ws=document.createElement('span');ws.className='fyt-aff-w';c.parentNode.insertBefore(ws,c);ws.appendChild(c);c.classList.add('fyt-aff-ch');c.style.transitionDelay=(n++*22)+'ms';n+=2}else walk(c)}})})(el);return n}
+var h1=$('.fyt-aff-h-top'),h2=$('.fyt-aff-h-bot'),art=$('.fyt-aff-h-art');
+var o1=h1.innerHTML,o2=h2.innerHTML,n1=splitLetters(h1),n2=splitLetters(h2);
+/* after the rise, put the original text back so kerning is exactly the static design */
+function unsplit(el,orig,n,delay){setTimeout(function(){el.innerHTML=orig},delay+n*22+950)}
+var gr=$('.fyt-aff-grad',h2);
+requestAnimationFrame(function(){requestAnimationFrame(function(){
+  hero.classList.add('fyt-aff-go');art&&art.classList.add('fyt-aff-go');h1.classList.add('fyt-aff-go');unsplit(h1,o1,n1,0);unsplit(h2,o2,n2,1150);
+  setTimeout(function(){h2.classList.add('fyt-aff-scrim')},400);
+  setTimeout(function(){h2.classList.add('fyt-aff-go');if(gr)tween(1100,function(t){gr.textContent=Math.round(COPY.rate*t)+'%'})},350);
+})});
+/* hero art scroll tilt + CTA magnetic pull */
+var ticking=false;function heroScroll(){ticking=false;var hh=hero.offsetHeight||1,p=Math.max(0,Math.min(1,window.scrollY/hh));if(art)art.style.transform='perspective(1200px) translateY('+(p*60).toFixed(1)+'px) rotateX('+(p*6).toFixed(2)+'deg)'}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(heroScroll)}},{passive:true});
+if(matchMedia('(hover:hover)').matches)$$('.fyt-aff-ctas .fyt-aff-btn').forEach(function(b){var tx=0,ty=0,cx=0,cy=0,run=false;
+  function loop(){cx+=(tx-cx)*.15;cy+=(ty-cy)*.15;b.style.setProperty('--fa-mx',cx.toFixed(2)+'px');b.style.setProperty('--fa-my',cy.toFixed(2)+'px');if(Math.abs(tx-cx)>.05||Math.abs(ty-cy)>.05)requestAnimationFrame(loop);else run=false}
+  function kick(){if(!run){run=true;requestAnimationFrame(loop)}}
+  b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();tx=Math.max(-8,Math.min(8,(e.clientX-r.left-r.width/2)*.15));ty=Math.max(-8,Math.min(8,(e.clientY-r.top-r.height/2)*.3));kick()});
+  b.addEventListener('pointerleave',function(){tx=0;ty=0;kick()})});
+
+/* marquee: loop one cycle, 30s, 1.6x while scrolling, pause on hover */
+var mq=$('.fyt-aff-mq'),tr=mq&&mq.firstElementChild;
+if(tr&&tr.animate){var kids=Array.prototype.slice.call(tr.children),cyc=kids.slice(0,12);
+  kids.slice(12).forEach(function(k){k.remove()});
+  for(var c=0;c<4;c++)cyc.forEach(function(k){tr.appendChild(k.cloneNode(true))});
+  var gap=parseFloat(getComputedStyle(tr).columnGap)||0;
+  var cw=(cyc[11].getBoundingClientRect().right-cyc[0].getBoundingClientRect().left)/(parseFloat(getComputedStyle(root).zoom)||1)+gap;
+  var ma=tr.animate([{transform:'translateX(0)'},{transform:'translateX('+(-cw)+'px)'}],{duration:30000,iterations:Infinity});
+  /* F1: re-measure the one-cycle distance once the web fonts have swapped in (and on load/resize). /z undoes the page zoom used at 901-1439px. */
+  function fixCw(){var z=parseFloat(getComputedStyle(root).zoom)||1,c2=(cyc[11].getBoundingClientRect().right-cyc[0].getBoundingClientRect().left)/z+gap;
+    ma.effect.setKeyframes([{transform:'translateX(0)'},{transform:'translateX('+(-c2)+'px)'}])}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fixCw);
+  addEventListener('resize',fixCw);addEventListener('load',fixCw);
+  var rate=1,goal=1,hov=false,lastY=scrollY,lastT=0;
+  window.addEventListener('scroll',function(){goal=1.6;lastT=performance.now()},{passive:true});
+  mq.addEventListener('pointerenter',function(){hov=true});mq.addEventListener('pointerleave',function(){hov=false});
+  (function f(n){if(n-lastT>120)goal=1;var g=hov?0:goal;rate+=(g-rate)*(g>rate?.25:.06);ma.playbackRate=Math.max(0,rate);requestAnimationFrame(f)})(0);
+}
+
+/* poster: white wipe from the hero CTA position, numeral/lines/chain */
+var po=$('.fyt-aff-poster'),cta=$('.fyt-aff-ctas .fyt-aff-btn');
+if(po){var h2p=$('.fyt-aff-pr h2',po);if(h2p){var html=h2p.innerHTML.split(/<br\s*\/?>/i);h2p.innerHTML=html.map(function(l,i){return '<span class="fyt-aff-ln" style="--fa-d:'+((i+1)*.12)+'s">'+l+'</span>'}).join('')}
+  $$('.fyt-aff-pr>*',po).forEach(function(el,i){if(el.tagName!=='H2')el.style.setProperty('--fa-d',(i===0?0:.48)+'s')});
+  onEnter(po,function(){var pr=po.getBoundingClientRect(),cr=cta?cta.getBoundingClientRect():{left:pr.width/2,top:pr.top,width:0,height:0};
+    var zz=parseFloat(getComputedStyle(root).zoom)||1;po.style.setProperty('--fa-wx',((cr.left+cr.width/2-pr.left)/zz).toFixed(0)+'px');po.style.setProperty('--fa-wy',((cr.top+cr.height/2-pr.top)/zz).toFixed(0)+'px');
+    requestAnimationFrame(function(){po.classList.add('fyt-aff-go');setTimeout(function(){po.classList.add('fyt-aff-done')},950);
+      var ch=$('.fyt-aff-chain-w',po);if(ch)setTimeout(function(){ch.classList.add('fyt-aff-pulse')},1200)})},{rootMargin:'0px 0px -30% 0px',threshold:0});
+  var facts=$('.fyt-aff-facts',po);if(facts){$$('.fyt-aff-fact',facts).forEach(function(f,i){f.style.setProperty('--fa-d',(i*.06)+'s');var ic=$('.fyt-aff-ic3',f);if(ic)ic.style.setProperty('--fa-i',(i*.07)+'s')});
+    onEnter(facts,function(){facts.classList.add('fyt-aff-go');setTimeout(function(){facts.classList.add('fyt-aff-done')},1500)})}
+}
+
+/* steps: rail scrubbed to scroll, nodes light, trio slices lift, code types once */
+var steps=$('.fyt-aff-steps'),rail=$('.fyt-aff-rail'),trio=$('.fyt-aff-trio');
+if(rail){var sts=$$('.fyt-aff-st',rail),slices=[];
+  if(trio){var w=document.createElement('div');w.className='fyt-aff-trio-w';var cs=getComputedStyle(trio);trio.parentNode.insertBefore(w,trio);w.appendChild(trio);
+    w.style.cssText='width:'+cs.width+';margin:'+cs.margin+';-webkit-mask-image:'+cs.webkitMaskImage+';mask-image:'+cs.webkitMaskImage;trio.style.margin='0';trio.style.width='100%';trio.style.webkitMaskImage='none';trio.style.maskImage='none';
+    [['0 67.8% 0 0'],['0 36.4% 0 32.2%'],['0 0 0 63.6%']].forEach(function(ins){var s=trio.cloneNode();s.className='fyt-aff-tsl';s.removeAttribute('data-rv');s.style.cssText='clip-path:inset('+ins[0]+')';s.alt='';w.appendChild(s);slices.push(s)});
+    addEventListener('resize',function(){w.style.width='';w.style.margin='';trio.style.width='';trio.style.margin='';var c2=getComputedStyle(trio);w.style.width=c2.width;w.style.margin=c2.margin;trio.style.margin='0';trio.style.width='100%'})}
+  var code=$('.fyt-aff-code',rail),typedOnce=false;
+  function nodePos(i){var mob=matchMedia('(max-width:900px)').matches,rr=rail.getBoundingClientRect(),nr=$('.fyt-aff-node',sts[i]).getBoundingClientRect();return mob?(nr.top+nr.height/2-rr.top)/rr.height:(nr.left+nr.width/2-rr.left)/rr.width}
+  function scrub(){var rr=rail.getBoundingClientRect(),vh=innerHeight,start=vh*.9,end=vh*.35,p=Math.max(0,Math.min(1,(start-rr.top)/(start-end+rr.height*(matchMedia('(max-width:900px)').matches?1:0))));
+    rail.style.setProperty('--fa-rail',p.toFixed(4));
+    sts.forEach(function(st,i){var np=nodePos(i),lit=p>=np-.001;st.classList.toggle('fyt-aff-lit',lit);if(slices[i])slices[i].style.setProperty('--fa-l',Math.max(0,Math.min(1,(p-np+.18)/.18)).toFixed(3));
+      if(lit&&i===1&&code&&!typedOnce){typedOnce=true;typeCode()}})}
+  function typeCode(){var tn=code.firstChild,full=tn.textContent,txt=full.trim(),k=0;tn.textContent='';(function t(){k++;tn.textContent=txt.slice(0,k)+(k>=txt.length?full.slice(full.indexOf(txt)+txt.length):'');if(k<txt.length)setTimeout(t,40)})()}
+  var st2=false;window.addEventListener('scroll',function(){if(!st2){st2=true;requestAnimationFrame(function(){st2=false;scrub()})}},{passive:true});var lastW=innerWidth;addEventListener('resize',function(){if(innerWidth!==lastW){lastW=innerWidth;scrub()}});scrub();
+}
+
+/* proof counters */
+var pg=$('.fyt-aff-proofg');
+if(pg){$$('.fyt-aff-pc',pg).forEach(function(c,i){c.style.setProperty('--fa-d',(i*.08)+'s')});var q=$('.fyt-aff-quote',pg);if(q)q.style.setProperty('--fa-d','.24s');
+  var cnts=$$('.fyt-aff-cnt',pg);cnts.forEach(function(c){c.textContent=(+c.dataset.dec)?'0.0':'0'});var stars=$$('.fyt-aff-stars i',pg),plus=$('.fyt-aff-trd .fyt-aff-pl',pg);
+  onEnter(pg,function(){pg.classList.add('fyt-aff-go');
+    cnts.forEach(function(c){var to=+c.dataset.to,dec=+c.dataset.dec;tween(dec?1200:1400,function(t){var v=to*t;c.textContent=dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US')},function(){if(!dec&&plus)plus.classList.add('fyt-aff-f')})});
+    stars.forEach(function(s,i){setTimeout(function(){s.classList.add('fyt-aff-f')},300+i*80)})});
+}
+
+/* band: per-word rise */
+var band=$('.fyt-aff-band'),bh=band&&$('h2',band);
+if(bh){var wi=0;(function walk(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var fr=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){fr.appendChild(document.createTextNode(w));return}var o=document.createElement('span');o.className='fyt-aff-ww';var s=document.createElement('span');s.textContent=w;s.style.setProperty('--fa-d',(wi++*.08)+'s');o.appendChild(s);fr.appendChild(o)});c.parentNode.replaceChild(fr,c)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})})(bh);
+  onEnter(band,function(){band.classList.add('fyt-aff-go')})}
+
+/* form card */
+onEnter(form,function(){form.classList.add('fyt-aff-go')},{threshold:.1});
+})();
+
+</script>
