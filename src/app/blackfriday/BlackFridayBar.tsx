@@ -76,6 +76,21 @@ function CmBar() {
       stickyMode: "none", endDate: CM_END, couponCode: CM_CODE, ctaUrl: "#challenge", whenEnded: "hide",
       copy: { today: "Live now" },
     };
+    let v33 = false;
+    try {
+      const q = window.location.search;
+      if (/[?&]cmbar=v33(&|$)/.test(q)) window.localStorage.setItem("fyt_cm_bar", "v33");
+      if (/[?&]cmbar=off(&|$)/.test(q)) window.localStorage.removeItem("fyt_cm_bar");
+      v33 = window.localStorage.getItem("fyt_cm_bar") === "v33";
+    } catch { /* storage blocked */ }
+    if (v33) {
+      fetch("/wp-content/react-home/wp-promo/cmbar-v33.html?v=1").then((r) => r.text()).then((h) => {
+        const a2 = h.lastIndexOf("<script>"), b2 = h.lastIndexOf("</script>");
+        el.innerHTML = a2 >= 0 ? h.slice(0, a2) : h;
+        if (a2 >= 0 && b2 > a2) { try { new Function(h.slice(a2 + 8, b2))(); } catch { /* static */ } }
+      }).catch(() => { /* keep nothing */ });
+      return;
+    }
     const at = cmHtml.lastIndexOf("<script>");
     const stop = cmHtml.lastIndexOf("</script>");
     const js = at >= 0 && stop > at ? cmHtml.slice(at + 8, stop) : "";
