@@ -29,6 +29,7 @@ box-shadow:inset 0 0 0 1px rgba(79,147,254,.35),0 40px 120px -40px rgba(21,96,25
 .fyt-cm-deal-t div{font-size:30px;font-weight:200;letter-spacing:-.02em;line-height:1.15}
 .fyt-cm-deal-t div b{font-weight:700}
 .fyt-cm-deal-t small{display:block;font-size:12px;letter-spacing:.26em;color:#A8E8FF;margin-top:6px}
+.fyt-cm-note{display:block;font-style:normal;font-size:11.5px;font-weight:300;color:#cfd8ea;margin-top:6px;letter-spacing:0}
 .fyt-cm-tl{font-size:11px;letter-spacing:.3em;color:#ff9aa3;display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:10px}
 .fyt-cm-clock{display:flex;align-items:flex-start;gap:6px;justify-content:center}
 .fyt-cm-clock .c{width:62px;text-align:center}
@@ -224,7 +225,7 @@ function Top() {
 }
 
 const Mega = () => <div className="fyt-cm-mega"><b className="fyt-cm-blue">{CM_OFF}%</b> <span className="fyt-cm-gold">OFF</span></div>;
-const DealText = () => <div className="fyt-cm-deal-t"><div>Buy <b>1</b>, Get <b>3</b></div><small>ACCOUNTS INSTANTLY</small></div>;
+const DealText = () => <div className="fyt-cm-deal-t"><div>Buy <b>1</b>, Get <b>3</b></div><small>ACCOUNTS INSTANTLY</small><em className="fyt-cm-note">on 25K and above. 5K and 10K: Buy 1 Get 2</em></div>;
 
 export function CyberMondayOffer() {
   useEffect(() => { ensureCss(); }, []);

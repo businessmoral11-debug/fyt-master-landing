@@ -579,7 +579,7 @@
                     url: (r.url || "") + (r.url ? "&coupon=CYBERMONDAY" : ""),
                     priceOld: list,
                     priceNew: Math.round(list * 0.45 * 100) / 100,
-                    coupon: "Cyber Monday: 55% off + Buy 1 Get 3 Instantly"
+                    coupon: "Cyber Monday: 55% off + Buy 1 Get " + (S.amount >= 25000 ? 3 : 2) + " Instantly"
                 });
                 return Object.assign({}, r, {
                     code: "BLACKFRIDAY",

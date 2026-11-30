@@ -16,7 +16,7 @@ import { GiftLine } from "@/app/diwali/GiftStrip";
 import { BlackFridayOffer } from "@/app/blackfriday/BlackFridayOffer";
 import { BlackFridaySummary } from "@/app/blackfriday/BlackFridaySummary";
 import { useBfTiers, useFlash } from "@/app/data/flash";
-import { CM_ON } from "@/app/data/cybermonday";
+import { CM_ON, sizeTier } from "@/app/data/cybermonday";
 import { HALLOWEEN_CODE, HALLOWEEN_END, HALLOWEEN_OFF, TREATS, TREAT_PICKS, halloweenStage, isHalloweenLive, withHalloween, type TreatId } from "@/app/data/halloween";
 
 const STEPS: StepId[] = ["1-Step", "2-Step", "Instant"];
@@ -128,7 +128,7 @@ function usePick() {
   const bfOn = offer === "launch";
   const BF_TIERS = useBfTiers();
   const flash = useFlash().on;
-  const tier = BF_TIERS[Math.min(BF_TIERS.length, Math.max(1, bfOn ? qty : 1)) - 1];
+  const tier = sizeTier(BF_TIERS[Math.min(BF_TIERS.length, Math.max(1, bfOn ? qty : 1)) - 1], size);
   const listTotal = entry.priceOld * tier.buy;
   const price = bfOn ? Math.round(listTotal * (1 - tier.off / 100) * 100) / 100 : offerPrice(entry.priceOld, offer);
   useEffect(() => {
@@ -1789,7 +1789,7 @@ function VariantCard({ p, heading, compare, setCompare, openSheet }: LayoutProps
           <span className="rounded-full px-[10px] py-[4px] text-[11.5px] font-bold text-[#86efac]" style={{ background: "rgba(34,197,94,0.14)", border: "1px solid rgba(34,197,94,0.35)" }}>Save {money(p.save)}</span>
           <div className="w-[210px] shrink-0"><BuyButton p={p} onNeedTreats={openSheet} wide /></div>
         </div>
-        {p.offer === "launch" && <div className="relative"><BlackFridaySummary sizeLabel={fmtSize(p.size)} qty={p.tier.buy} onQty={p.setQty} unitList={p.entry.priceOld} /></div>}
+        {p.offer === "launch" && <div className="relative"><BlackFridaySummary sizeLabel={fmtSize(p.size)} sizeNum={p.size} qty={p.tier.buy} onQty={p.setQty} unitList={p.entry.priceOld} /></div>}
         <div className="relative flex items-center justify-between gap-[16px] text-[11.5px]">
           <span style={{ color: MUTED }}><span className="text-[#00b67a]">★</span> <b className="text-[#c7d2e6]">4.5/5</b> · 3K+ reviews · Rewards in 24-48h</span>
           <div className="origin-right scale-[0.78]"><PayMarks /></div>
@@ -1968,7 +1968,7 @@ function MobileTwo({ p, heading, compare, setCompare, openSheet }: LayoutProps) 
         <AccountHead p={p} />
         <Hairline />
         <PriceRow p={p} />
-        {p.offer === "diwali" ? <DiwaliSummary p={p} /> : p.offer === "launch" ? <BlackFridaySummary sizeLabel={fmtSize(p.size)} qty={p.tier.buy} onQty={p.setQty} unitList={p.entry.priceOld} /> : <BonusRow />}
+        {p.offer === "diwali" ? <DiwaliSummary p={p} /> : p.offer === "launch" ? <BlackFridaySummary sizeLabel={fmtSize(p.size)} sizeNum={p.size} qty={p.tier.buy} onQty={p.setQty} unitList={p.entry.priceOld} /> : <BonusRow />}
         {p.halloween && <TreatSlots p={p} onPick={openSheet} />}
         <BuyButton p={p} onNeedTreats={openSheet} wide />
         <CodeLine p={p} />
