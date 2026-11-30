@@ -15,8 +15,9 @@
   window.FYT_CM = { off: 55, code: 'CYBERMONDAY', end: end };
   // Test switch for the team's v3.3 bar: ?cmbar=v33 shows it in this browser only, ?cmbar=off goes back.
   if (/[?&]cmbar=v33(&|$)/.test(q)) ls('fyt_cm_bar', 'v33');
+  if (/[?&]cmbar=v34(&|$)/.test(q)) ls('fyt_cm_bar', 'v34');
   if (/[?&]cmbar=off(&|$)/.test(q)) ls('fyt_cm_bar', null);
-  if (ls('fyt_cm_bar') === 'v33') window.FYT_CM_BAR = 'v33';
+  var bvv = ls('fyt_cm_bar'); if (bvv === 'v33' || bvv === 'v34') window.FYT_CM_BAR = bvv;
   window.FYT_CM_CONFIG = { endDate: CM_END, couponCode: 'CYBERMONDAY', ctaUrl: 'https://fundingyourtrades.com/#challenge', whenEnded: 'hide', copy: { today: 'Live now' } };
   if (CM_MODE === 'live' && now < start) setTimeout(function () { location.reload(); }, start - now + 1500);
   setTimeout(function () { if (!document.hidden) location.reload(); else document.addEventListener('visibilitychange', function () { location.reload(); }, { once: true }); }, end - now + 1500);
@@ -1394,10 +1395,10 @@
 <script>
 (function(){
   if (!window.FYT_CM) { var nb = document.getElementById('fyt-cm-bar'); if (nb && nb.parentNode) nb.parentNode.removeChild(nb); return; }
-  if (window.FYT_CM_BAR === 'v33') {
+  if (window.FYT_CM_BAR === 'v33' || window.FYT_CM_BAR === 'v34') {
     var ob = document.getElementById('fyt-cm-bar'); if (ob && ob.parentNode) ob.parentNode.removeChild(ob);
     var oc = document.getElementById('fyt-cm-css'); if (oc && oc.parentNode) oc.parentNode.removeChild(oc);
-    fetch('/wp-content/react-home/wp-promo/cmbar-v33.html?v=1').then(function (r) { return r.text(); }).then(function (h) {
+    fetch('/wp-content/react-home/wp-promo/cmbar-' + window.FYT_CM_BAR + '.html?v=1').then(function (r) { return r.text(); }).then(function (h) {
       var d = document.createElement('div'); d.innerHTML = h; document.body.insertBefore(d, document.body.firstChild);
       d.querySelectorAll('script').forEach(function (o) { var n = document.createElement('script'); n.text = o.text; o.parentNode.replaceChild(n, o); });
     });
