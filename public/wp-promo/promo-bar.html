@@ -3,7 +3,7 @@
   CM_MODE: 'off' | 'preview' (only browsers that opened a page with ?cm=1; ?cm=off turns it off) | 'live' (everyone between CM_START and CM_END). -->
 <script>
 (function () {
-  var CM_MODE = 'preview', CM_START = '2026-11-30T12:00:00+05:30', CM_END = '2026-12-01T10:29:00+05:30';
+  var CM_MODE = 'live', CM_START = '2026-11-30T12:00:00+05:30', CM_END = '2026-12-01T13:00:00+05:30';
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
   var q = location.search;
   if (/[?&]cm=1(&|$)/.test(q)) ls('fyt_cm_preview', '1');

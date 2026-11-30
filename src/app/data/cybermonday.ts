@@ -11,14 +11,14 @@ import { useEffect, useState } from "react";
  *  "preview"  only a browser that opened the site once with ?cm=1 (?cm=off turns it off again)
  *  "live"     everyone between CM_START and CM_END (preview browsers see it any time before CM_END)
  */
-export const CM_MODE: "off" | "preview" | "live" = "preview";
+export const CM_MODE: "off" | "preview" | "live" = "live";
 export const CM_CODE = "CYBERMONDAY";
 export const CM_OFF = 55;
-/** PLACEHOLDERS until the team confirms the times. */
+/** Live 30 Nov 2026 12:00 PM IST, 25 hours, until 1 Dec 2026 1:00 PM IST (2:30 AM New York). */
 export const CM_START = "2026-11-30T12:00:00+05:30";
-export const CM_END = "2026-12-01T10:29:00+05:30";
+export const CM_END = "2026-12-01T13:00:00+05:30";
 /** Length used by the drain bar. */
-export const CM_HOURS = 24;
+export const CM_HOURS = 25;
 /** Daily 100K giveaway during Cyber Monday: not confirmed yet. */
 export const CM_GIVEAWAY = false;
 /** Landing section layout: "a" centered, "b" two columns. ?cmv=a / ?cmv=b switches it in preview. */
