@@ -76,29 +76,11 @@ function CmBar() {
       stickyMode: "none", endDate: CM_END, couponCode: CM_CODE, ctaUrl: "#challenge", whenEnded: "hide",
       copy: { today: "Live now" },
     };
-    let bv = "";
-    try {
-      const q = window.location.search;
-      if (/[?&]cmbar=v33(&|$)/.test(q)) window.localStorage.setItem("fyt_cm_bar", "v33");
-      if (/[?&]cmbar=v34(&|$)/.test(q)) window.localStorage.setItem("fyt_cm_bar", "v34");
-      if (/[?&]cmbar=off(&|$)/.test(q)) window.localStorage.removeItem("fyt_cm_bar");
-      bv = window.localStorage.getItem("fyt_cm_bar") || "";
-    } catch { /* storage blocked */ }
-    if (bv === "v33" || bv === "v34") {
-      fetch(`/wp-content/react-home/wp-promo/cmbar-${bv}.html?v=1`).then((r) => r.text()).then((raw) => {
-        const h = raw.replace(/<!--[\s\S]*?-->/g, "");
-        el.innerHTML = h.replace(/<script>[\s\S]*?<\/script>/g, "");
-        (h.match(/<script>[\s\S]*?<\/script>/g) || []).forEach((sc) => { try { new Function(sc.slice(8, -9))(); } catch { /* static */ } });
-      }).catch(() => { /* keep nothing */ });
-      return;
-    }
-    const at = cmHtml.lastIndexOf("<script>");
-    const stop = cmHtml.lastIndexOf("</script>");
-    const js = at >= 0 && stop > at ? cmHtml.slice(at + 8, stop) : "";
-    el.innerHTML = at >= 0 ? cmHtml.slice(0, at) : cmHtml;
-    if (js) {
-      try { new Function(js)(); } catch { /* bar stays static if the script fails */ }
-    }
+    const html = cmHtml.replace(/<!--[\s\S]*?-->/g, "");
+    el.innerHTML = html.replace(/<script>[\s\S]*?<\/script>/g, "");
+    (html.match(/<script>[\s\S]*?<\/script>/g) || []).forEach((sc) => {
+      try { new Function(sc.slice(8, -9))(); } catch { /* bar stays static if a script fails */ }
+    });
   }, []);
   return <div ref={host} style={{ width: "100%" }} />;
 }
