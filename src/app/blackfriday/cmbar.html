@@ -348,35 +348,48 @@
   #fyt-cm-bar.fyt-cm-thin .fyt-cm-sp{display:none}
 }
 @media (max-width:767px){
-  /* two rows: [Cyber Monday] 55% OFF + BUY 1, GET 3 / clock + Claim Deal (code is applied automatically, so no ticket) */
-  #fyt-cm-bar .fyt-cm-in{gap:7px 8px;padding:8px 12px 11px;max-width:440px}
-  #fyt-cm-bar .fyt-cm-eb{flex-basis:auto}
-  #fyt-cm-bar .fyt-cm-off{font-size:24px;padding:0}
-  #fyt-cm-bar .fyt-cm-ds,#fyt-cm-bar .fyt-cm-code,#fyt-cm-bar .fyt-cm-urg,#fyt-cm-bar .fyt-cm-el.fyt-cm-mob{display:none!important}
-  #fyt-cm-bar .fyt-cm-dh{font-size:14px}
-  #fyt-cm-bar .fyt-cm-plus{font-size:15px}
-  #fyt-cm-bar .fyt-cm-time{flex:none}
-  #fyt-cm-bar .fyt-cm-fl{--h:34px;width:38px}
-  #fyt-cm-bar .fyt-cm-fl b{font-size:17px;line-height:27px}
-  #fyt-cm-bar .fyt-cm-un{bottom:2px;font-size:6px}
-  #fyt-cm-bar .fyt-cm-col{padding-top:11px}
-  #fyt-cm-bar .fyt-cm-ctaw{flex:1 1 0;flex-basis:0;margin-top:0;min-width:0}
-  #fyt-cm-bar .fyt-cm-cta{height:34px;font-size:13px}
-  /* thin on phones: 55% OFF + clock + button in one 44px row */
-  #fyt-cm-bar.fyt-cm-thin .fyt-cm-in{gap:0 8px;padding:5px 12px 7px!important;min-height:0!important;flex-wrap:nowrap}
-  #fyt-cm-bar.fyt-cm-thin .fyt-cm-sp,#fyt-cm-bar.fyt-cm-thin .fyt-cm-deal{display:none!important}
-  #fyt-cm-bar.fyt-cm-thin .fyt-cm-off{font-size:20px}
-  #fyt-cm-bar.fyt-cm-thin .fyt-cm-fl{--h:28px;width:30px}
-  #fyt-cm-bar.fyt-cm-thin .fyt-cm-fl b{font-size:14px;line-height:28px}
-  #fyt-cm-bar.fyt-cm-thin .fyt-cm-ctaw{flex:none}
-  #fyt-cm-bar.fyt-cm-thin .fyt-cm-cta{height:30px;padding:0 14px;font-size:12px}
+  /* v3.3 phones: big offer line on top, then [Cyber Monday] small clock + compact button */
+  #fyt-cm-bar .fyt-cm-in{gap:6px 8px;padding:7px 12px 10px;max-width:440px;align-items:center}
+  #fyt-cm-bar .fyt-cm-off{order:1;font-size:31px;padding:0}
+  #fyt-cm-bar .fyt-cm-deal{order:2;gap:6px}
+  #fyt-cm-bar .fyt-cm-sp{order:3}
+  #fyt-cm-bar .fyt-cm-eb{order:4;flex-basis:auto}
+  #fyt-cm-bar .fyt-cm-time{order:5;flex:none}
+  #fyt-cm-bar .fyt-cm-ctaw{order:6;flex:none;flex-basis:auto;margin-top:0}
+  #fyt-cm-bar .fyt-cm-ds,#fyt-cm-bar .fyt-cm-code,#fyt-cm-bar .fyt-cm-urg,#fyt-cm-bar .fyt-cm-el.fyt-cm-mob,#fyt-cm-bar .fyt-cm-un{display:none!important}
+  #fyt-cm-bar .fyt-cm-dh{font-size:17px}
+  #fyt-cm-bar .fyt-cm-plus{font-size:17px}
+  #fyt-cm-bar .fyt-cm-clock{gap:2px}
+  #fyt-cm-bar .fyt-cm-fl{--h:26px;width:28px;border-radius:6px}
+  #fyt-cm-bar .fyt-cm-fl b{font-size:14px;line-height:26px}
+  #fyt-cm-bar .fyt-cm-col{padding-top:0;gap:4px}
+  #fyt-cm-bar .fyt-cm-col i{width:2.5px;height:2.5px}
+  #fyt-cm-bar .fyt-cm-cta{width:auto;height:28px;padding:0 14px;font-size:12px;gap:5px}
+  #fyt-cm-bar .fyt-cm-cta svg{width:12px;height:12px}
+  #fyt-cm-bar .fyt-cm-halo{display:none}
+  /* thin on phones: one 40px row, the offer text switches 55% OFF <-> BUY 1, GET 3 */
+  #fyt-cm-bar.fyt-cm-thin .fyt-cm-in{gap:0 8px;padding:5px 12px 7px!important;min-height:0!important;flex-wrap:nowrap;justify-content:space-between}
+  #fyt-cm-bar.fyt-cm-thin .fyt-cm-sp,#fyt-cm-bar.fyt-cm-thin .fyt-cm-plus{display:none!important}
+  #fyt-cm-bar.fyt-cm-thin .fyt-cm-off{font-size:22px;min-width:118px}
+  #fyt-cm-bar.fyt-cm-thin .fyt-cm-deal{display:none}
+  #fyt-cm-bar.fyt-cm-thin.fyt-cm-alt .fyt-cm-off{display:none}
+  #fyt-cm-bar.fyt-cm-thin.fyt-cm-alt .fyt-cm-deal{display:flex;min-width:118px;animation:fyt-cm-in .35s ease}
+  #fyt-cm-bar.fyt-cm-thin .fyt-cm-off{animation:fyt-cm-in .35s ease}
+  #fyt-cm-bar.fyt-cm-thin .fyt-cm-dh{font-size:16px}
+  #fyt-cm-bar.fyt-cm-thin .fyt-cm-fl{--h:24px;width:26px}
+  #fyt-cm-bar.fyt-cm-thin .fyt-cm-fl b{font-size:13px;line-height:24px}
+  #fyt-cm-bar.fyt-cm-thin .fyt-cm-cta{height:26px;padding:0 12px;font-size:11.5px}
 }
+@keyframes fyt-cm-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media (max-width:370px){
-  #fyt-cm-bar .fyt-cm-off{font-size:21px}
-  #fyt-cm-bar .fyt-cm-dh{font-size:12.5px}
-  #fyt-cm-bar .fyt-cm-fl{width:34px}
-  #fyt-cm-bar.fyt-cm-thin .fyt-cm-off{font-size:18px}
-  #fyt-cm-bar.fyt-cm-thin .fyt-cm-fl{width:27px}
+  #fyt-cm-bar .fyt-cm-eb{display:none!important}
+  #fyt-cm-bar .fyt-cm-off{font-size:27px}
+  #fyt-cm-bar .fyt-cm-dh{font-size:15px}
+  #fyt-cm-bar.fyt-cm-thin .fyt-cm-off{font-size:19px;min-width:100px}
+  #fyt-cm-bar.fyt-cm-thin.fyt-cm-alt .fyt-cm-deal{min-width:100px}
+  #fyt-cm-bar.fyt-cm-thin .fyt-cm-dh{font-size:13.5px}
+  #fyt-cm-bar.fyt-cm-thin .fyt-cm-fl{width:23px}
+}
 }
 </style>
 
@@ -532,6 +545,7 @@
   (function(){ var thin=false, raf=0, after=(CONFIG.thinAfter||60);
     function chk(){ raf=0; var y=window.pageYOffset||root.scrollTop||0; var w=thin? y>after-20 : y>after; if(w===thin) return; thin=w; bar.classList.toggle('fyt-cm-thin',thin); root.style.setProperty('--fyt-bf-h', bar.offsetHeight+'px'); root.style.setProperty('--fyt-cm-h', bar.offsetHeight+'px'); }
     window.addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(chk); },{passive:true}); chk(); })();
+  setInterval(function(){ if (bar.classList.contains('fyt-cm-thin')) bar.classList.toggle('fyt-cm-alt'); else bar.classList.remove('fyt-cm-alt'); }, 2600);
 
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);

@@ -89,6 +89,44 @@ box-shadow:inset 0 0 0 1px rgba(79,147,254,.35),0 40px 120px -40px rgba(21,96,25
 }
 @media (max-width:360px){.fyt-cm-a .fyt-cm-mega,.fyt-cm-b .fyt-cm-mega{font-size:78px}.fyt-cm-ticket{gap:8px;padding:12px}.fyt-cm-ticket b{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.fyt-cm-ic,.fyt-cm-dot{animation:none}}
+/* compact pass (30 Nov): to the point, about half the height */
+.fyt-cm-a{padding:30px 32px 34px}
+.fyt-cm-a h3{display:none}
+.fyt-cm-a .fyt-cm-mega{font-size:112px;margin:12px 0 0}
+.fyt-cm-a .row{gap:26px;margin-top:16px}
+.fyt-cm-a .deal{padding:12px 18px;gap:14px;border-radius:18px}
+.fyt-cm-fan{width:140px;height:82px}
+.fyt-cm-fan i{width:52px;height:72px;border-radius:9px;padding:6px;font-size:7px}
+.fyt-cm-fan i span{font-size:13px}
+.fyt-cm-fan i:nth-child(2){left:42px!important}.fyt-cm-fan i:nth-child(3){left:84px!important}
+.fyt-cm-deal-t div{font-size:24px}
+.fyt-cm-tl{margin-bottom:7px}
+.fyt-cm-clock .c{width:50px}.fyt-cm-clock .c b{height:50px;line-height:50px;font-size:24px;border-radius:10px}.fyt-cm-clock em{line-height:50px;font-size:22px}
+.fyt-cm-a .bot{margin-top:18px;gap:12px}
+.fyt-cm-cta{height:50px;font-size:15px}
+.fyt-cm-ticket{padding:10px 16px}.fyt-cm-ticket b{font-size:17px}
+.fyt-cm-a .fyt-cm-perks{margin-top:14px}
+@media (max-width:767px){
+  .fyt-cm-a{padding:20px 14px 22px}
+  .fyt-cm-a .fyt-cm-top{gap:6px}.fyt-cm-badge,.fyt-cm-pill{font-size:10px;padding:5px 10px}
+  .fyt-cm-a .fyt-cm-mega{font-size:66px;margin-top:10px}
+  .fyt-cm-a .row{gap:14px;margin-top:12px;flex-direction:column}
+  .fyt-cm-a .deal{flex-direction:row;width:auto;padding:10px 14px;gap:10px;text-align:left}
+  .fyt-cm-fan{width:96px;height:58px}
+  .fyt-cm-fan i{width:36px;height:50px;padding:4px;font-size:0}
+  .fyt-cm-fan i span{font-size:11px}
+  .fyt-cm-fan i:nth-child(2){left:30px!important}.fyt-cm-fan i:nth-child(3){left:60px!important}
+  .fyt-cm-deal-t div{font-size:20px}.fyt-cm-deal-t small{font-size:10px;letter-spacing:.2em}
+  .fyt-cm-a .deal .fyt-cm-deal-t{text-align:left}
+  .fyt-cm-clock .c{width:42px}.fyt-cm-clock .c b{height:40px;line-height:40px;font-size:20px;border-radius:8px}.fyt-cm-clock em{line-height:40px;font-size:18px}.fyt-cm-clock .c small{font-size:8.5px;margin-top:5px}
+  .fyt-cm-tl{font-size:10px;margin-bottom:6px}
+  .fyt-cm-a .bot{margin-top:14px}
+  .fyt-cm-ticket{display:none}
+  .fyt-cm-cta{height:46px;font-size:14.5px}
+  .fyt-cm-a .fyt-cm-perks{margin-top:12px;gap:6px}.fyt-cm-perks span{font-size:11px;padding:5px 10px}
+}
+@media (max-width:767px){.fyt-cm-tl,.fyt-cm-clock .c small,.fyt-cm-perks span:nth-child(3){display:none}.fyt-cm-a .row{gap:12px}.fyt-cm-a .fyt-cm-perks{flex-wrap:nowrap}}
+@media (max-width:360px){.fyt-cm-a .fyt-cm-mega{font-size:58px}.fyt-cm-deal-t div{font-size:18px}}
 `;
 
 function ensureCss() {
