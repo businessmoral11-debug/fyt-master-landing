@@ -5,7 +5,7 @@ import { BF_CODE } from "@/app/data/blackfriday";
 import { FLASH_OFF, useFlash } from "@/app/data/flash";
 import barHtml from "./topbar.html?raw";
 import flashHtml from "./flashbar.html?raw";
-import cmHtml from "./cmbar.html?raw";
+import cmHtml from "./cmbar2.html?raw";
 import { CM_CODE, CM_END, CM_ON } from "@/app/data/cybermonday";
 
 /** Top bar: the 24-hour flash bar while this visitor's flash runs, the Black Friday bar otherwise. */
@@ -73,8 +73,7 @@ function CmBar() {
     if (!el || el.dataset.ready) return;
     el.dataset.ready = "1";
     (window as unknown as { FYT_CM_CONFIG?: Record<string, unknown> }).FYT_CM_CONFIG = {
-      stickyMode: "none", endDate: CM_END, couponCode: CM_CODE, ctaUrl: "#challenge", whenEnded: "hide",
-      copy: { today: "Live now" },
+      stickyMode: "none", endDate: CM_END, code: CM_CODE, ctaUrl: "#challenge",
     };
     const at = cmHtml.lastIndexOf("<script>");
     const stop = cmHtml.lastIndexOf("</script>");

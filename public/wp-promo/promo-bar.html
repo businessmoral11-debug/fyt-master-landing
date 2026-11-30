@@ -11,9 +11,9 @@
   var now = Date.now(), start = new Date(CM_START).getTime(), end = new Date(CM_END).getTime();
   var on = CM_MODE !== 'off' && now < end && (ls('fyt_cm_preview') === '1' || (CM_MODE === 'live' && now >= start));
   var checkout = /\/checkout(\/|$)/.test(location.pathname);
-  if (!on || checkout) { var st = document.createElement('style'); st.textContent = '#fyt-cm-bar{display:none!important}'; (document.head || document.documentElement).appendChild(st); return; }
+  if (!on || checkout) { var st = document.createElement('style'); st.textContent = '#fyt-cmb{display:none!important}'; (document.head || document.documentElement).appendChild(st); return; }
   window.FYT_CM = { off: 55, code: 'CYBERMONDAY', end: end };
-  window.FYT_CM_CONFIG = { endDate: CM_END, couponCode: 'CYBERMONDAY', ctaUrl: 'https://fundingyourtrades.com/#challenge', whenEnded: 'hide', copy: { today: 'Live now' } };
+  window.FYT_CM_CONFIG = { endDate: CM_END, code: 'CYBERMONDAY', ctaUrl: 'https://fundingyourtrades.com/#challenge' };
   if (CM_MODE === 'live' && now < start) setTimeout(function () { location.reload(); }, start - now + 1500);
   setTimeout(function () { if (!document.hidden) location.reload(); else document.addEventListener('visibilitychange', function () { location.reload(); }, { once: true }); }, end - now + 1500);
 })();
@@ -942,570 +942,123 @@
 </script>
 
 
-<!-- ===================== Cyber Monday top bar (fyt-cm v3.1 + FYT blue pass). Shows only while window.FYT_CM is set. ===================== -->
-<!-- ======================================================================
-  FYT CYBER MONDAY TOP BAR v3 (fyt-cm)  paste-in snippet  ·  built Nov 29, 2026 (IST)
-  55% OFF + BUY 1, GET 3 ACCOUNTS INSTANTLY · 24 hours only · flip-clock countdown
-  HTML + CSS + vanilla JS. No images, no libraries. Fonts: Unbounded + Inter (Google Fonts).
-  Paste ONCE: Elementor HTML widget in the site Header template / WordPress Custom HTML / wp_body_open hook / GTM.
-  It moves itself to the top of <body>, stays fixed while scrolling and pads <body> so nothing is covered.
-  It sets --fyt-cm-h (bar height) on <html>: give a sticky site header  top: var(--fyt-cm-h, 0px).
-  Edit CONFIG at the top of the <script> (end date, code, copy, link). No close button by design.
-  Every class and ID is prefixed fyt-cm-.
-====================================================================== -->
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<style>
-#fyt-cm-bar,#fyt-cm-bar *,#fyt-cm-bar *::before,#fyt-cm-bar *::after{box-sizing:border-box;margin:0;padding:0;border:0;letter-spacing:normal;text-transform:none;text-shadow:none;float:none}
-#fyt-cm-bar{--g0:#FFF6D6;--g1:#FFE7A3;--g2:#F5D27A;--g3:#E2B14A;--g4:#B8862B;--g5:#7A5617;--r1:#FF5A5F;--r2:#E3192F;--r3:#A50E22;--r4:#5C0712;--ink:#050407;
-  --gold:linear-gradient(180deg,#FFF6D6 0%,#F5D27A 28%,#E2B14A 55%,#B8862B 78%,#F2CE73 100%);--acc:var(--r1);
-  --disp:Unbounded,'Arial Black',Arial,sans-serif;--sans:Inter,Arial,Helvetica,sans-serif;
-  position:relative;z-index:99990;width:100%;overflow:hidden;isolation:isolate;color:#fff;background:var(--ink);
-  font:600 13px/1.2 var(--sans);text-align:left;-webkit-font-smoothing:antialiased;
-  box-shadow:0 12px 36px rgba(0,0,0,.7),0 1px 0 rgba(226,177,74,.35)}
-#fyt-cm-bar.fyt-cm-fixed{position:fixed;left:0;right:0;top:var(--fyt-cm-top,0px)}
-#fyt-cm-bar.fyt-cm-sticky{position:sticky;top:var(--fyt-cm-top,0px)}
-#fyt-cm-bar button,#fyt-cm-bar a{font:inherit;color:inherit;background:none;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
-#fyt-cm-bar .fyt-cm-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* ---------------- background: near-black with depth: light pools, vignette, grain ---------------- */
-#fyt-cm-bar .fyt-cm-bg{position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(26% 170% at 14% 55%,rgba(226,177,74,.20),transparent 70%),
-             radial-gradient(22% 160% at 74% 60%,rgba(227,25,47,.22),transparent 72%),
-             radial-gradient(18% 140% at 44% 120%,rgba(245,210,122,.10),transparent 70%),
-             radial-gradient(14% 120% at 94% 40%,rgba(226,177,74,.12),transparent 70%),
-             linear-gradient(180deg,#0E0B10 0%,#070609 55%,#0A0709 100%)}
-#fyt-cm-bar .fyt-cm-grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.55;
-  background-image:radial-gradient(rgba(255,255,255,.07) .6px,transparent .9px),radial-gradient(rgba(255,231,163,.06) .6px,transparent .9px),radial-gradient(rgba(0,0,0,.5) .7px,transparent 1px);
-  background-size:3px 3px,5px 5px,4px 4px;background-position:0 0,1px 2px,2px 1px}
-#fyt-cm-bar .fyt-cm-lines{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.5;
-  background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(226,177,74,.05) 46px 47px)}
-#fyt-cm-bar .fyt-cm-vig{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(120% 260% at 50% 50%,transparent 45%,rgba(0,0,0,.55) 100%)}
-#fyt-cm-bar .fyt-cm-aura{position:absolute;left:-10%;top:-60%;width:46%;height:220%;z-index:1;pointer-events:none;opacity:.5;
-  background:radial-gradient(closest-side,rgba(245,210,122,.22),transparent);animation:fyt-cm-aura 12s ease-in-out infinite alternate}
-#fyt-cm-bar .fyt-cm-gloss{position:absolute;left:0;right:0;top:0;height:46%;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent)}
-#fyt-cm-bar .fyt-cm-topline{position:absolute;left:0;right:0;top:0;height:1px;z-index:8;pointer-events:none;background:linear-gradient(90deg,transparent,var(--g4) 12%,var(--g1) 35%,#fff 50%,var(--g1) 65%,var(--r2) 88%,transparent)}
-#fyt-cm-bar .fyt-cm-sweep{position:absolute;top:-20%;bottom:-20%;left:0;width:14%;z-index:7;pointer-events:none;opacity:0;
-  background:linear-gradient(100deg,transparent,rgba(255,236,190,.07) 40%,rgba(255,244,214,.18) 50%,rgba(255,236,190,.07) 60%,transparent);
-  transform:translate3d(-130%,0,0) skewX(-20deg);animation:fyt-cm-sweep 6.5s cubic-bezier(.45,.05,.3,1) 1s infinite}
-
-/* Cyber Monday elements scattered around (decorative) */
-#fyt-cm-bar .fyt-cm-fx{position:absolute;inset:0;z-index:2;pointer-events:none}
-#fyt-cm-bar .fyt-cm-el{position:absolute;display:block;opacity:var(--o,.5);animation:fyt-cm-float var(--d,6s) ease-in-out infinite;animation-delay:var(--dl,0s)}
-#fyt-cm-bar .fyt-cm-el svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 4px rgba(226,177,74,.55))}
-#fyt-cm-bar .fyt-cm-el.fyt-cm-mob{display:none}
-#fyt-cm-bar .fyt-cm-el.fyt-cm-red svg{filter:drop-shadow(0 0 4px rgba(227,25,47,.7))}
-#fyt-cm-bar .fyt-cm-px{position:absolute;width:3px;height:3px;background:var(--g1);box-shadow:3px 0 0 var(--g3),-3px 0 0 var(--g3),0 3px 0 var(--g3),0 -3px 0 var(--g3),0 0 6px var(--g2);opacity:0;animation:fyt-cm-tw 3.6s steps(4,end) infinite}
-#fyt-cm-bar .fyt-cm-spk{position:absolute;width:10px;height:10px;opacity:0;animation:fyt-cm-tw 3.4s ease-in-out infinite}
-#fyt-cm-bar .fyt-cm-spk::before,#fyt-cm-bar .fyt-cm-spk::after{content:"";position:absolute;left:50%;top:50%;background:#FFF6D6;border-radius:2px;box-shadow:0 0 6px 1px rgba(245,210,122,.95)}
-#fyt-cm-bar .fyt-cm-spk::before{width:2px;height:100%;transform:translate(-50%,-50%)}
-#fyt-cm-bar .fyt-cm-spk::after{width:100%;height:2px;transform:translate(-50%,-50%)}
-#fyt-cm-bar .fyt-cm-cf{position:absolute;top:-8px;width:4px;height:7px;border-radius:1px;opacity:0;animation:fyt-cm-cf 7s linear infinite}
-
-/* ---------------- drain bar ---------------- */
-#fyt-cm-bar .fyt-cm-drain{position:absolute;left:0;right:0;bottom:0;height:4px;z-index:9;pointer-events:none;background:rgba(255,255,255,.08);overflow:hidden}
-#fyt-cm-bar .fyt-cm-dfill{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(1);transition:transform 1s linear;
-  background:linear-gradient(90deg,var(--r3),var(--r2) 30%,var(--g3) 75%,var(--g1));box-shadow:0 0 10px rgba(227,25,47,.7)}
-#fyt-cm-bar .fyt-cm-dheadw{position:absolute;left:0;right:0;bottom:-3px;height:10px;z-index:10;pointer-events:none;transform:translate3d(0,0,0);transition:transform 1s linear}
-#fyt-cm-bar .fyt-cm-dhead{position:absolute;right:-5px;top:0;width:10px;height:10px;border-radius:50%;background:#FFF6D6;box-shadow:0 0 10px 3px rgba(245,210,122,.95);animation:fyt-cm-beat 1s ease-in-out infinite}
-#fyt-cm-bar .fyt-cm-dstripe{position:absolute;inset:0;opacity:.35;background:repeating-linear-gradient(115deg,rgba(255,255,255,.55) 0 6px,transparent 6px 14px);animation:fyt-cm-stripe 1s linear infinite;width:calc(100% + 28px)}
-
-/* ---------------- layout ---------------- */
-#fyt-cm-bar .fyt-cm-in{position:relative;z-index:5;max-width:1200px;margin:0 auto;padding:9px 20px 12px;min-height:80px;display:flex;align-items:center;justify-content:center;gap:24px}
-#fyt-cm-bar .fyt-cm-sp{display:none}
-
-/* headline block: badge + 55% OFF */
-#fyt-cm-bar .fyt-cm-hd{display:flex;flex-direction:column;gap:3px;flex:none}
-#fyt-cm-bar .fyt-cm-eb{display:flex;align-items:center;gap:6px;white-space:nowrap}
-#fyt-cm-bar .fyt-cm-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 5px;border-radius:4px;
-  background:linear-gradient(180deg,rgba(245,210,122,.16),rgba(184,134,43,.08));box-shadow:inset 0 0 0 1px rgba(245,210,122,.6)}
-#fyt-cm-bar .fyt-cm-badge svg{width:10px;height:10px;color:var(--g2);filter:drop-shadow(0 0 3px rgba(245,210,122,.8))}
-#fyt-cm-bar .fyt-cm-ebt{font:800 9.5px/1 var(--sans);letter-spacing:.2em;color:var(--g1);text-transform:uppercase}
-#fyt-cm-bar .fyt-cm-today{font:900 8.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,var(--r1),var(--r2) 60%,var(--r3));padding:4px 7px 3px;border-radius:4px;box-shadow:0 0 12px rgba(227,25,47,.55)}
-#fyt-cm-bar .fyt-cm-off{position:relative;display:block;font:900 38px/1 var(--disp);letter-spacing:-.015em;white-space:nowrap;padding:2px 0 3px}
-#fyt-cm-bar .fyt-cm-offt{position:relative;display:block;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:var(--gold);
-  filter:drop-shadow(0 2px 0 #5A3D0A) drop-shadow(0 0 14px rgba(245,210,122,.45))}
-#fyt-cm-bar .fyt-cm-shw{position:absolute;inset:0;padding:inherit;pointer-events:none}
-#fyt-cm-bar .fyt-cm-shm{position:absolute;left:0;top:0;padding:inherit;display:block;color:transparent;-webkit-background-clip:text;background-clip:text;opacity:0;
-  background-image:linear-gradient(100deg,transparent calc(var(--p) - 9%),rgba(255,255,255,.95) var(--p),transparent calc(var(--p) + 9%));
-  animation:fyt-cm-shm 5s ease-in-out infinite;animation-delay:calc(1.2s + var(--i) * .07s)}
-
-/* deal: + 1 -> 3 gold card reveal + copy */
-#fyt-cm-bar .fyt-cm-deal{display:flex;align-items:center;gap:12px;white-space:nowrap;flex:none}
-#fyt-cm-bar .fyt-cm-plus{font:900 24px/1 var(--disp);color:var(--g2);text-shadow:0 0 14px rgba(245,210,122,.6)}
-#fyt-cm-bar .fyt-cm-viz{position:relative;display:flex;align-items:center;gap:6px;height:40px}
-#fyt-cm-bar .fyt-cm-card{position:relative;width:24px;height:33px;border-radius:5px;flex:none;overflow:hidden;background:var(--gold);
-  box-shadow:0 4px 10px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,246,214,.7),0 0 10px rgba(245,210,122,.35)}
-#fyt-cm-bar .fyt-cm-card::before{content:"";position:absolute;left:4px;top:5px;width:8px;height:6px;border-radius:1.5px;background:linear-gradient(135deg,#3A2A0C,#1A1206)}
-#fyt-cm-bar .fyt-cm-card::after{content:"";position:absolute;left:4px;right:4px;bottom:6px;height:2px;border-radius:1px;background:rgba(58,42,12,.55);box-shadow:0 -4px 0 rgba(58,42,12,.3)}
-#fyt-cm-bar .fyt-cm-c1{background:linear-gradient(150deg,#1E1A1F,#0B090C);box-shadow:0 4px 12px rgba(0,0,0,.6),inset 0 0 0 1.5px var(--g3)}
-#fyt-cm-bar .fyt-cm-c1::before{background:var(--gold)}
-#fyt-cm-bar .fyt-cm-c1::after{background:rgba(245,210,122,.5);box-shadow:0 -4px 0 rgba(245,210,122,.25)}
-#fyt-cm-bar .fyt-cm-c1 b{position:absolute;right:4px;top:3px;font:900 10px/1 var(--disp);color:var(--g2)}
-#fyt-cm-bar .fyt-cm-arw{width:14px;height:14px;color:var(--g2);flex:none;animation:fyt-cm-nudge 1.6s ease-in-out infinite}
-#fyt-cm-bar .fyt-cm-fan{position:relative;width:52px;height:40px;flex:none}
-#fyt-cm-bar .fyt-cm-fan .fyt-cm-card{position:absolute;left:14px;top:3px;transform-origin:50% 120%;opacity:0;animation:fyt-cm-fan 6s cubic-bezier(.2,.9,.25,1.2) infinite}
-#fyt-cm-bar .fyt-cm-fan .fyt-cm-card:nth-child(1){--x:-13px;--r:-14deg;animation-delay:.0s}
-#fyt-cm-bar .fyt-cm-fan .fyt-cm-card:nth-child(2){--x:13px;--r:14deg;animation-delay:.12s}
-#fyt-cm-bar .fyt-cm-fan .fyt-cm-card:nth-child(3){--x:0px;--r:0deg;animation-delay:.24s;z-index:2}
-#fyt-cm-bar .fyt-cm-fan .fyt-cm-glint{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;opacity:0;
-  background:radial-gradient(closest-side,rgba(255,246,214,.8),rgba(245,210,122,.25) 55%,transparent);animation:fyt-cm-pop 6s ease-out .3s infinite}
-#fyt-cm-bar .fyt-cm-dt{display:flex;flex-direction:column;gap:5px}
-#fyt-cm-bar .fyt-cm-dh{font:900 19px/1 var(--disp);color:#fff;letter-spacing:-.005em;text-shadow:0 2px 0 rgba(0,0,0,.6)}
-#fyt-cm-bar .fyt-cm-ds{font:800 10.5px/1 var(--sans);letter-spacing:.16em;color:rgba(255,255,255,.72);text-transform:uppercase}
-#fyt-cm-bar .fyt-cm-ds b{color:var(--g2);font-weight:900;text-transform:uppercase}
-
-/* code: gold-edged coupon ticket */
-#fyt-cm-bar .fyt-cm-code{position:relative;flex:none;display:flex;align-items:center;gap:10px;height:46px;padding:0 15px 0 16px;border-radius:9px;white-space:nowrap;
-  background:linear-gradient(180deg,rgba(245,210,122,.13),rgba(184,134,43,.05));box-shadow:inset 0 0 0 1.5px rgba(226,177,74,.85),inset 0 0 18px rgba(245,210,122,.10);
-  -webkit-mask:radial-gradient(circle 6px at 0 50%,transparent 5.5px,#000 6px) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,transparent 5.5px,#000 6px) right/51% 100% no-repeat;
-  mask:radial-gradient(circle 6px at 0 50%,transparent 5.5px,#000 6px) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,transparent 5.5px,#000 6px) right/51% 100% no-repeat;
-  transition:transform .15s,background .2s}
-#fyt-cm-bar .fyt-cm-code::before{content:"";position:absolute;inset:5px 9px;border:1.5px dashed rgba(245,210,122,.55);border-radius:5px;pointer-events:none}
-#fyt-cm-bar .fyt-cm-code:hover{transform:translateY(-1px);background:linear-gradient(180deg,rgba(245,210,122,.2),rgba(184,134,43,.08))}
-#fyt-cm-bar .fyt-cm-code:focus-visible,#fyt-cm-bar .fyt-cm-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
-#fyt-cm-bar .fyt-cm-cl{font:700 9.5px/1.15 var(--sans);letter-spacing:.14em;color:rgba(255,231,163,.75);text-transform:uppercase}
-#fyt-cm-bar .fyt-cm-cvw{position:relative;display:flex;align-items:center}
-#fyt-cm-bar .fyt-cm-cv{font:900 16px/1 var(--disp);letter-spacing:.02em;color:#fff;transition:opacity .15s}
-#fyt-cm-bar .fyt-cm-ok{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;font:900 13px/1 var(--disp);color:#1A1206;opacity:0;transform:scale(.8);transition:opacity .18s,transform .25s cubic-bezier(.2,.9,.3,1.4)}
-#fyt-cm-bar .fyt-cm-ok svg{width:15px;height:15px}
-#fyt-cm-bar .fyt-cm-ic{width:15px;height:15px;color:var(--g2);flex:none;position:relative}
-#fyt-cm-bar .fyt-cm-code.fyt-cm-copied{background:var(--gold)}
-#fyt-cm-bar .fyt-cm-code.fyt-cm-copied::before{border-color:rgba(26,18,6,.45)}
-#fyt-cm-bar .fyt-cm-code.fyt-cm-copied .fyt-cm-cv,#fyt-cm-bar .fyt-cm-code.fyt-cm-copied .fyt-cm-cl,#fyt-cm-bar .fyt-cm-code.fyt-cm-copied .fyt-cm-ic{opacity:0}
-#fyt-cm-bar .fyt-cm-code.fyt-cm-copied .fyt-cm-ok{opacity:1;transform:scale(1)}
-#fyt-cm-bar .fyt-cm-cvw .fyt-cm-ok{left:-20px;right:-20px}
-
-/* timer: urgency label + RED flip clock */
-#fyt-cm-bar .fyt-cm-time{flex:none;display:flex;align-items:center;gap:10px}
-#fyt-cm-bar .fyt-cm-urg{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
-#fyt-cm-bar .fyt-cm-ul{position:relative;display:inline-flex;align-items:center;gap:6px;font:900 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
-  color:#fff;padding:5px 9px 4px 8px;border-radius:999px;background:rgba(227,25,47,.16);box-shadow:inset 0 0 0 1px rgba(255,90,95,.7)}
-#fyt-cm-bar .fyt-cm-ud{width:7px;height:7px;border-radius:50%;background:var(--r1);box-shadow:0 0 8px var(--r1);animation:fyt-cm-beat 1s ease-in-out infinite}
-#fyt-cm-bar .fyt-cm-uh{font:700 9.5px/1 var(--sans);letter-spacing:.08em;color:rgba(255,231,163,.75);white-space:nowrap;padding-left:2px}
-#fyt-cm-bar .fyt-cm-clock{display:flex;align-items:flex-start;gap:5px}
-#fyt-cm-bar .fyt-cm-unit{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px}
-#fyt-cm-bar .fyt-cm-fl{--h:42px;position:relative;width:46px;height:var(--h);border-radius:7px;perspective:180px;
-  box-shadow:0 6px 14px rgba(0,0,0,.6),0 0 0 1px rgba(255,90,95,.55),0 0 16px rgba(227,25,47,.45)}
-#fyt-cm-bar .fyt-cm-fl>span{position:absolute;left:0;right:0;height:50%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-#fyt-cm-bar .fyt-cm-fl b{position:absolute;left:0;right:0;height:var(--h);display:block;text-align:center;font:900 24px/var(--h) var(--sans);font-variant-numeric:tabular-nums;color:#fff;letter-spacing:.01em;text-shadow:0 1px 0 rgba(0,0,0,.35)}
-#fyt-cm-bar .fyt-cm-ft,#fyt-cm-bar .fyt-cm-fft{top:0;border-radius:7px 7px 0 0;background:linear-gradient(180deg,#F0313F,#C8142A)}
-#fyt-cm-bar .fyt-cm-fb,#fyt-cm-bar .fyt-cm-ffb{bottom:0;border-radius:0 0 7px 7px;background:linear-gradient(180deg,#AE0F23,#7A0816)}
-#fyt-cm-bar .fyt-cm-ft b,#fyt-cm-bar .fyt-cm-fft b{top:0}
-#fyt-cm-bar .fyt-cm-fb b,#fyt-cm-bar .fyt-cm-ffb b{bottom:0}
-#fyt-cm-bar .fyt-cm-fl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;z-index:5;background:rgba(40,0,6,.55);box-shadow:0 1px 0 rgba(255,255,255,.08)}
-#fyt-cm-bar .fyt-cm-fl::before{content:"";position:absolute;inset:0;z-index:6;border-radius:7px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 42%)}
-#fyt-cm-bar .fyt-cm-fft{transform-origin:50% 100%;z-index:3;opacity:0}
-#fyt-cm-bar .fyt-cm-ffb{transform-origin:50% 0;z-index:3;opacity:0}
-#fyt-cm-bar .fyt-cm-fl.fyt-cm-go .fyt-cm-fft{animation:fyt-cm-flt .3s cubic-bezier(.55,0,.9,.45) both}
-#fyt-cm-bar .fyt-cm-fl.fyt-cm-go .fyt-cm-ffb{animation:fyt-cm-flb .3s cubic-bezier(.1,.55,.45,1) .28s both}
-#fyt-cm-bar .fyt-cm-ring{position:absolute;inset:-3px;border-radius:9px;z-index:0;pointer-events:none;box-shadow:0 0 0 2px var(--acc),0 0 16px var(--acc);opacity:0}
-#fyt-cm-bar .fyt-cm-fl.fyt-cm-go .fyt-cm-ring{animation:fyt-cm-ring .9s ease-out both}
-#fyt-cm-bar .fyt-cm-glow{position:absolute;inset:-6px;border-radius:12px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(227,25,47,.55),transparent);opacity:0}
-#fyt-cm-bar .fyt-cm-un{font:800 8px/1 var(--sans);letter-spacing:.18em;color:rgba(255,231,163,.7);text-transform:uppercase}
-#fyt-cm-bar .fyt-cm-col{display:flex;flex-direction:column;gap:7px;padding-top:13px}
-#fyt-cm-bar .fyt-cm-col i{display:block;width:4px;height:4px;border-radius:50%;background:var(--g2);box-shadow:0 0 6px var(--g3);animation:fyt-cm-blink 1s steps(2,jump-none) infinite}
-#fyt-cm-bar .fyt-cm-useq .fyt-cm-fl{box-shadow:0 6px 14px rgba(0,0,0,.6),0 0 0 1.5px var(--g2),0 0 18px rgba(227,25,47,.6)}
-
-/* CTA: rich gold button, dark text, shine, heartbeat */
-#fyt-cm-bar .fyt-cm-ctaw{position:relative;flex:none}
-#fyt-cm-bar .fyt-cm-halo{position:absolute;inset:-4px;border-radius:999px;pointer-events:none;box-shadow:0 0 0 2px rgba(255,231,163,.8),0 0 22px rgba(245,210,122,.85);opacity:0;animation:fyt-cm-halo 2.6s ease-out 2s infinite}
-#fyt-cm-bar .fyt-cm-cta{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 26px;border-radius:999px;overflow:hidden;white-space:nowrap;
-  font:900 14.5px/1 var(--disp);letter-spacing:.005em;color:#1A1206!important;
-  background:linear-gradient(180deg,#FFF3C4 0%,#F5D27A 30%,#E2B14A 62%,#C8962F 100%);
-  box-shadow:0 0 0 1px rgba(255,246,214,.85),0 8px 22px rgba(184,134,43,.45),0 0 28px rgba(245,210,122,.4),inset 0 -3px 0 rgba(122,86,23,.45),inset 0 2px 0 rgba(255,255,255,.6);transition:transform .15s}
-#fyt-cm-bar .fyt-cm-cta::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:36%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);transform:translate3d(-140%,0,0) skewX(-20deg);animation:fyt-cm-shine 3.2s ease-in-out 1.4s infinite}
-#fyt-cm-bar .fyt-cm-ctat,#fyt-cm-bar .fyt-cm-arr{position:relative;z-index:1}
-#fyt-cm-bar .fyt-cm-arr{width:17px;height:17px;transition:transform .2s}
-#fyt-cm-bar .fyt-cm-cta:hover{transform:translateY(-1px)}
-#fyt-cm-bar .fyt-cm-cta:hover .fyt-cm-arr{transform:translateX(3px)}
-#fyt-cm-bar .fyt-cm-cta:active{transform:scale(.97)}
-
-/* ---------------- urgency escalation ---------------- */
-#fyt-cm-bar.fyt-cm-soon{--acc:var(--g2)}
-#fyt-cm-bar.fyt-cm-soon .fyt-cm-ul{background:var(--gold);color:#1A1206;box-shadow:0 0 14px rgba(245,210,122,.6)}
-#fyt-cm-bar.fyt-cm-soon .fyt-cm-ud{background:var(--r2);box-shadow:0 0 6px var(--r2)}
-#fyt-cm-bar.fyt-cm-soon .fyt-cm-glow{animation:fyt-cm-glowp 2s ease-in-out infinite}
-#fyt-cm-bar.fyt-cm-final{--acc:#fff}
-#fyt-cm-bar.fyt-cm-final .fyt-cm-ul{background:linear-gradient(180deg,var(--r1),var(--r2) 60%,var(--r3));color:#fff;box-shadow:0 0 16px rgba(255,90,95,.85);animation:fyt-cm-beat2 .9s ease-in-out infinite}
-#fyt-cm-bar.fyt-cm-final .fyt-cm-ud{background:#fff;box-shadow:0 0 8px #fff;animation-duration:.5s}
-#fyt-cm-bar.fyt-cm-final .fyt-cm-dfill{background:linear-gradient(90deg,var(--r3),var(--r2) 60%,var(--r1));box-shadow:0 0 14px rgba(255,90,95,.95)}
-#fyt-cm-bar.fyt-cm-final .fyt-cm-dhead{background:#fff;box-shadow:0 0 12px 4px rgba(255,90,95,.95);animation-duration:.5s}
-#fyt-cm-bar.fyt-cm-final .fyt-cm-dstripe{animation-duration:.5s;opacity:.5}
-#fyt-cm-bar.fyt-cm-final .fyt-cm-glow{animation:fyt-cm-glowp 1s ease-in-out infinite}
-#fyt-cm-bar.fyt-cm-final .fyt-cm-halo{box-shadow:0 0 0 2px rgba(255,255,255,.8),0 0 24px rgba(255,90,95,.9);animation-duration:1.1s;animation-delay:0s}
-
-/* ended */
-#fyt-cm-bar.fyt-cm-ended .fyt-cm-code,#fyt-cm-bar.fyt-cm-ended .fyt-cm-deal,#fyt-cm-bar.fyt-cm-ended .fyt-cm-shw,#fyt-cm-bar.fyt-cm-ended .fyt-cm-fx,#fyt-cm-bar.fyt-cm-ended .fyt-cm-dheadw,#fyt-cm-bar.fyt-cm-ended .fyt-cm-halo,#fyt-cm-bar.fyt-cm-ended .fyt-cm-today,#fyt-cm-bar.fyt-cm-ended .fyt-cm-uh{display:none}
-#fyt-cm-bar.fyt-cm-ended .fyt-cm-time{opacity:.5;filter:grayscale(1)}
-#fyt-cm-bar.fyt-cm-ended .fyt-cm-ctaw,#fyt-cm-bar.fyt-cm-ended .fyt-cm-in>.fyt-cm-ctaw,#fyt-cm-bar.fyt-cm-ended .fyt-cm-ud,#fyt-cm-bar.fyt-cm-ended .fyt-cm-col i{animation:none}
-#fyt-cm-bar.fyt-cm-ended .fyt-cm-off{font-size:28px}
-
-/* pause in hidden tabs */
-#fyt-cm-bar.fyt-cm-paused *,#fyt-cm-bar.fyt-cm-paused *::before,#fyt-cm-bar.fyt-cm-paused *::after{animation-play-state:paused!important}
-
-/* keyframes: transform + opacity only */
-@keyframes fyt-cm-aura{from{transform:translate3d(0,0,0)}to{transform:translate3d(170%,0,0)}}
-@keyframes fyt-cm-sweep{0%{opacity:0;transform:translate3d(-130%,0,0) skewX(-20deg)}8%{opacity:1}55%{opacity:1;transform:translate3d(820%,0,0) skewX(-20deg)}56%,100%{opacity:0;transform:translate3d(820%,0,0) skewX(-20deg)}}
-@keyframes fyt-cm-float{0%,100%{transform:translate3d(0,0,0) rotate(var(--r0,0deg))}50%{transform:translate3d(0,-4px,0) rotate(calc(var(--r0,0deg) + 8deg))}}
-@keyframes fyt-cm-tw{0%,100%{opacity:0;transform:scale(.2) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
-@keyframes fyt-cm-cf{0%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}10%{opacity:.85}85%{opacity:.7}100%{opacity:0;transform:translate3d(var(--dx,30px),150px,0) rotate(540deg)}}
-@keyframes fyt-cm-shm{0%,30%{opacity:0}34%{opacity:1}38%,100%{opacity:0}}
-@keyframes fyt-cm-fan{0%,3%{opacity:0;transform:translate3d(0,8px,0) rotate(0deg) scale(.6)}12%{opacity:1;transform:translate3d(var(--x),-2px,0) rotate(var(--r)) scale(1.06)}18%,90%{opacity:1;transform:translate3d(var(--x),0,0) rotate(var(--r)) scale(1)}97%,100%{opacity:0;transform:translate3d(0,4px,0) rotate(0deg) scale(.8)}}
-@keyframes fyt-cm-pop{0%,8%{opacity:0;transform:scale(.3)}16%{opacity:1;transform:scale(1.1)}30%,100%{opacity:0;transform:scale(1.4)}}
-@keyframes fyt-cm-nudge{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(3px,0,0)}}
-@keyframes fyt-cm-beat{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.7);opacity:.55}}
-@keyframes fyt-cm-beat2{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-@keyframes fyt-cm-glowp{0%,100%{opacity:.25;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
-@keyframes fyt-cm-stripe{from{transform:translate3d(-14px,0,0)}to{transform:translate3d(0,0,0)}}
-@keyframes fyt-cm-blink{0%{opacity:1}50%{opacity:.25}100%{opacity:1}}
-@keyframes fyt-cm-flt{0%{opacity:1;transform:rotateX(0deg)}99%{opacity:1}100%{opacity:0;transform:rotateX(-90deg)}}
-@keyframes fyt-cm-flb{0%{opacity:1;transform:rotateX(90deg)}99%{opacity:1;transform:rotateX(0deg)}100%{opacity:0;transform:rotateX(0deg)}}
-@keyframes fyt-cm-ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.22)}}
-@keyframes fyt-cm-heart{0%,40%,100%{transform:scale(1)}8%{transform:scale(var(--hs,1.06))}16%{transform:scale(1)}24%{transform:scale(var(--hs2,1.045))}32%{transform:scale(1)}}
-@keyframes fyt-cm-halo{0%,4%{opacity:0;transform:scale(1)}10%{opacity:1}40%,100%{opacity:0;transform:scale(var(--hx,1.18),var(--hy,1.4))}}
-@keyframes fyt-cm-shake{0%,62%,100%{transform:translate3d(0,0,0) rotate(0)}66%{transform:translate3d(-3px,0,0) rotate(-1.5deg)}70%{transform:translate3d(3px,0,0) rotate(1.5deg)}74%{transform:translate3d(-3px,0,0) rotate(-1deg)}78%{transform:translate3d(2px,0,0) rotate(.6deg)}82%{transform:translate3d(0,0,0) scale(1.05)}88%{transform:scale(1)}}
-@keyframes fyt-cm-shine{0%,45%{transform:translate3d(-140%,0,0) skewX(-20deg)}100%{transform:translate3d(420%,0,0) skewX(-20deg)}}
-@keyframes fyt-cm-enter{from{opacity:0;transform:translate3d(0,-8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-#fyt-cm-bar .fyt-cm-in>*{animation:fyt-cm-enter .6s cubic-bezier(.2,.8,.2,1) backwards}
-#fyt-cm-bar .fyt-cm-in>:nth-child(2){animation-delay:.07s}#fyt-cm-bar .fyt-cm-in>:nth-child(4){animation-delay:.14s}#fyt-cm-bar .fyt-cm-in>:nth-child(5){animation-delay:.21s}
-#fyt-cm-bar .fyt-cm-in>.fyt-cm-ctaw{animation:fyt-cm-enter .6s cubic-bezier(.2,.8,.2,1) .28s backwards,fyt-cm-heart 2.6s ease-in-out 2s infinite}
-#fyt-cm-bar.fyt-cm-final .fyt-cm-in>.fyt-cm-ctaw{animation:fyt-cm-shake 2.2s ease-in-out .6s infinite}
-
-/* ---------------- responsive ---------------- */
-/* desktop cluster: one tight centered group (max 1240px) */
-#fyt-cm-bar .fyt-cm-in{max-width:1240px;gap:15px;padding:9px 14px 12px}
-#fyt-cm-bar .fyt-cm-off{font-size:32px}
-#fyt-cm-bar .fyt-cm-dh{font-size:17px}
-#fyt-cm-bar .fyt-cm-deal{gap:10px}
-#fyt-cm-bar .fyt-cm-uh{display:none}
-#fyt-cm-bar .fyt-cm-code{padding:0 13px 0 14px;gap:8px}
-#fyt-cm-bar .fyt-cm-cv{font-size:15px}
-#fyt-cm-bar .fyt-cm-fl{width:42px}
-#fyt-cm-bar .fyt-cm-cta{padding:0 20px;font-size:13.5px}
-@media (max-width:1299px){
-  #fyt-cm-bar .fyt-cm-viz .fyt-cm-c1,#fyt-cm-bar .fyt-cm-viz .fyt-cm-arw{display:none}
-  #fyt-cm-bar .fyt-cm-in{gap:16px}
-  #fyt-cm-bar .fyt-cm-cta{padding:0 18px}
+<!-- ===================== Cyber Monday top bar v2 (fyt-cmb). Shows only while window.FYT_CM is set. ===================== -->
+<!-- FYT Cyber Monday top bar v2 (fyt-cmb). Light, FYT blue first, gold accents, red only for the countdown.
+     Slim on phones, sticks to the top and gets thinner once the page is scrolled.
+     Config (optional, set before this snippet): window.FYT_CM_CONFIG = { endDate, ctaUrl, code, stickyMode: 'fixed'|'none', thinAfter }
+     Publishes its height as --fyt-bf-h on <html> (the WordPress header already follows it). -->
+<style id="fyt-cmb-css">
+#fyt-cmb,#fyt-cmb *{box-sizing:border-box;margin:0;padding:0}
+#fyt-cmb{position:relative;z-index:99990;width:100%;color:#fff;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;line-height:1;overflow:hidden;
+  background:radial-gradient(420px 120px at 12% 110%,rgba(21,96,255,.55),transparent 70%),radial-gradient(360px 110px at 58% -20%,rgba(79,147,254,.28),transparent 70%),radial-gradient(260px 90px at 96% 110%,rgba(226,177,74,.16),transparent 70%),linear-gradient(180deg,#071330,#040915);
+  box-shadow:inset 0 -1px 0 rgba(79,147,254,.35)}
+#fyt-cmb.cmb-fixed{position:fixed;left:0;right:0;top:0}
+#fyt-cmb:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);background-size:260% 100%;animation:cmb-sweep 7s linear infinite;pointer-events:none}
+@keyframes cmb-sweep{0%{background-position:130% 0}100%{background-position:-130% 0}}
+#fyt-cmb a.cmb-in{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:18px;height:58px;max-width:1280px;margin:0 auto;padding:0 20px;color:inherit;text-decoration:none;transition:height .25s cubic-bezier(.2,.8,.2,1)}
+#fyt-cmb .cmb-tag{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:500;letter-spacing:.22em;color:#F5D27A;border:1px solid rgba(245,210,122,.55);border-radius:999px;padding:6px 11px;white-space:nowrap}
+#fyt-cmb .cmb-dot{width:6px;height:6px;border-radius:50%;background:#F0313F;box-shadow:0 0 8px #F0313F;animation:cmb-blink 1.4s infinite}
+@keyframes cmb-blink{50%{opacity:.35}}
+#fyt-cmb .cmb-off{font-size:26px;font-weight:300;letter-spacing:-.02em;white-space:nowrap}
+#fyt-cmb .cmb-off b{font-weight:700;background:linear-gradient(180deg,#E8F4FF,#A8E8FF 25%,#4F93FE 60%,#1560FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+#fyt-cmb .cmb-off span{background:linear-gradient(180deg,#FFF6D6,#F5D27A 45%,#C9962F);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:400}
+#fyt-cmb .cmb-sep{width:1px;height:24px;background:rgba(255,255,255,.16)}
+#fyt-cmb .cmb-deal{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:300;white-space:nowrap}
+#fyt-cmb .cmb-deal b{font-weight:600}
+#fyt-cmb .cmb-fan{position:relative;width:34px;height:22px;flex:none}
+#fyt-cmb .cmb-fan i{position:absolute;bottom:0;width:15px;height:21px;border-radius:3px;transform-origin:50% 100%}
+#fyt-cmb .cmb-fan i:nth-child(1){left:0;transform:rotate(-12deg);background:linear-gradient(150deg,#4F93FE,#1560FF);box-shadow:inset 0 0 0 1px rgba(168,232,255,.6)}
+#fyt-cmb .cmb-fan i:nth-child(2){left:9px;background:linear-gradient(150deg,#FFF6D6,#F5D27A 40%,#C9962F)}
+#fyt-cmb .cmb-fan i:nth-child(3){left:18px;transform:rotate(12deg);background:linear-gradient(150deg,#FFF6D6,#F5D27A 40%,#C9962F)}
+#fyt-cmb .cmb-clock{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#fyt-cmb .cmb-clock em{font-style:normal;font-size:10px;letter-spacing:.2em;color:#ff9aa3;margin-right:6px}
+#fyt-cmb .cmb-clock b{display:inline-block;min-width:30px;height:28px;line-height:28px;text-align:center;border-radius:7px;font-size:15px;font-weight:600;background:linear-gradient(180deg,#F0313F,#B3121F);box-shadow:0 0 14px rgba(240,49,63,.38),inset 0 1px 0 rgba(255,255,255,.3)}
+#fyt-cmb .cmb-clock i{font-style:normal;color:#F5D27A;font-weight:300}
+#fyt-cmb .cmb-code{display:inline-flex;align-items:center;gap:8px;border:1px dashed rgba(245,210,122,.6);border-radius:9px;padding:6px 10px;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:#FFF6D6;white-space:nowrap}
+#fyt-cmb .cmb-code small{font-size:9.5px;font-weight:500;letter-spacing:.12em;color:#c9b98e;text-transform:uppercase}
+#fyt-cmb .cmb-cta{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 18px;border-radius:999px;font-size:13.5px;font-weight:600;white-space:nowrap;background:linear-gradient(90deg,#1560FF,#4F93FE 50%,#A8E8FF);box-shadow:0 0 0 4px rgba(21,96,255,.18),0 8px 22px -8px rgba(21,96,255,.9);transition:filter .2s}
+#fyt-cmb a.cmb-in:hover .cmb-cta{filter:brightness(1.08)}
+/* thin (page scrolled) */
+#fyt-cmb.cmb-thin a.cmb-in{height:42px;gap:14px}
+#fyt-cmb.cmb-thin .cmb-tag,#fyt-cmb.cmb-thin .cmb-code{display:none}
+#fyt-cmb.cmb-thin .cmb-off{font-size:20px}
+#fyt-cmb.cmb-thin .cmb-clock b{min-width:26px;height:24px;line-height:24px;font-size:13px}
+#fyt-cmb.cmb-thin .cmb-cta{height:30px;font-size:12.5px;padding:0 14px}
+@media (max-width:1100px){#fyt-cmb .cmb-code{display:none}}
+/* phones: two neat rows (about 70px), one row once scrolled (40px) */
+@media (max-width:760px){
+#fyt-cmb a.cmb-in{height:auto;padding:9px 14px 10px;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"off tag clock" "deal deal cta";column-gap:10px;row-gap:8px;align-items:center}
+#fyt-cmb .cmb-sep,#fyt-cmb .cmb-code{display:none}
+#fyt-cmb .cmb-off{grid-area:off;font-size:22px}
+#fyt-cmb .cmb-tag{grid-area:tag;justify-self:start;font-size:8.5px;letter-spacing:.16em;padding:4px 8px;gap:5px}
+#fyt-cmb .cmb-dot{width:5px;height:5px}
+#fyt-cmb .cmb-clock{grid-area:clock;justify-self:end;gap:3px}
+#fyt-cmb .cmb-clock em{display:none}
+#fyt-cmb .cmb-clock b{min-width:25px;height:24px;line-height:24px;font-size:13px;border-radius:6px}
+#fyt-cmb .cmb-deal{grid-area:deal;font-size:12.5px;gap:8px}
+#fyt-cmb .cmb-fan{width:28px;height:18px}#fyt-cmb .cmb-fan i{width:12px;height:17px}#fyt-cmb .cmb-fan i:nth-child(2){left:8px}#fyt-cmb .cmb-fan i:nth-child(3){left:16px}
+#fyt-cmb .cmb-cta{grid-area:cta;justify-self:end;height:28px;padding:0 13px;font-size:12px;box-shadow:0 6px 16px -6px rgba(21,96,255,.9)}
+#fyt-cmb.cmb-thin a.cmb-in{height:auto;padding:7px 14px;grid-template-areas:"off deal clock";grid-template-columns:auto 1fr auto;row-gap:0}
+#fyt-cmb.cmb-thin .cmb-off{font-size:17px}
+#fyt-cmb.cmb-thin .cmb-deal{font-size:11.5px;justify-self:start}
+#fyt-cmb.cmb-thin .cmb-fan,#fyt-cmb.cmb-thin .cmb-cta{display:none}
+#fyt-cmb.cmb-thin .cmb-clock b{min-width:22px;height:22px;line-height:22px;font-size:12px}
 }
-@media (max-width:1199px){
-  #fyt-cm-bar .fyt-cm-in{flex-wrap:wrap;justify-content:center;gap:8px 16px;padding:8px 16px 12px}
-  #fyt-cm-bar .fyt-cm-sp{display:block;flex-basis:100%;height:0}
-  #fyt-cm-bar .fyt-cm-viz .fyt-cm-c1,#fyt-cm-bar .fyt-cm-viz .fyt-cm-arw,#fyt-cm-bar .fyt-cm-uh{display:flex}
-}
-@media (max-width:767px){
-  #fyt-cm-bar .fyt-cm-viz .fyt-cm-c1,#fyt-cm-bar .fyt-cm-viz .fyt-cm-arw,#fyt-cm-bar .fyt-cm-uh{display:none}
-}
-@media (max-width:767px){
-  /* v3.1 mobile (<=767): 4 centred rows, 12px side padding, nothing overlaps */
-  #fyt-cm-bar .fyt-cm-in{gap:3px 8px;padding:6px 12px 10px;min-height:0;justify-content:center;max-width:480px}
-  #fyt-cm-bar .fyt-cm-hd{display:contents}
-  #fyt-cm-bar .fyt-cm-eb{position:static;flex-basis:100%;justify-content:center;gap:6px}
-  #fyt-cm-bar .fyt-cm-badge{padding:2px 6px 2px 4px}
-  #fyt-cm-bar .fyt-cm-badge svg{width:9px;height:9px}
-  #fyt-cm-bar .fyt-cm-ebt{font-size:8.5px;letter-spacing:.18em}
-  #fyt-cm-bar .fyt-cm-today{font-size:7.5px;padding:3px 6px 2px}
-  #fyt-cm-bar .fyt-cm-off{font-size:26px;padding:1px 0 2px}
-  #fyt-cm-bar .fyt-cm-deal{gap:6px}
-  #fyt-cm-bar .fyt-cm-viz{display:none}
-  #fyt-cm-bar .fyt-cm-plus{font-size:16px}
-  #fyt-cm-bar .fyt-cm-dt{gap:4px}
-  #fyt-cm-bar .fyt-cm-dh{font-size:15px}
-  #fyt-cm-bar .fyt-cm-ds{font-size:8.5px;letter-spacing:.1em}
-  #fyt-cm-bar .fyt-cm-sp{display:block;flex-basis:100%;height:0}
-  #fyt-cm-bar .fyt-cm-code{flex:1 1 0;min-width:0;height:38px;padding:0 10px;gap:6px;justify-content:center;border-radius:8px}
-  #fyt-cm-bar .fyt-cm-code::before{inset:4px 8px}
-  #fyt-cm-bar .fyt-cm-cl{display:none}
-  #fyt-cm-bar .fyt-cm-cv{font-size:12.5px}
-  #fyt-cm-bar .fyt-cm-ic{width:13px;height:13px}
-  /* "Ends in" becomes a tag attached to the left of the clock: one unit */
-  #fyt-cm-bar .fyt-cm-time{gap:4px;flex:none}
-  #fyt-cm-bar .fyt-cm-urg{position:static;display:flex}
-  #fyt-cm-bar .fyt-cm-ul{flex-direction:column;justify-content:center;width:min-content;height:38px;padding:0 6px;border-radius:7px;gap:3px;
-    font-size:7.5px;line-height:1.15;letter-spacing:.1em;text-align:center;white-space:normal}
-  #fyt-cm-bar .fyt-cm-ud{width:5px;height:5px;flex:none}
-  #fyt-cm-bar .fyt-cm-clock{gap:3px}
-  #fyt-cm-bar .fyt-cm-unit{flex-direction:row;gap:0}
-  #fyt-cm-bar .fyt-cm-fl{--h:38px;width:42px}
-  #fyt-cm-bar .fyt-cm-fl b{font-size:18px;line-height:30px}
-  #fyt-cm-bar .fyt-cm-un{position:absolute;left:0;right:0;bottom:3px;z-index:7;font-size:6.5px;line-height:7px;letter-spacing:.14em;text-align:center;color:rgba(255,246,214,.92)}
-  #fyt-cm-bar .fyt-cm-col{padding-top:13px;gap:6px}
-  #fyt-cm-bar .fyt-cm-col i{width:3px;height:3px}
-  /* CTA: inside the 12px padding, tidy shadow, small halo, clear gap above the drain bar */
-  #fyt-cm-bar .fyt-cm-ctaw{flex-basis:100%;margin-top:1px;--hs:1.02;--hs2:1.012;--hx:1.015;--hy:1.08}
-  #fyt-cm-bar .fyt-cm-cta{width:100%;height:34px;font-size:13.5px;
-    box-shadow:0 0 0 1px rgba(255,246,214,.85),0 2px 6px rgba(0,0,0,.45),inset 0 -2px 0 rgba(122,86,23,.45),inset 0 2px 0 rgba(255,255,255,.55)}
-  #fyt-cm-bar .fyt-cm-halo{inset:-2px;box-shadow:0 0 0 1.5px rgba(255,231,163,.75),0 0 6px rgba(245,210,122,.45)}
-  #fyt-cm-bar.fyt-cm-final .fyt-cm-halo{box-shadow:0 0 0 1.5px rgba(255,255,255,.8),0 0 6px rgba(255,90,95,.6)}
-  #fyt-cm-bar .fyt-cm-fl{box-shadow:0 2px 6px rgba(0,0,0,.5),0 0 0 1px rgba(255,90,95,.55)}
-  #fyt-cm-bar .fyt-cm-useq .fyt-cm-fl{box-shadow:0 2px 6px rgba(0,0,0,.5),0 0 0 1.5px var(--g2)}
-  #fyt-cm-bar .fyt-cm-glow{inset:-2px}
-  #fyt-cm-bar.fyt-cm-ended .fyt-cm-off{font-size:20px}
-  /* decorative: only gutter icons on phones, so nothing floats over text */
-  #fyt-cm-bar .fyt-cm-el:not(.fyt-cm-mob),#fyt-cm-bar .fyt-cm-spk,#fyt-cm-bar .fyt-cm-px,#fyt-cm-bar .fyt-cm-cf{display:none}
-  #fyt-cm-bar .fyt-cm-el.fyt-cm-mob{display:block}
-}
-@media (max-width:370px){
-  #fyt-cm-bar .fyt-cm-in{padding-left:10px;padding-right:10px;gap:3px 6px}
-  #fyt-cm-bar .fyt-cm-el.fyt-cm-mob{width:7px!important;height:7px!important}
-  #fyt-cm-bar .fyt-cm-eb{gap:5px}
-  #fyt-cm-bar .fyt-cm-ebt{font-size:8px;letter-spacing:.14em}
-  #fyt-cm-bar .fyt-cm-today{font-size:7px;padding:3px 5px 2px;letter-spacing:.1em}
-  #fyt-cm-bar .fyt-cm-off{font-size:23px}
-  #fyt-cm-bar .fyt-cm-plus{font-size:14px}
-  #fyt-cm-bar .fyt-cm-dh{font-size:13px}
-  #fyt-cm-bar .fyt-cm-ds{font-size:7.5px;letter-spacing:.06em}
-  #fyt-cm-bar .fyt-cm-code{padding:0 7px}
-  #fyt-cm-bar .fyt-cm-code::before{inset:4px 5px}
-  #fyt-cm-bar .fyt-cm-cv{font-size:11px;letter-spacing:0}
-  #fyt-cm-bar .fyt-cm-ic{display:none}
-  #fyt-cm-bar .fyt-cm-ul{font-size:7px;padding:0 4px;letter-spacing:.06em}
-  #fyt-cm-bar .fyt-cm-fl{width:36px}
-  #fyt-cm-bar .fyt-cm-fl b{font-size:16px}
-  #fyt-cm-bar .fyt-cm-un{font-size:6px;letter-spacing:.1em}
-  #fyt-cm-bar .fyt-cm-col{gap:5px}
-}
-@media (max-width:330px){
-  #fyt-cm-bar .fyt-cm-in{padding-left:8px;padding-right:8px}
-  #fyt-cm-bar .fyt-cm-el.fyt-cm-mob{display:none}
-  #fyt-cm-bar .fyt-cm-fl{width:34px}
-  #fyt-cm-bar .fyt-cm-off{font-size:21px}
-  #fyt-cm-bar .fyt-cm-dh{font-size:12px}
-}
-@media (prefers-reduced-motion:reduce){
-  #fyt-cm-bar *,#fyt-cm-bar *::before,#fyt-cm-bar *::after{animation:none!important;transition:none!important}
-  #fyt-cm-bar .fyt-cm-spk,#fyt-cm-bar .fyt-cm-px,#fyt-cm-bar .fyt-cm-cf,#fyt-cm-bar .fyt-cm-sweep,#fyt-cm-bar .fyt-cm-shw,#fyt-cm-bar .fyt-cm-halo,#fyt-cm-bar .fyt-cm-glint,#fyt-cm-bar .fyt-cm-glow{display:none}
-  #fyt-cm-bar .fyt-cm-fan .fyt-cm-card{opacity:1;transform:translate3d(var(--x),0,0) rotate(var(--r))}
-}
-
-/* FYT brand pass (29 Nov): FYT blue base + CTA, gold kept for 55% OFF and the free cards, red for the clock */
-#fyt-cm-bar#fyt-cm-bar .fyt-cm-bg{background:radial-gradient(520px 140px at 14% 100%,rgba(21,96,255,.65),transparent 70%),radial-gradient(420px 120px at 62% 0%,rgba(79,147,254,.35),transparent 70%),radial-gradient(300px 110px at 92% 100%,rgba(240,49,63,.22),transparent 70%),linear-gradient(180deg,#071330,#030714)!important}
-#fyt-cm-bar#fyt-cm-bar .fyt-cm-aura{opacity:.45;filter:hue-rotate(185deg) saturate(1.3)}
-#fyt-cm-bar#fyt-cm-bar .fyt-cm-lines{opacity:.5;filter:hue-rotate(185deg)}
-#fyt-cm-bar#fyt-cm-bar .fyt-cm-cta{background:linear-gradient(90deg,#1560FF,#4F93FE 45%,#A8E8FF)!important;color:#fff!important;box-shadow:0 0 0 1px rgba(168,232,255,.55),0 10px 26px -8px rgba(21,96,255,.9)!important}
-#fyt-cm-bar#fyt-cm-bar .fyt-cm-cta *{color:#fff!important}
-#fyt-cm-bar#fyt-cm-bar .fyt-cm-halo{box-shadow:0 0 0 2px rgba(168,232,255,.8),0 0 22px rgba(79,147,254,.85)}
-#fyt-cm-bar#fyt-cm-bar .fyt-cm-ic{filter:hue-rotate(180deg) saturate(1.4)}
+@media (max-width:360px){#fyt-cmb .cmb-tag{display:none}#fyt-cmb a.cmb-in{grid-template-areas:"off off clock" "deal deal cta"}#fyt-cmb.cmb-thin .cmb-deal span.l{display:none}}
+@media (prefers-reduced-motion:reduce){#fyt-cmb:after,#fyt-cmb .cmb-dot{animation:none}}
 </style>
-
-<div id="fyt-cm-bar" class="fyt-cm-fixed" role="region" aria-label="Cyber Monday offer">
-  <div class="fyt-cm-bg" aria-hidden="true"></div><div class="fyt-cm-aura" aria-hidden="true"></div><div class="fyt-cm-lines" aria-hidden="true"></div><div class="fyt-cm-grain" aria-hidden="true"></div>
-  <div class="fyt-cm-fx" id="fyt-cm-fx" aria-hidden="true"></div>
-  <div class="fyt-cm-vig" aria-hidden="true"></div><div class="fyt-cm-gloss" aria-hidden="true"></div><div class="fyt-cm-sweep" aria-hidden="true"></div><div class="fyt-cm-topline" aria-hidden="true"></div>
-  <div class="fyt-cm-drain" aria-hidden="true"><div class="fyt-cm-dfill" id="fyt-cm-dfill"><div class="fyt-cm-dstripe"></div></div></div>
-  <div class="fyt-cm-dheadw" id="fyt-cm-dheadw" aria-hidden="true"><span class="fyt-cm-dhead"></span></div>
-
-  <div class="fyt-cm-in">
-    <div class="fyt-cm-hd" aria-hidden="true">
-      <span class="fyt-cm-eb"><span class="fyt-cm-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span class="fyt-cm-ebt" id="fyt-cm-ebt">Cyber Monday</span></span><span class="fyt-cm-today" id="fyt-cm-today">24 hours only</span></span>
-      <span class="fyt-cm-off"><span class="fyt-cm-offt" id="fyt-cm-off">55% OFF</span><span class="fyt-cm-shw" id="fyt-cm-shw"></span></span>
-    </div>
-    <div class="fyt-cm-deal" aria-hidden="true">
-      <span class="fyt-cm-plus">+</span>
-      <span class="fyt-cm-viz">
-        <span class="fyt-cm-card fyt-cm-c1"><b>1</b></span>
-        <svg class="fyt-cm-arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        <span class="fyt-cm-fan"><span class="fyt-cm-card"></span><span class="fyt-cm-card"></span><span class="fyt-cm-card"></span><span class="fyt-cm-glint"></span></span>
-      </span>
-      <span class="fyt-cm-dt"><span class="fyt-cm-dh" id="fyt-cm-dh">BUY 1, GET 3</span><span class="fyt-cm-ds" id="fyt-cm-ds">Accounts <b>instantly</b></span></span>
-    </div>
-    <div class="fyt-cm-sp"></div>
-    <button type="button" class="fyt-cm-code" id="fyt-cm-code">
-      <span class="fyt-cm-cl" id="fyt-cm-cl">Use<br>code</span>
-      <span class="fyt-cm-cvw"><span class="fyt-cm-cv" id="fyt-cm-cv">CYBERMONDAY</span>
-        <span class="fyt-cm-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span id="fyt-cm-ok">Copied!</span></span></span>
-      <svg class="fyt-cm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-    </button>
-    <div class="fyt-cm-time" id="fyt-cm-timer" aria-hidden="true">
-      <span class="fyt-cm-urg"><span class="fyt-cm-ul"><span class="fyt-cm-ud"></span><span id="fyt-cm-ul">Ends in</span></span><span class="fyt-cm-uh" id="fyt-cm-uh"></span></span>
-      <span class="fyt-cm-clock">
-        <span class="fyt-cm-unit"><span class="fyt-cm-glow"></span><span class="fyt-cm-fl" data-u="h"></span><span class="fyt-cm-un" id="fyt-cm-lh">Hrs</span></span>
-        <span class="fyt-cm-col"><i></i><i></i></span>
-        <span class="fyt-cm-unit"><span class="fyt-cm-glow"></span><span class="fyt-cm-fl" data-u="m"></span><span class="fyt-cm-un" id="fyt-cm-lm">Min</span></span>
-        <span class="fyt-cm-col"><i></i><i></i></span>
-        <span class="fyt-cm-unit fyt-cm-useq"><span class="fyt-cm-glow"></span><span class="fyt-cm-fl" data-u="s"></span><span class="fyt-cm-un" id="fyt-cm-ls">Sec</span></span>
-      </span>
-    </div>
-    <span class="fyt-cm-ctaw" id="fyt-cm-ctaw"><span class="fyt-cm-halo" aria-hidden="true"></span>
-      <a class="fyt-cm-cta" id="fyt-cm-cta" href="https://fundingyourtrades.com/#challenge">
-        <span class="fyt-cm-ctat" id="fyt-cm-ctat">Claim Deal</span>
-        <svg class="fyt-cm-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </span>
-  </div>
-  <span class="fyt-cm-sr" id="fyt-cm-sr"></span>
-  <span class="fyt-cm-sr" id="fyt-cm-live" aria-live="polite"></span>
+<div id="fyt-cmb" role="region" aria-label="Cyber Monday offer">
+  <a class="cmb-in" href="https://fundingyourtrades.com/#challenge">
+    <span class="cmb-tag"><span class="cmb-dot"></span>CYBER MONDAY</span>
+    <span class="cmb-off"><b>55%</b> <span>OFF</span></span>
+    <span class="cmb-sep" aria-hidden="true"></span>
+    <span class="cmb-deal"><span class="cmb-fan" aria-hidden="true"><i></i><i></i><i></i></span><span>Buy 1 <b>Get 3</b><span class="l"> Instantly</span></span></span>
+    <span class="cmb-clock" role="timer" aria-label="Time left"><em>ENDS IN</em><b data-h>00</b><i>:</i><b data-m>00</b><i>:</i><b data-s>00</b></span>
+    <span class="cmb-code" data-code>CYBERMONDAY<small>auto-applied</small></span>
+    <span class="cmb-cta">Claim 55% off</span>
+  </a>
 </div>
-
 <script>
 (function(){
-  if (!window.FYT_CM) { var nb = document.getElementById('fyt-cm-bar'); if (nb && nb.parentNode) nb.parentNode.removeChild(nb); return; }
-  (function(){ var l=document.createElement('link'); l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Inter:wght@500;600;700;800;900&display=swap'; document.head.appendChild(l); })();
-  /* ============================ CONFIG: edit here ============================ */
-  var CONFIG = {
-    // [PLACEHOLDER] Sale end, ISO string WITH offset. Default = Nov 30, 11:59 PM ET (= Dec 1, 10:29 AM IST), a 24h window. CONFIRM.
-    endDate:    '2026-12-01T10:29:00+05:30',
-    saleHours:  24,            // length of the sale; drives the draining time bar
-    soonHours:  6,             // final N hours: gold "Ending soon" + red glow pulse
-    finalMins:  60,            // final N minutes: bright red "Last chance", CTA shake
-    couponCode: 'CYBERMONDAY', // [PLACEHOLDER] not confirmed yet. Shown on the ticket and copied on click
-    ctaUrl:     'https://fundingyourtrades.com/#challenge',
-    ctaNewTab:  false,
-    stickyMode: 'fixed',       // 'fixed' (default) | 'sticky' | 'none'
-    whenEnded:  'message',     // 'message' (ended state) | 'hide' (remove the bar at zero)
-    copy: {
-      eyebrow:'Cyber Monday', today:'24 hours only', off:'55% OFF',
-      deal:'BUY 1, GET 3', dealSub:'Accounts', dealBadge:'instantly',
-      codeLabel:'Use<br>code', copied:'Copied!',
-      endsIn:'Ends in', soon:'Ending soon', last:'Last chance', leftOf:'{h}h {m}m left of {t}h',
-      hrs:'Hrs', min:'Min', sec:'Sec', cta:'Claim Deal',
-      endedEyebrow:'Cyber Monday', endedOff:'OFFER ENDED', endedLabel:'Ended', endedCta:'View Challenges',
-      srLine:'Cyber Monday, 24 hours only: 55% off plus Buy 1, Get 3 accounts instantly.'
+  if (!window.FYT_CM) { var nb = document.getElementById('fyt-cmb'); if (nb && nb.parentNode) nb.parentNode.removeChild(nb); return; }
+  if (!document.querySelector('link[data-fyt-inter]')) { var lf = document.createElement('link'); lf.rel = 'stylesheet'; lf.setAttribute('data-fyt-inter', '1'); lf.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap'; document.head.appendChild(lf); }
+  var bar = document.getElementById('fyt-cmb'); if (!bar || bar.dataset.ready) return; bar.dataset.ready = '1';
+  var C = window.FYT_CM_CONFIG || {};
+  var end = new Date(C.endDate || '2026-12-01T10:29:00+05:30').getTime();
+  var mode = C.stickyMode || 'fixed', thinAfter = C.thinAfter || 60;
+  var link = bar.querySelector('a.cmb-in'); if (C.ctaUrl) link.href = C.ctaUrl;
+  if (C.code) { var cd = bar.querySelector('[data-code]'); if (cd) cd.firstChild.nodeValue = C.code; }
+  var root = document.documentElement, body = document.body;
+  if (mode === 'fixed') { if (bar.parentNode !== body || body.firstChild !== bar) body.insertBefore(bar, body.firstChild); bar.classList.add('cmb-fixed'); }
+  var basePad = null, full = 0;
+  function place(){
+    var h = bar.offsetHeight;
+    root.style.setProperty('--fyt-bf-h', h + 'px');
+    if (mode === 'fixed' && !bar.classList.contains('cmb-thin')) {
+      if (basePad === null) basePad = parseFloat(getComputedStyle(body).paddingTop) || 0;
+      full = h; body.style.paddingTop = (basePad + h) + 'px';
     }
-  };
-  /* Optional override without editing this file: set window.FYT_CM_CONFIG = {...} before this snippet. */
-  var ov = window.FYT_CM_CONFIG || {};
-  for (var k in ov){ if (k==='copy'){ for (var c in ov.copy) CONFIG.copy[c]=ov.copy[c]; } else CONFIG[k]=ov[k]; }
-  /* ========================================================================== */
-
-  var bar = document.getElementById('fyt-cm-bar');
-  if (!bar || bar.getAttribute('data-fyt-cm-init')) return;
-  bar.setAttribute('data-fyt-cm-init','1');
-  var $ = function(id){ return document.getElementById('fyt-cm-'+id); };
-  var T = CONFIG.copy, root = document.documentElement, body = document.body;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var endMs = Date.parse(CONFIG.endDate), totalMs = CONFIG.saleHours*3600000;
-
-  if (bar.parentNode !== body || body.firstChild !== bar) body.insertBefore(bar, body.firstChild);
-  bar.classList.remove('fyt-cm-fixed');
-  if (CONFIG.stickyMode==='fixed') bar.classList.add('fyt-cm-fixed');
-  else if (CONFIG.stickyMode==='sticky') bar.classList.add('fyt-cm-sticky');
-
-  function esc(s){ return String(s).replace(/[&<>"]/g,function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
-  function setOff(t){
-    $('off').textContent=t; var w=$('shw'); w.textContent='';
-    for (var i=0;i<8;i++){ var s=document.createElement('span'); s.className='fyt-cm-shm'; s.style.setProperty('--i',i); s.style.setProperty('--p',(-4+i*15)+'%'); s.textContent=t; w.appendChild(s); }
   }
-  $('ebt').textContent=T.eyebrow; $('today').textContent=T.today; setOff(T.off);
-  $('dh').textContent=T.deal; $('ds').innerHTML=esc(T.dealSub)+' <b>'+esc(T.dealBadge)+'</b>';
-  $('cl').innerHTML=T.codeLabel; $('cv').textContent=CONFIG.couponCode; $('ok').textContent=T.copied;
-  $('lh').textContent=T.hrs; $('lm').textContent=T.min; $('ls').textContent=T.sec; $('ul').textContent=T.endsIn;
-  $('ctat').textContent=T.cta; var cta=$('cta'); cta.href=CONFIG.ctaUrl;
-  if (CONFIG.ctaNewTab){ cta.target='_blank'; cta.rel='noopener'; }
-  $('code').setAttribute('aria-label','Copy coupon code '+CONFIG.couponCode);
-
-  // Cyber Monday elements, sparkles and confetti (decorative only)
-  var fx=$('fx'), i;
-  var IC={
-    cursor:'<svg viewBox="0 0 24 24"><path d="M5 3l6.5 17 2.4-7.1L21 10.5z" fill="url(#fyt-cm-gg)" stroke="#5A3D0A" stroke-width="1" stroke-linejoin="round"/></svg>',
-    cart:'<svg viewBox="0 0 24 24" fill="none" stroke="url(#fyt-cm-gg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h2.6l2.3 10.6h10.4l2.2-7.6H6.3"/><circle cx="9.3" cy="19" r="1.6"/><circle cx="16.6" cy="19" r="1.6"/></svg>',
-    tag:'<svg viewBox="0 0 24 24" fill="none" stroke="url(#fyt-cm-gg)" stroke-width="2.2" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.6" cy="7.6" r="1.6"/></svg>',
-    bolt:'<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="url(#fyt-cm-gg)"/></svg>',
-    pct:'<svg viewBox="0 0 24 24" fill="none" stroke="url(#fyt-cm-gg)" stroke-width="2.4" stroke-linecap="round"><path d="M19 5L5 19"/><circle cx="6.8" cy="6.8" r="2.6"/><circle cx="17.2" cy="17.2" r="2.6"/></svg>',
-    gift:'<svg viewBox="0 0 24 24" fill="none" stroke="url(#fyt-cm-gg)" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8S11 3.5 8 3.5a2.2 2.2 0 0 0 0 4.5zm0 0s1-4.5 4-4.5a2.2 2.2 0 0 1 0 4.5z"/></svg>',
-    pctr:'<svg viewBox="0 0 24 24" fill="none" stroke="#FF5A5F" stroke-width="2.4" stroke-linecap="round"><path d="M19 5L5 19"/><circle cx="6.8" cy="6.8" r="2.6"/><circle cx="17.2" cy="17.2" r="2.6"/></svg>',
-    boltr:'<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#FF5A5F"/></svg>'
-  };
-  fx.innerHTML='<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="fyt-cm-gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".45" stop-color="#F5D27A"/><stop offset=".75" stop-color="#E2B14A"/><stop offset="1" stop-color="#B8862B"/></linearGradient></defs></svg>';
-  // [icon, left%, top%, size px, opacity, rotate, desktop-only]
-  var EL=[['cursor',1.2,14,15,.75,-12,0],['pct',0.6,62,13,.5,0,1],['tag',27.5,10,14,.6,-20,1],['bolt',28.5,62,13,.7,10,0],
-          ['cart',46,14,17,.55,0,1],['gift',47.6,58,15,.55,8,1],['pctr',43.5,46,11,.6,0,1],['cursor',58.2,64,13,.6,-24,1],
-          ['boltr',66.8,12,11,.75,-8,1],['tag',97.6,62,13,.55,18,0],['pct',98.6,14,12,.6,0,1],['gift',88.7,6,12,.45,-10,1],
-          ['cart',54.5,4,12,.4,-8,1],['bolt',36.2,8,10,.55,-18,1],['cursor',96.5,30,12,.6,-14,0],['pctr',3,40,10,.5,0,0]];
-  for (i=0;i<EL.length;i++){ var e=EL[i], s=document.createElement('span');
-    s.className='fyt-cm-el'+(e[0].slice(-1)==='r'?' fyt-cm-red':'')+(e[6]?' fyt-cm-dsk':'');
-    s.style.left=e[1]+'%'; s.style.top=e[2]+'%'; s.style.width=s.style.height=e[3]+'px';
-    s.style.setProperty('--o',e[4]); s.style.setProperty('--r0',e[5]+'deg'); s.style.setProperty('--d',(5+(i%4)*1.1)+'s'); s.style.setProperty('--dl',(-i*0.7)+'s');
-    s.innerHTML=IC[e[0]]; fx.appendChild(s); }
-  // phone-only gutter icons: sit in the side padding, never over text
-  var MOB=[['cursor','l',22,9,.8,-12],['pctr','l',60,8,.7,0],['bolt','r',22,9,.85,10],['tag','r',60,8,.7,18]];
-  for (i=0;i<MOB.length;i++){ var m=MOB[i], g=document.createElement('span'); g.className='fyt-cm-el fyt-cm-mob'+(m[0].slice(-1)==='r'?' fyt-cm-red':'');
-    g.style[m[1]==='l'?'left':'right']='1px'; g.style.top=m[2]+'%'; g.style.width=g.style.height=m[3]+'px';
-    g.style.setProperty('--o',m[4]); g.style.setProperty('--r0',m[5]+'deg'); g.style.setProperty('--d','5.5s'); g.style.setProperty('--dl',(-i)+'s');
-    g.innerHTML=IC[m[0]]; fx.appendChild(g); }
-  var spk=[[8,26],[19,76],[33,30],[41,80],[52,30],[62,82],[71,24],[80,78],[92,30],[15,48],[56,50],[84,46]];
-  for (i=0;i<spk.length;i++){ var p=document.createElement('span'); p.className=i%3===0?'fyt-cm-px':'fyt-cm-spk'; p.style.left=spk[i][0]+'%'; p.style.top=spk[i][1]+'%';
-    if (i%3){ var z=6+(i*7%5); p.style.width=z+'px'; p.style.height=z+'px'; } p.style.animationDelay=(i*0.53%3.4).toFixed(2)+'s'; fx.appendChild(p); }
-  var cols=['#F5D27A','#FFF3C4','#E2B14A','#FF5A5F','#FFFFFF'];
-  for (i=0;i<10;i++){ var f=document.createElement('span'); f.className='fyt-cm-cf'; f.style.left=(5+i*9.7)%100+'%'; f.style.background=cols[i%cols.length];
-    f.style.setProperty('--dx',((i%2?1:-1)*(18+i*3))+'px'); f.style.animationDelay=(i*0.67).toFixed(2)+'s'; f.style.animationDuration=(6.5+(i%4)*0.9)+'s'; fx.appendChild(f); }
-
-  // body padding so the fixed bar never covers the page
-  var basePad = parseFloat(getComputedStyle(body).paddingTop)||0;
-  function fit(){
-    var h = bar.style.display==='none' ? 0 : Math.round(bar.getBoundingClientRect().height);
-    root.style.setProperty('--fyt-cm-h', h+'px');
-    if (CONFIG.stickyMode==='fixed') body.style.paddingTop = (basePad+h)+'px';
+  var H = bar.querySelector('[data-h]'), M = bar.querySelector('[data-m]'), S = bar.querySelector('[data-s]');
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function tick(){
+    var l = Math.max(0, Math.floor((end - Date.now()) / 1000));
+    if (l <= 0) { clearInterval(t); if (bar.parentNode) bar.parentNode.removeChild(bar); root.style.removeProperty('--fyt-bf-h'); if (basePad !== null) body.style.paddingTop = basePad ? basePad + 'px' : ''; return; }
+    H.textContent = pad(Math.min(99, Math.floor(l / 3600))); M.textContent = pad(Math.floor(l / 60) % 60); S.textContent = pad(l % 60);
   }
-  if (window.ResizeObserver) new ResizeObserver(fit).observe(bar); else window.addEventListener('resize',fit);
-  fit();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-
-  // flip clock
-  var flips = {}, cur = {};
-  [].forEach.call(bar.querySelectorAll('.fyt-cm-fl'), function(el){
-    el.innerHTML='<span class="fyt-cm-ring"></span><span class="fyt-cm-ft"><b>00</b></span><span class="fyt-cm-fb"><b>00</b></span><span class="fyt-cm-fft"><b>00</b></span><span class="fyt-cm-ffb"><b>00</b></span>';
-    flips[el.getAttribute('data-u')] = el; cur[el.getAttribute('data-u')] = null;
-  });
-  function q(el,s){ return el.querySelector(s+' b'); }
-  function setUnit(u, val, animate){
-    var el=flips[u], old=cur[u]; if (old===val) return; cur[u]=val;
-    if (!animate || reduce || old===null){
-      q(el,'.fyt-cm-ft').textContent=val; q(el,'.fyt-cm-fb').textContent=val; q(el,'.fyt-cm-fft').textContent=val; q(el,'.fyt-cm-ffb').textContent=val; return;
-    }
-    q(el,'.fyt-cm-ft').textContent=val; q(el,'.fyt-cm-fft').textContent=old; q(el,'.fyt-cm-ffb').textContent=val; q(el,'.fyt-cm-fb').textContent=old;
-    el.classList.remove('fyt-cm-go'); void el.offsetWidth; el.classList.add('fyt-cm-go');
-    clearTimeout(el._t); el._t=setTimeout(function(){ q(el,'.fyt-cm-fb').textContent=val; }, 560);
+  var t = setInterval(tick, 1000); tick();
+  var thin = false, raf = 0;
+  function onScroll(){
+    raf = 0;
+    var y = window.pageYOffset || root.scrollTop || 0;
+    var want = thin ? y > thinAfter - 20 : y > thinAfter;
+    if (want === thin) return;
+    thin = want; bar.classList.toggle('cmb-thin', thin);
+    root.style.setProperty('--fyt-bf-h', bar.offsetHeight + 'px');
   }
-  function pad2(n){ return (n<10?'0':'')+n; }
-  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
-
-  var ended=false, lastMin=-1, stage='', timer, dfill=$('dfill'), dhead=$('dheadw');
-  function render(first){
-    var left = isNaN(endMs) ? 0 : endMs-Date.now();
-    if (left<=0){ if(!ended) showEnded(); return; }
-    var s=Math.floor(left/1000), h=Math.min(99,Math.floor(s/3600)), m=Math.floor(s%3600/60), sec=s%60, a=!first && !document.hidden;
-    setUnit('h',pad2(h),a); setUnit('m',pad2(m),a); setUnit('s',pad2(sec),a);
-    var frac=clamp(left/totalMs,0,1);
-    dfill.style.transform='scaleX('+frac+')'; dhead.style.transform='translate3d('+(-(1-frac)*100)+'%,0,0)';
-    var st = left<=CONFIG.finalMins*60000 ? 'final' : (left<=CONFIG.soonHours*3600000 ? 'soon' : 'live');
-    if (st!==stage){ stage=st; bar.classList.toggle('fyt-cm-final',st==='final'); bar.classList.toggle('fyt-cm-soon',st==='soon');
-      $('ul').textContent = st==='final' ? T.last : (st==='soon' ? T.soon : T.endsIn); }
-    var mins=Math.floor(s/60);
-    if (mins!==lastMin){ lastMin=mins;
-      $('uh').textContent = left<=totalMs ? T.leftOf.replace('{h}',h).replace('{m}',m).replace('{t}',CONFIG.saleHours) : '';
-      $('sr').textContent=T.srLine+' Code '+CONFIG.couponCode+'. Ends in '+h+' hours '+m+' minutes.'; }
-  }
-  function showEnded(){
-    ended=true; clearInterval(timer);
-    if (CONFIG.whenEnded==='hide'){ bar.style.display='none'; fit(); return; }
-    bar.classList.remove('fyt-cm-final','fyt-cm-soon'); bar.classList.add('fyt-cm-ended');
-    $('ebt').textContent=T.endedEyebrow; setOff(T.endedOff); $('shw').textContent=''; $('ul').textContent=T.endedLabel;
-    $('ctat').textContent=T.endedCta; cta.setAttribute('aria-label',T.endedCta);
-    setUnit('h','00',false); setUnit('m','00',false); setUnit('s','00',false);
-    dfill.style.transform='scaleX(0)';
-    $('sr').textContent='The Cyber Monday offer has ended.';
-    fit();
-  }
-
-  // click-to-copy
-  var codeBtn=$('code'), copyT;
-  function done(){ codeBtn.classList.add('fyt-cm-copied'); $('live').textContent='Code '+CONFIG.couponCode+' copied';
-    clearTimeout(copyT); copyT=setTimeout(function(){ codeBtn.classList.remove('fyt-cm-copied'); $('live').textContent=''; },1900); }
-  function legacyCopy(txt){ try{ var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); var ok=document.execCommand('copy'); document.body.removeChild(ta); return ok; }catch(e){ return false; } }
-  codeBtn.addEventListener('click',function(){
-    var txt=CONFIG.couponCode;
-    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){ if(legacyCopy(txt)) done(); }); }
-    else if (legacyCopy(txt)) done();
-  });
-
-  // pause animations in hidden tabs; re-sync on return
-  function vis(){ bar.classList.toggle('fyt-cm-paused',document.hidden); if(!document.hidden && !ended) render(true); }
-  document.addEventListener('visibilitychange',vis);
-
-  render(true);
-  if (!ended) timer=setInterval(function(){ if(!document.hidden) render(false); },1000);
-  if (document.hidden) bar.classList.add('fyt-cm-paused');
+  window.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(onScroll); }, { passive: true });
+  window.addEventListener('resize', function(){ if (!thin) place(); else root.style.setProperty('--fyt-bf-h', bar.offsetHeight + 'px'); });
+  place(); onScroll();
 })();
 </script>
 
