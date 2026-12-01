@@ -165,7 +165,7 @@ export function countryThe(code: string): string {
  * (a new shuffle each time). After MIX_UNTIL everything is country-wise again on its own.
  * ?mix=1 / ?mix=0 force it on or off for testing.
  */
-export const MIX_UNTIL = "2026-11-29T00:30:00+05:30";
+export const MIX_UNTIL = "2026-12-04T13:00:00+05:30";
 let mixMemo: boolean | null = null;
 export function mixMode(): boolean {
   if (mixMemo !== null) return mixMemo;
