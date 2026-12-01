@@ -14,11 +14,13 @@ import { useEffect, useState } from "react";
 export const CM_MODE: "off" | "preview" | "live" = "live";
 export const CM_CODE = "CYBERMONDAY";
 export const CM_OFF = 55;
-/** Live 30 Nov 2026 12:00 PM IST, 25 hours, until 1 Dec 2026 1:00 PM IST (2:30 AM New York). */
+/** Live 30 Nov 2026 12:00 PM IST. Extended on demand by 72 hours: now until 4 Dec 2026 1:00 PM IST (2:30 AM New York). */
 export const CM_START = "2026-11-30T12:00:00+05:30";
-export const CM_END = "2026-12-01T13:00:00+05:30";
+export const CM_END = "2026-12-04T13:00:00+05:30";
+/** Shown as "Extended on demand" on the bar and the section above the table. */
+export const CM_EXTENDED = true;
 /** Length used by the drain bar. */
-export const CM_HOURS = 25;
+export const CM_HOURS = 72;
 /** Daily 100K giveaway during Cyber Monday: not confirmed yet. */
 export const CM_GIVEAWAY = false;
 /** Landing section layout: "a" centered, "b" two columns. ?cmv=a / ?cmv=b switches it in preview. */

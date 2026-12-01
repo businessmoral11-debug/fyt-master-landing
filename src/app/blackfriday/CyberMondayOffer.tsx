@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CM_CODE, CM_OFF, cmLayout, useCm } from "@/app/data/cybermonday";
+import { CM_CODE, CM_EXTENDED, CM_OFF, cmLayout, useCm } from "@/app/data/cybermonday";
 
 /** Cyber Monday block above the pricing table. FYT blue first, gold accents, red only for the countdown. */
 const CSS = `
@@ -219,7 +219,7 @@ function Top() {
   return (
     <div className="fyt-cm-top">
       <span className="fyt-cm-badge">&#9889; CYBER MONDAY</span>
-      <span className="fyt-cm-pill"><span className="fyt-cm-dot" />LIVE NOW</span>
+      <span className="fyt-cm-pill"><span className="fyt-cm-dot" />{CM_EXTENDED ? "EXTENDED ON DEMAND" : "LIVE NOW"}</span>
     </div>
   );
 }

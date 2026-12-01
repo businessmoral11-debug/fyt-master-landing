@@ -3,7 +3,7 @@
   CM_MODE: 'off' | 'preview' (only browsers that opened a page with ?cm=1; ?cm=off turns it off) | 'live' (everyone between CM_START and CM_END). -->
 <script>
 (function () {
-  var CM_MODE = 'live', CM_START = '2026-11-30T12:00:00+05:30', CM_END = '2026-12-01T13:00:00+05:30';
+  var CM_MODE = 'live', CM_START = '2026-11-30T12:00:00+05:30', CM_END = '2026-12-04T13:00:00+05:30'; // extended on demand (was 1 Dec 1:00 PM IST)
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
   var q = location.search;
   if (/[?&]cm=1(&|$)/.test(q)) ls('fyt_cm_preview', '1');
@@ -13,7 +13,7 @@
   var checkout = /\/checkout(\/|$)/.test(location.pathname);
   if (!on || checkout) { var st = document.createElement('style'); st.textContent = '#fyt-cm-bar{display:none!important}'; (document.head || document.documentElement).appendChild(st); return; }
   window.FYT_CM = { off: 55, code: 'CYBERMONDAY', end: end };
-  window.FYT_CM_CONFIG = { endDate: CM_END, couponCode: 'CYBERMONDAY', ctaUrl: 'https://fundingyourtrades.com/#challenge', whenEnded: 'hide', copy: { today: 'Live now' } };
+  window.FYT_CM_CONFIG = { endDate: CM_END, couponCode: 'CYBERMONDAY', ctaUrl: 'https://fundingyourtrades.com/#challenge', whenEnded: 'hide', copy: { today: 'Extended on demand' } };
   if (CM_MODE === 'live' && now < start) setTimeout(function () { location.reload(); }, start - now + 1500);
   setTimeout(function () { if (!document.hidden) location.reload(); else document.addEventListener('visibilitychange', function () { location.reload(); }, { once: true }); }, end - now + 1500);
 })();
@@ -1310,6 +1310,7 @@
   #fyt-cm-bar .fyt-cm-m4 .d{display:flex;flex-direction:column;gap:3px;min-width:0}
   #fyt-cm-bar .fyt-cm-m4 .d b{font:900 13.5px/1 var(--disp);color:#fff;white-space:nowrap}
   #fyt-cm-bar .fyt-cm-m4 .d small{font:800 9.5px/1 var(--sans);letter-spacing:.12em;color:var(--g2);white-space:nowrap}
+  #fyt-cm-bar .fyt-cm-m4 .d small.x{color:#ff6b74}
   #fyt-cm-bar .fyt-cm-m4 .k{margin-left:auto;display:inline-flex;align-items:center;gap:2px;flex:none}
   #fyt-cm-bar .fyt-cm-m4 .k i{font-style:normal;display:inline-block;min-width:26px;height:26px;padding:0 3px;border-radius:5px;text-align:center;font:900 14px/26px var(--sans);font-variant-numeric:tabular-nums;color:#fff;
     background:linear-gradient(180deg,#F0313F 0%,#C8142A 50%,#AE0F23 50%,#7A0816 100%);box-shadow:0 0 0 1px rgba(255,90,95,.6),0 0 10px rgba(227,25,47,.45)}
@@ -1334,7 +1335,7 @@
   <div class="fyt-cm-in">
     <div class="fyt-cm-tk" id="fyt-cm-tk"><div class="fyt-cm-tkr" id="fyt-cm-tkr"></div></div>
     <div class="fyt-cm-hd" aria-hidden="true">
-      <span class="fyt-cm-eb"><span class="fyt-cm-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span class="fyt-cm-ebt" id="fyt-cm-ebt">Cyber Monday</span></span><span class="fyt-cm-today" id="fyt-cm-today">24 hours only</span></span>
+      <span class="fyt-cm-eb"><span class="fyt-cm-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span class="fyt-cm-ebt" id="fyt-cm-ebt">Cyber Monday</span></span><span class="fyt-cm-today" id="fyt-cm-today">Extended on demand</span></span>
       <span class="fyt-cm-off"><span class="fyt-cm-offt" id="fyt-cm-off">55% OFF</span><span class="fyt-cm-shw" id="fyt-cm-shw"></span></span>
     </div>
     <div class="fyt-cm-deal" aria-hidden="true">
@@ -1379,7 +1380,7 @@
   /* ============================ CONFIG: edit here ============================ */
   var CONFIG = {
     // Sale end, ISO string WITH offset. Confirmed by Gautam: Dec 1, 2026, 1:00 PM IST.
-    endDate:    '2026-12-01T13:00:00+05:30',
+    endDate:    '2026-12-04T13:00:00+05:30',
     saleHours:  24,            // length of the sale; drives the draining time bar
     soonHours:  6,             // final N hours: gold "Ending soon" + red glow pulse
     finalMins:  60,            // final N minutes: bright red "Last chance", CTA shake
@@ -1389,14 +1390,14 @@
     stickyMode: 'fixed',       // 'fixed' (default) | 'sticky' | 'none'
     whenEnded:  'message',     // 'message' (ended state) | 'hide' (remove the bar at zero)
     copy: {
-      eyebrow:'Cyber Monday', today:'24 hours only', off:'55% OFF',
+      eyebrow:'Cyber Monday', today:'Extended on demand', off:'55% OFF',
       deal:'BUY 1, GET 3', dealSub:'Accounts', dealBadge:'instantly',
       codeLabel:'Use<br>code', copied:'Copied!',
       endsIn:'Ends in', soon:'Ending soon', last:'Last chance', leftOf:'{h}h {m}m left of {t}h',
       hrs:'Hrs', min:'Min', sec:'Sec', cta:'Claim Deal',
       endedEyebrow:'Cyber Monday', endedOff:'OFFER ENDED', endedLabel:'Ended', endedCta:'View Challenges',
       tickerCode:'Code:', tickerEnded:'Deal ended', rotateSecs:3, rotateSecsReduced:5, // phones: seconds per message (reduced motion: instant swap, slower)
-      srLine:'Cyber Monday, 24 hours only: 55% off plus Buy 1, Get 3 accounts instantly.'
+      srLine:'Cyber Monday, extended on demand: 55% off plus Buy 1, Get 3 accounts instantly.'
     }
   };
   /* Optional override without editing this file: set window.FYT_CM_CONFIG = {...} before this snippet. */
@@ -1593,10 +1594,10 @@
 <script>
 (function(){
   var bar = document.getElementById('fyt-cm-bar'); if (!bar || bar.querySelector('.fyt-cm-m4')) return;
-  var C = window.FYT_CM_CONFIG || {}, end = new Date(C.endDate || '2026-12-01T13:00:00+05:30').getTime();
+  var C = window.FYT_CM_CONFIG || {}, end = new Date(C.endDate || '2026-12-04T13:00:00+05:30').getTime();
   var url = C.ctaUrl || 'https://fundingyourtrades.com/#challenge';
   var m = document.createElement('div'); m.className = 'fyt-cm-m4';
-  m.innerHTML = '<span class="o">55% OFF</span><span class="p">+</span><span class="d"><b>BUY 1, GET 3</b><small>ACCOUNTS INSTANTLY</small></span><span class="k" role="timer"><i>00</i><em>:</em><i>00</i><em>:</em><i>00</i></span>';
+  m.innerHTML = '<span class="o">55% OFF</span><span class="p">+</span><span class="d"><b>BUY 1, GET 3</b><small class="x">EXTENDED ON DEMAND</small></span><span class="k" role="timer"><i>00</i><em>:</em><i>00</i><em>:</em><i>00</i></span>';
   var inn = bar.querySelector('.fyt-cm-in'); if (inn) inn.insertBefore(m, inn.firstChild);
   var c = m.querySelectorAll('.k i');
   function pad(n){ return (n < 10 ? '0' : '') + n; }

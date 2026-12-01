@@ -74,7 +74,7 @@ function CmBar() {
     el.dataset.ready = "1";
     (window as unknown as { FYT_CM_CONFIG?: Record<string, unknown> }).FYT_CM_CONFIG = {
       stickyMode: "none", endDate: CM_END, couponCode: CM_CODE, ctaUrl: "#challenge", whenEnded: "hide",
-      copy: { today: "Live now" },
+      copy: { today: "Extended on demand" },
     };
     const html = cmHtml.replace(/<!--[\s\S]*?-->/g, "");
     el.innerHTML = html.replace(/<script>[\s\S]*?<\/script>/g, "");
