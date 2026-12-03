@@ -17,6 +17,7 @@ import { BlackFridayOffer } from "@/app/blackfriday/BlackFridayOffer";
 import { BlackFridaySummary } from "@/app/blackfriday/BlackFridaySummary";
 import { useBfTiers, useFlash } from "@/app/data/flash";
 import { CM_ON, sizeTier } from "@/app/data/cybermonday";
+import { BOGO_ON } from "@/app/data/bogo";
 import { HALLOWEEN_CODE, HALLOWEEN_END, HALLOWEEN_OFF, TREATS, TREAT_PICKS, halloweenStage, isHalloweenLive, withHalloween, type TreatId } from "@/app/data/halloween";
 
 const STEPS: StepId[] = ["1-Step", "2-Step", "Instant"];
@@ -35,7 +36,9 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 type OfferId = "launch" | "welcome" | "halloween" | "diwali";
 const OFFERS: Record<OfferId, { off: number; code: string; title: string; extras: string[]; who: string }> = {
-  launch: CM_ON
+  launch: BOGO_ON
+    ? { off: 0.35, code: PROMO_CODE, title: "35% OFF", extras: ["+ 1 free account instantly", "+ free drawdown reset", "+ first payout on demand"], who: "Buy 1 Get 1 · Free reset" }
+    : CM_ON
     ? { off: 0.55, code: PROMO_CODE, title: "55% OFF", extras: ["+ 2 free accounts instantly", "+ 6% cashback"], who: "Cyber Monday · Buy 1 Get 3" }
     : { off: 0.5, code: PROMO_CODE, title: "50% OFF", extras: ["+ 1 free account instantly", "+ daily 100K giveaway entry"], who: "Black Friday · +1 free account" },
   welcome: { off: 0.45, code: ALT_PROMO_CODE, title: "45% OFF", extras: ["+ 1 free account instantly", "+ 5% instant cashback"], who: "Welcome gift" },
@@ -43,7 +46,7 @@ const OFFERS: Record<OfferId, { off: number; code: string; title: string; extras
   diwali: { off: DIWALI_OFF, code: DIWALI_CODE, title: "45% OFF", extras: ["+ bonus accounts instantly"], who: "Diwali Special" },
 };
 /** The 45% welcome gift is paused while Black Friday (50%) runs: it would be a worse deal. */
-const WELCOME_ON = false;
+const WELCOME_ON = BOGO_ON; // back with BOGO35, as before Black Friday
 const EMBER = "#ff8a3d";
 const EMBER_SOFT = "#ffb47a";
 const TREATS_KEY = "fyt_hw_treats_v1";
@@ -125,7 +128,7 @@ function usePick() {
   const size = sizes[Math.min(i, sizes.length - 1)];
   const entry = getEntry(step, plan, platform, size)!;
   // Black Friday bundle (paid accounts): picked in the summary, carried to the checkout.
-  const bfOn = offer === "launch";
+  const bfOn = offer === "launch" && !BOGO_ON;
   const BF_TIERS = useBfTiers();
   const flash = useFlash().on;
   const tier = sizeTier(BF_TIERS[Math.min(BF_TIERS.length, Math.max(1, bfOn ? qty : 1)) - 1], size);
@@ -1170,7 +1173,7 @@ function BuyButton({ p, onNeedTreats, wide = false }: { p: Pick; onNeedTreats: (
         className="relative flex h-[56px] shrink-0 items-center justify-center gap-[10px] overflow-hidden rounded-[16px] text-[16px] font-bold text-white no-underline transition-transform hover:-translate-y-[1px] active:scale-[0.99]"
         style={{ background: "linear-gradient(180deg,#5b95ff,#2563eb 55%,#1d4ed8)", boxShadow: "0 18px 36px -16px rgba(37,99,235,0.95), inset 0 1px 0 rgba(255,255,255,0.3)" }}
       >
-        {p.offer === "launch" ? `Get ${p.tier.get} accounts` : "Get funded"}
+        {p.offer === "launch" && !BOGO_ON ? `Get ${p.tier.get} accounts` : "Get funded"}
         <Svg d="M5 12h14M13 6l6 6-6 6" size={16} color="#fff" w={2.6} />
       </a>
     );
@@ -1208,7 +1211,7 @@ function BuyButton({ p, onNeedTreats, wide = false }: { p: Pick; onNeedTreats: (
         <span className="mt-[3px] whitespace-nowrap text-[11px] font-semibold text-[#bbf7d0]">You save {money(p.save)}</span>
       </span>
       <span className="relative flex shrink-0 items-center gap-[6px] whitespace-nowrap rounded-[13px] bg-white px-[16px] py-[12px] text-[14.5px] font-bold text-[#2563eb] shadow-[0_8px_20px_-8px_rgba(0,0,0,0.5)]">
-        {p.offer === "launch" ? `Get ${p.tier.get} accounts` : "Get funded"}
+        {p.offer === "launch" && !BOGO_ON ? `Get ${p.tier.get} accounts` : "Get funded"}
         <motion.span className="flex" animate={reduce ? undefined : { x: [0, 4, 0] }} transition={reduce ? undefined : { duration: 1.2, repeat: Infinity, ease: "easeInOut" }}>
           <Svg d="M5 12h14M13 6l6 6-6 6" size={15} color="#2563eb" w={2.6} />
         </motion.span>
@@ -1789,7 +1792,14 @@ function VariantCard({ p, heading, compare, setCompare, openSheet }: LayoutProps
           <span className="rounded-full px-[10px] py-[4px] text-[11.5px] font-bold text-[#86efac]" style={{ background: "rgba(34,197,94,0.14)", border: "1px solid rgba(34,197,94,0.35)" }}>Save {money(p.save)}</span>
           <div className="w-[210px] shrink-0"><BuyButton p={p} onNeedTreats={openSheet} wide /></div>
         </div>
-        {p.offer === "launch" && <div className="relative"><BlackFridaySummary sizeLabel={fmtSize(p.size)} sizeNum={p.size} qty={p.tier.buy} onQty={p.setQty} unitList={p.entry.priceOld} /></div>}
+        {p.offer === "launch" && BOGO_ON && (
+          <div className="relative flex items-center gap-[10px] rounded-[12px] px-[12px] py-[8px] text-[12.5px]" style={{ background: "linear-gradient(90deg, rgba(34,197,94,0.14), rgba(34,197,94,0.03))", border: "1px solid rgba(34,197,94,0.3)" }}>
+            <Svg d="M12 8v13M4 12v8h16v-8M3 8h18v4H3zM12 8c-1-3-5-4-5-1.5S10 8 12 8zM12 8c1-3 5-4 5-1.5S14 8 12 8z" size={14} color="#86efac" w={2} />
+            <span className="font-semibold text-white">+ 1 free account <span className="text-[#86efac]">instantly</span></span>
+            <span className="text-[#bbf7d0]">· Free drawdown reset · First payout on demand</span>
+          </div>
+        )}
+        {p.offer === "launch" && !BOGO_ON && <div className="relative"><BlackFridaySummary sizeLabel={fmtSize(p.size)} sizeNum={p.size} qty={p.tier.buy} onQty={p.setQty} unitList={p.entry.priceOld} /></div>}
         <div className="relative flex items-center justify-between gap-[16px] text-[11.5px]">
           <span style={{ color: MUTED }}><span className="text-[#00b67a]">★</span> <b className="text-[#c7d2e6]">4.5/5</b> · 3K+ reviews · Rewards in 24-48h</span>
           <div className="origin-right scale-[0.78]"><PayMarks /></div>
@@ -1851,7 +1861,7 @@ function BonusRow() {
       <span className="flex size-[26px] shrink-0 items-center justify-center rounded-full bg-[#22c55e]"><Svg d="M12 8v13M4 12v8h16v-8M3 8h18v4H3zM12 8c-1-3-5-4-5-1.5S10 8 12 8zM12 8c1-3 5-4 5-1.5S14 8 12 8z" size={14} color="#04210f" w={2.2} /></span>
       <span className="flex min-w-0 flex-col leading-tight">
         <span className="text-[13.5px] font-bold text-white">+ 1 free account <span className="text-[#86efac]">instantly</span></span>
-        <span className="mt-[2px] text-[11px] font-medium text-[#bbf7d0]">Daily 100K giveaway entry · Buy 2, get 5</span>
+        <span className="mt-[2px] text-[11px] font-medium text-[#bbf7d0]">{BOGO_ON ? "Free drawdown reset · First payout on demand" : "Daily 100K giveaway entry · Buy 2, get 5"}</span>
       </span>
     </div>
   );
@@ -1968,7 +1978,7 @@ function MobileTwo({ p, heading, compare, setCompare, openSheet }: LayoutProps) 
         <AccountHead p={p} />
         <Hairline />
         <PriceRow p={p} />
-        {p.offer === "diwali" ? <DiwaliSummary p={p} /> : p.offer === "launch" ? <BlackFridaySummary sizeLabel={fmtSize(p.size)} sizeNum={p.size} qty={p.tier.buy} onQty={p.setQty} unitList={p.entry.priceOld} /> : <BonusRow />}
+        {p.offer === "diwali" ? <DiwaliSummary p={p} /> : p.offer === "launch" && !BOGO_ON ? <BlackFridaySummary sizeLabel={fmtSize(p.size)} sizeNum={p.size} qty={p.tier.buy} onQty={p.setQty} unitList={p.entry.priceOld} /> : <BonusRow />}
         {p.halloween && <TreatSlots p={p} onPick={openSheet} />}
         <BuyButton p={p} onNeedTreats={openSheet} wide />
         <CodeLine p={p} />
@@ -2018,7 +2028,7 @@ export function ChallengePricing({ heading }: { heading?: ReactNode }) {
     <section id="challenge" className="fyt-rd relative w-full shrink-0 scroll-mt-[120px] overflow-clip" style={{ background: `radial-gradient(90% 45% at 50% 0%, #0b1a3a 0%, #03060d 70%)`, color: "#eef0f6" }}>
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(96,165,250,0.3), transparent)" }} />
       {p.halloween && <HalloweenDecor />}
-      {p.offer === "launch" && <BlackFridayOffer />}
+      {p.offer === "launch" && !BOGO_ON && <BlackFridayOffer />}
       {desktop ? (layoutParam() === "old" ? <VariantA {...lp} /> : layoutParam() === "a" ? <VariantFit {...lp} /> : layoutParam() === "b" ? <VariantBar {...lp} /> : <VariantCard {...lp} />) : <MobileTwo {...lp} />}
       <AnimatePresence>{sheet && <TreatSheet p={p} onClose={() => setSheet(false)} />}</AnimatePresence>
     </section>

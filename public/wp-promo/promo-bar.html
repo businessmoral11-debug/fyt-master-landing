@@ -1,3 +1,20 @@
+<!-- ===================== BOGO35 (back after Cyber Monday) on every WordPress page =====================
+  35% off + Buy 1 Get 1 (1 free same-size account) + free drawdown reset + first payout on demand. Code BOGO35.
+  Starts by itself when Cyber Monday ends (BOGO_START, 4 Dec 2026 1:00 PM IST). No end date.
+  Preview before then: open any page with ?bogo=1 (?bogo=off turns it off). -->
+<script>
+(function () {
+  var BOGO_START = '2026-12-04T13:00:00+05:30';
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
+  var q = location.search;
+  if (/[?&]bogo=1(&|$)/.test(q)) ls('fyt_bogo_preview', '1');
+  if (/[?&]bogo=off(&|$)/.test(q)) ls('fyt_bogo_preview', null);
+  var now = Date.now(), start = new Date(BOGO_START).getTime();
+  if (now >= start || ls('fyt_bogo_preview') === '1') { window.FYT_BOGO = { off: 35, code: 'BOGO35' }; return; }
+  // Pages open at the switch reload once (the Cyber Monday script below also reloads at its end).
+})();
+</script>
+
 <!-- ===================== Cyber Monday (code CYBERMONDAY) on every WordPress page =====================
   55% off everything + Buy 1 Get 3 Instantly. While it runs, the Cyber Monday bar (fyt-cm) shows instead of the Black Friday bar.
   CM_MODE: 'off' | 'preview' (only browsers that opened a page with ?cm=1; ?cm=off turns it off) | 'live' (everyone between CM_START and CM_END). -->
@@ -9,7 +26,7 @@
   if (/[?&]cm=1(&|$)/.test(q)) ls('fyt_cm_preview', '1');
   if (/[?&]cm=off(&|$)/.test(q)) ls('fyt_cm_preview', null);
   var now = Date.now(), start = new Date(CM_START).getTime(), end = new Date(CM_END).getTime();
-  var on = CM_MODE !== 'off' && now < end && (ls('fyt_cm_preview') === '1' || (CM_MODE === 'live' && now >= start));
+  var on = !window.FYT_BOGO && CM_MODE !== 'off' && now < end && (ls('fyt_cm_preview') === '1' || (CM_MODE === 'live' && now >= start));
   var checkout = /\/checkout(\/|$)/.test(location.pathname);
   if (!on || checkout) { var st = document.createElement('style'); st.textContent = '#fyt-cm-bar{display:none!important}'; (document.head || document.documentElement).appendChild(st); return; }
   window.FYT_CM = { off: 55, code: 'CYBERMONDAY', end: end };
@@ -31,6 +48,7 @@
   var q = location.search;
   if (/[?&]flash=1(&|$)/.test(q)) ls('fyt_flash_preview', '1');
   if (/[?&]flash=off(&|$)/.test(q)) ls('fyt_flash_preview', null);
+  if (window.FYT_BOGO) return;
   if (!(FLASH_MODE === 'live' || (FLASH_MODE === 'preview' && ls('fyt_flash_preview') === '1'))) return;
   if (document.getElementById('fyt-custom-checkout') || /\/checkout(\/|$)/.test(location.pathname)) return;
   var live = FLASH_MODE === 'live', now = Date.now(), end = new Date(FLASH_END).getTime();
@@ -289,7 +307,7 @@
   if (!bar || bar.getAttribute('data-init')) return; bar.setAttribute('data-init', '1');
   // During a visitor's 24-hour flash sale the flash bar (fyt-fs60) shows instead.
   if (window.FYT_FLASH && window.FYT_FLASH.end > Date.now() && !CONFIG.theme) { if (bar.parentNode) bar.parentNode.removeChild(bar); return; }
-  if (window.FYT_CM && !CONFIG.theme) { if (bar.parentNode) bar.parentNode.removeChild(bar); return; }
+  if ((window.FYT_CM || window.FYT_BOGO) && !CONFIG.theme) { if (bar.parentNode) bar.parentNode.removeChild(bar); return; }
   // No promo bar on the checkout: nothing should pull the eye away from paying.
   if (document.getElementById('fyt-custom-checkout') || /\/checkout(\/|$)/.test(location.pathname)) { if (bar.parentNode) bar.parentNode.removeChild(bar); return; }
   var $ = function(s){ return bar.querySelector(s); };
@@ -1613,13 +1631,115 @@
 
 <!-- /Cyber Monday top bar -->
 
+<!-- ===================== BOGO35 bar (same bar as before Black Friday). Shows only while window.FYT_BOGO is set (from 4 Dec 2026, 1:00 PM IST). Never on the checkout. ===================== -->
+<style>
+#fyt-bg-bar,#fyt-bg-bar *{box-sizing:border-box;margin:0;padding:0}
+#fyt-bg-bar{display:none;position:fixed;left:0;right:0;top:var(--fyt-bg-top,0px);z-index:99990;width:100%;overflow:hidden;
+  font-family:'Inter','Open Sans',Arial,sans-serif;color:#fff;line-height:1.2;-webkit-font-smoothing:antialiased;cursor:pointer;
+  background:linear-gradient(90deg,#0b1d5c 0%,#1d4ed8 35%,#2563eb 50%,#1d4ed8 65%,#0b1d5c 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 8px 28px rgba(37,99,235,.35)}
+#fyt-bg-bar.on{display:block}
+#fyt-bg-bar .bg-sheen{position:absolute;top:0;bottom:0;width:33%;opacity:.35;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.25),transparent);animation:fytBgSheen 4.5s ease-in-out infinite}
+@keyframes fytBgSheen{0%{left:-35%}60%,100%{left:105%}}
+@media (prefers-reduced-motion:reduce){#fyt-bg-bar .bg-sheen{display:none}}
+#fyt-bg-bar .bg-in{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:10px 16px;min-height:46px;text-align:center}
+#fyt-bg-bar .bg-deal{font-size:13.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+#fyt-bg-bar .bg-deal b{color:#bfdbfe;font-weight:700}
+#fyt-bg-bar .bg-sep{width:1px;height:14px;background:rgba(255,255,255,.35)}
+#fyt-bg-bar .bg-ben.m{display:none}
+#fyt-bg-bar .bg-ben{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#dbeafe}
+#fyt-bg-bar .bg-code{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 11px;border-radius:999px;border:0;cursor:pointer;background:#0b1220;color:#fff;font:inherit;box-shadow:0 2px 8px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12)}
+#fyt-bg-bar .bg-code small{font-size:9px;font-weight:700;letter-spacing:.08em;color:#93c5fd;text-transform:uppercase}
+#fyt-bg-bar .bg-code span{font-size:11px;font-weight:800;letter-spacing:.06em}
+#fyt-bg-bar .bg-left{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:999px;background:linear-gradient(180deg,#ef4444,#b91c1c);font-size:12px;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums;box-shadow:0 2px 8px rgba(220,38,38,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+#fyt-bg-bar .bg-cta{display:inline-flex;align-items:center;height:28px;padding:0 14px;border-radius:999px;background:#fff;color:#1d4ed8;font-size:12.5px;font-weight:800;text-decoration:none}
+@media (max-width:767px){
+  #fyt-bg-bar .bg-in{gap:6px 8px;padding:7px 8px}
+  #fyt-bg-bar .bg-deal{font-size:11.5px;width:100%}
+  #fyt-bg-bar .bg-ben,#fyt-bg-bar .bg-sep,#fyt-bg-bar .bg-cta{display:none}
+  #fyt-bg-bar .bg-ben.m{display:inline;font-size:9.5px;width:100%}
+  #fyt-bg-bar .bg-left{height:20px;font-size:10px;padding:0 8px}
+  #fyt-bg-bar .bg-code{height:20px}
+}
+</style>
+<div id="fyt-bg-bar" role="region" aria-label="BOGO offer">
+  <span class="bg-sheen" aria-hidden="true"></span>
+  <div class="bg-in">
+    <span class="bg-deal">BOGO Offer: <b>35% off + Buy 1 Get 1 Free</b></span>
+    <span class="bg-sep"></span><span class="bg-ben">First Payout on Demand</span>
+    <span class="bg-sep"></span><span class="bg-ben">Free Drawdown Reset</span>
+    <span class="bg-ben m">Free Reset &middot; Payout on Demand</span>
+    <button type="button" class="bg-code" aria-label="Copy code BOGO35"><small>Code</small><span>BOGO35</span></button>
+    <span class="bg-left" aria-live="off"></span>
+    <a class="bg-cta" href="https://fundingyourtrades.com/#challenge">Claim Offer</a>
+  </div>
+</div>
+<script>
+(function(){
+  /* BOGO35 bar settings */
+  var START = 0; // shown while window.FYT_BOGO is set (BOGO35 script at the top of this file)
+  var END   = 0;   // offer end (bar hides). 0 = no end. e.g. new Date('2026-11-30T23:59:59+05:30').getTime()
+  var COUNTDOWN_TO = new Date('2026-12-08T17:00:00+05:30').getTime(); // 100 hours from 4 Dec 1:00 PM IST (0 = no countdown)
+  var URL = 'https://fundingyourtrades.com/#challenge';
+
+  var bar = document.getElementById('fyt-bg-bar'); if (!bar) return;
+  if (!window.FYT_BOGO || document.getElementById('fyt-custom-checkout') || /\/checkout(\/|$)/.test(location.pathname)) { if (bar.parentNode) bar.parentNode.removeChild(bar); return; }
+  var left = bar.querySelector('.bg-left'), body = document.body, basePad = null, t = null;
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function place(){
+    var ab = document.getElementById('wpadminbar'), top = ab ? ab.offsetHeight : 0;
+    bar.style.setProperty('--fyt-bg-top', top + 'px');
+    if (basePad === null) basePad = parseFloat(getComputedStyle(body).paddingTop) || 0;
+    body.style.paddingTop = (basePad + bar.offsetHeight) + 'px';
+    document.documentElement.style.setProperty('--fyt-bf-h', bar.offsetHeight + 'px');
+  }
+  function unplace(){ if (basePad !== null) body.style.paddingTop = basePad + 'px'; document.documentElement.style.removeProperty('--fyt-bf-h'); }
+  function tick(){
+    var now = Date.now();
+    if (now < START) { bar.classList.remove('on'); return; }
+    if (END && now >= END) { bar.classList.remove('on'); unplace(); clearInterval(t); return; }
+    if (!bar.classList.contains('on')) {
+      if (bar.parentNode !== body) body.insertBefore(bar, body.firstChild);
+      bar.classList.add('on'); place();
+    }
+    var ms = COUNTDOWN_TO ? COUNTDOWN_TO - now : 0;
+    if (ms > 0) {
+      var h = Math.floor(ms / 36e5), m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+      left.textContent = pad(h) + 'H ' + pad(m) + 'M ' + pad(s) + 'S LEFT'; left.style.display = '';
+    } else left.style.display = 'none';
+  }
+  bar.addEventListener('click', function(e){ if (e.target.closest('.bg-code') || e.target.closest('.bg-cta')) return; window.location.href = URL; });
+  bar.querySelector('.bg-code').addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    var el = this.querySelector('span'), txt = 'BOGO35';
+    try { navigator.clipboard.writeText(txt); } catch (x) {}
+    el.textContent = 'COPIED'; setTimeout(function(){ el.textContent = txt; }, 1500);
+  });
+  window.addEventListener('resize', function(){ if (bar.classList.contains('on')) place(); });
+  tick(); t = setInterval(tick, 1000);
+})();
+</script>
+
 <!-- ===================== Site-wide: old offers in the WordPress header and footer -> current offer =====================
   The Elementor header still carries an old scrolling offer line (Summer40, 47.5% off with crypto, 200% refund...).
   This swaps those words for the current offer on every WordPress page. When the offer changes, edit FYT_CURRENT_OFFER only. -->
 <script>
 (function () {
-  var FL = window.FYT_FLASH, CM = window.FYT_CM;
-  var FYT_CURRENT_OFFER = CM ? {
+  var FL = window.FYT_FLASH, CM = window.FYT_CM, BG = window.FYT_BOGO;
+  var FYT_CURRENT_OFFER = BG ? {
+    code: 'BOGO35',
+    swaps: [
+      [/summer\s*special[^<>]*?40%\s*off\s*\+\s*2\s*accounts\s*instantly/gi, 'BOGO Offer: 35% Off + Buy 1 Get 1 Free'],
+      [/47\.5%\s*off\s*with\s*crypto\s*\+\s*2\s*accounts\s*instantly(\s*same\s*size)?/gi, 'Free Drawdown Reset'],
+      [/200%\s*refund\s*\+\s*1st\s*reward\s*on\s*demand/gi, 'First Payout on Demand'],
+      [/40%\s*off\s*\+\s*2\s*accounts\s*instantly(\s*same\s*size)?/gi, '35% Off + Buy 1 Get 1 Free'],
+      [/limited[-\s]*time\s*deal\s*[-\u2013\u00b7]\s*limited\s*spots/gi, '1 Free Account Instantly'],
+      [/(black\s+friday(\s*upgraded)?|cyber\s+monday)\s*:?\s*\d\d%\s*off\s*\+\s*(1\s*free\s*account|buy\s*1\s*get\s*3)/gi, 'BOGO Offer: 35% Off + Buy 1 Get 1 Free'],
+      [/buy\s*2,?\s*get\s*5(\s*accounts)?(\s*instantly)?|buy\s*1\s*get\s*3(\s*instantly)?/gi, 'Buy 1 Get 1 Free'],
+      [/summer\s*special|black\s+friday(\s*upgraded)?|cyber\s+monday/gi, 'BOGO Offer']
+    ],
+    oldCodes: /\b(SUMMER40|FYT40|DIWALI45|FYTWEEN|NEWDASH|BLACKFRIDAY|CYBERMONDAY)\b/gi
+  } : CM ? {
     code: 'CYBERMONDAY',
     swaps: [
       [/summer\s*special[^<>]*?40%\s*off\s*\+\s*2\s*accounts\s*instantly/gi, 'Cyber Monday: 55% Off Everything'],
@@ -1723,15 +1843,28 @@
 </style>
 <script>
 (function () {
-  if (!window.FYT_CM || document.getElementById('fyt-custom-checkout')) return;
-  var CARD = '<div class="fyt-cmc"><span class="t">&#9889; CYBER MONDAY</span>'
+  if (!(window.FYT_CM || window.FYT_BOGO) || document.getElementById('fyt-custom-checkout')) return;
+  var BG = !!window.FYT_BOGO;
+  var CARD = BG ? '<div class="fyt-cmc"><span class="t">&#127873; BOGO OFFER</span>'
+    + '<div class="o"><b>35%</b> <span>OFF</span></div>'
+    + '<div class="d">Buy <b>1</b>, Get <b>1</b> free account instantly</div>'
+    + '<div class="n">Same size as the account you buy.</div>'
+    + '<div class="c">BOGO35<small>AUTO-APPLIED</small></div>'
+    + '<a class="b" href="https://fundingyourtrades.com/#challenge">Claim 35% off &rarr;</a>'
+    + '<div class="p">Free drawdown reset &middot; First payout on demand</div></div>'
+  : '<div class="fyt-cmc"><span class="t">&#9889; CYBER MONDAY</span>'
     + '<div class="o"><b>55%</b> <span>OFF</span></div>'
     + '<div class="d">Buy <b>1</b>, Get <b>3</b> accounts instantly</div>'
     + '<div class="n">On 25K and above. 5K and 10K: Buy 1 Get 2.</div>'
     + '<div class="c">CYBERMONDAY<small>AUTO-APPLIED</small></div>'
     + '<a class="b" href="https://fundingyourtrades.com/#challenge">Claim 55% off &rarr;</a>'
     + '<div class="p">6% cashback &middot; First payout on demand</div></div>';
-  var SWAPS = [
+  var SWAPS = BG ? [
+    [/Buy\s*2,?\s*get\s*5\s*accounts\s*at\s*51%\s*off\s*with\s*code\s*BLACKFRIDAY\.?/i, 'Buy 1 Get 1 free at 35% off with code BOGO35.'],
+    [/^\s*Claim\s*5\s*Accounts\s*$/i, 'Claim 35% Off'],
+    [/^\s*Black\s+Friday\s*$/i, 'BOGO Offer'],
+    [/\b(BLACKFRIDAY|CYBERMONDAY)\b/g, 'BOGO35']
+  ] : [
     [/Buy\s*2,?\s*get\s*5\s*accounts\s*at\s*51%\s*off\s*with\s*code\s*BLACKFRIDAY\.?/i, 'Buy 1 Get 3 accounts at 55% off with code CYBERMONDAY.'],
     [/^\s*Claim\s*5\s*Accounts\s*$/i, 'Claim 55% Off'],
     [/^\s*Black\s+Friday\s*$/i, 'Cyber Monday'],
@@ -1752,7 +1885,7 @@
       var el = n.parentElement;
       while (el && el !== document.body) {
         var tx = el.textContent || '';
-        if (/BLACKFRIDAY|CYBERMONDAY/.test(tx) && /Get\s*10/i.test(tx)) break;
+        if (/BLACKFRIDAY|CYBERMONDAY|BOGO35/.test(tx) && /Get\s*10/i.test(tx)) break;
         el = el.parentElement;
       }
       if (!el || el === document.body || el.getAttribute('data-fyt-cm') || (el.textContent || '').length > 1500) return;

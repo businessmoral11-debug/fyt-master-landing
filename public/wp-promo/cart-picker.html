@@ -574,6 +574,17 @@
                     : rt === "INSTANT" ? 997.5
                     : rt === "INSTANT-PLUS" ? 912.5 : 0;
                 const list = set100 || (base + bump - cut);
+                // BOGO35 back after Cyber Monday (from 4 Dec 2026, 1:00 PM IST; ?bogo=1 previews it): 35% off the
+                // same list prices + 1 free bonus account + free drawdown reset + first payout on demand.
+                let bogo = now >= CM_END;
+                try { if (/[?&]bogo=1(&|$)/.test(location.search)) localStorage.setItem("fyt_bogo_preview", "1"); bogo = bogo || !!window.FYT_BOGO || localStorage.getItem("fyt_bogo_preview") === "1"; } catch (e) {}
+                if (bogo) return Object.assign({}, r, {
+                    code: "BOGO35",
+                    url: (r.url || "") + (r.url ? "&coupon=BOGO35" : ""),
+                    priceOld: list,
+                    priceNew: Math.round(list * 0.65 * 100) / 100,
+                    coupon: "35% off + 1 Bonus Account + Free Drawdown Reset + First Payout on Demand"
+                });
                 if (cm) return Object.assign({}, r, {
                     code: "CYBERMONDAY",
                     url: (r.url || "") + (r.url ? "&coupon=CYBERMONDAY" : ""),
