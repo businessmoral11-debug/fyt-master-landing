@@ -1,0 +1,641 @@
+<!-- FYT BOGO35 top bar v3 (designer file, FYT patches: 2 cards for Buy 1 Get 1 free, --fyt-bf-h for the sticky header). Loaded by promo-bar.html (WordPress) and the landing page. -->
+<!-- ======================================================================
+  FYT BOGO35 TOP BAR v2 (fyt-bogo35)  paste-in snippet  ·  built Dec 4, 2026 (IST)
+  Buy 1, Get 2 + 35% OFF · code BOGO35 · "1 -> +2" card-multiply moment, spinning starburst 35% seal
+  HTML + CSS + vanilla JS. No images, no libraries. Fonts: Montserrat + Open Sans (FYT site fonts, Google Fonts).
+  Paste ONCE: Elementor HTML widget in the site Header template / WordPress Custom HTML / wp_body_open hook / GTM.
+  It moves itself to the top of <body>, stays fixed while scrolling and pads <body> so nothing is covered.
+  It sets --fyt-bogo35-h (bar height) on <html>: give a sticky site header  top: var(--fyt-bogo35-h, 0px).
+  Edit CONFIG at the top of the <script> (end date, code, copy, link). No close button by design.
+  Every class and ID is prefixed fyt-bogo35-.
+====================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Open+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+#fyt-bogo35-bar,#fyt-bogo35-bar *,#fyt-bogo35-bar *::before,#fyt-bogo35-bar *::after{box-sizing:border-box;margin:0;padding:0;border:0;letter-spacing:normal;text-transform:none;text-shadow:none;float:none}
+#fyt-bogo35-bar{
+  --royal:#1560FF;--cobalt:#0A2BD6;--navy:#06104F;--deep:#050A3A;--cyan:#4FD8FF;--ice:#BFF1FF;
+  --sun1:#FFE24A;--sun2:#FF9F1C;--sun3:#FF5A1F;
+  --disp:Montserrat,'Arial Black',Arial,sans-serif;--sans:'Open Sans',Arial,Helvetica,sans-serif;
+  --sunbg:linear-gradient(180deg,#FFF08A 0%,#FFE24A 22%,#FF9F1C 62%,#FF5A1F 100%);
+  position:relative;z-index:99990;width:100%;overflow:hidden;isolation:isolate;color:#fff;background:var(--cobalt);
+  font:700 13px/1.2 var(--sans);text-align:left;-webkit-font-smoothing:antialiased;
+  box-shadow:0 12px 34px rgba(3,10,70,.65),0 1px 0 rgba(191,241,255,.5)}
+#fyt-bogo35-bar.fyt-bogo35-fixed{position:fixed;left:0;right:0;top:var(--fyt-bogo35-top,0px)}
+#fyt-bogo35-bar.fyt-bogo35-sticky{position:sticky;top:var(--fyt-bogo35-top,0px)}
+#fyt-bogo35-bar button,#fyt-bogo35-bar a{font:inherit;color:inherit;background:none;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+#fyt-bogo35-bar .fyt-bogo35-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#fyt-bogo35-bar :focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* ================= background: vivid cobalt, hot light pools, beams, sparks ================= */
+#fyt-bogo35-bar .fyt-bogo35-bg{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(26% 220% at 9% 50%,rgba(79,216,255,.62),transparent 70%),
+             radial-gradient(18% 200% at 47% 52%,rgba(255,159,28,.30),transparent 72%),
+             radial-gradient(24% 200% at 90% 60%,rgba(140,92,255,.50),transparent 70%),
+             linear-gradient(100deg,#0A1FB4 0%,#1560FF 32%,#0E3BE0 58%,#2A1FC4 82%,#0A1470 100%)}
+#fyt-bogo35-bar .fyt-bogo35-grid{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(191,241,255,.07) 22px 23px)}
+#fyt-bogo35-bar .fyt-bogo35-vig{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 38%,rgba(2,6,50,.35) 100%)}
+#fyt-bogo35-bar .fyt-bogo35-beam{position:absolute;top:-30%;bottom:-30%;left:0;width:11%;z-index:2;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(191,241,255,.34) 45%,rgba(255,255,255,.55) 50%,rgba(191,241,255,.34) 55%,transparent);
+  transform:translate3d(-160%,0,0) skewX(-24deg);animation:fyt-bogo35-beam 7.2s cubic-bezier(.4,.1,.3,1) infinite}
+#fyt-bogo35-bar .fyt-bogo35-beam:nth-of-type(2){width:5%;animation-duration:9s;animation-delay:2.4s}
+#fyt-bogo35-bar .fyt-bogo35-beam:nth-of-type(3){width:8%;animation-duration:8s;animation-delay:4.6s}
+#fyt-bogo35-bar .fyt-bogo35-sweep{position:absolute;top:-30%;bottom:-30%;left:0;width:20%;z-index:7;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.10) 40%,rgba(255,255,255,.34) 50%,rgba(255,255,255,.10) 60%,transparent);
+  transform:translate3d(-130%,0,0) skewX(-20deg);animation:fyt-bogo35-beam 5.6s cubic-bezier(.45,.05,.3,1) 1.2s infinite}
+#fyt-bogo35-bar .fyt-bogo35-sparks{position:absolute;inset:0;z-index:3;pointer-events:none}
+#fyt-bogo35-bar .fyt-bogo35-sparks i{position:absolute;display:block;width:5px;height:5px;background:#fff;border-radius:50%;box-shadow:0 0 8px 2px rgba(191,241,255,.9);opacity:0;animation:fyt-bogo35-twinkle 3.4s ease-in-out infinite}
+#fyt-bogo35-bar .fyt-bogo35-sparks i:nth-child(1){left:3%;top:22%;animation-delay:.2s}
+#fyt-bogo35-bar .fyt-bogo35-sparks i:nth-child(2){left:23%;top:74%;animation-delay:1.1s;width:4px;height:4px}
+#fyt-bogo35-bar .fyt-bogo35-sparks i:nth-child(3){left:41%;top:16%;animation-delay:2s}
+#fyt-bogo35-bar .fyt-bogo35-sparks i:nth-child(4){left:63%;top:80%;animation-delay:.7s;width:4px;height:4px}
+#fyt-bogo35-bar .fyt-bogo35-sparks i:nth-child(5){left:79%;top:18%;animation-delay:1.6s}
+#fyt-bogo35-bar .fyt-bogo35-sparks i:nth-child(6){left:96%;top:70%;animation-delay:2.6s;width:4px;height:4px}
+#fyt-bogo35-bar .fyt-bogo35-topline{position:absolute;left:0;right:0;top:0;height:2px;z-index:8;pointer-events:none;background:linear-gradient(90deg,transparent,#4FD8FF 15%,#fff 50%,#FFE24A 85%,transparent)}
+#fyt-bogo35-bar .fyt-bogo35-botline{position:absolute;left:0;right:0;bottom:0;height:4px;z-index:8;pointer-events:none;overflow:hidden;background:rgba(2,8,70,.55)}
+#fyt-bogo35-bar .fyt-bogo35-botline i{position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(90deg,#1560FF,#4FD8FF 40%,#fff 62%,#FFE24A 80%,#FF9F1C);transform:translate3d(-100%,0,0);animation:fyt-bogo35-run 3.2s cubic-bezier(.5,0,.2,1) infinite}
+
+/* ================= layout ================= */
+#fyt-bogo35-bar .fyt-bogo35-in{position:relative;z-index:10;display:flex;align-items:center;justify-content:center;width:100%;height:88px;padding:0 22px}
+#fyt-bogo35-bar .fyt-bogo35-desk{display:flex;align-items:center;justify-content:center;gap:17px;width:100%;max-width:1320px;min-width:0}
+#fyt-bogo35-bar .fyt-bogo35-mob{display:none;align-items:center;gap:8px;width:100%;min-width:0;height:100%}
+
+/* ================= signature: 1 -> +2 card multiply ================= */
+#fyt-bogo35-bar .fyt-bogo35-cards{position:relative;flex:none;width:148px;height:66px}
+#fyt-bogo35-bar .fyt-bogo35-cards::before{content:"";position:absolute;left:10px;right:0;top:4px;bottom:4px;border-radius:50%;background:radial-gradient(closest-side,rgba(191,241,255,.5),transparent);animation:fyt-bogo35-glow 3.2s ease-in-out infinite}
+#fyt-bogo35-bar .fyt-bogo35-cd{position:absolute;top:14px;width:58px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;transform-origin:50% 100%;will-change:transform,opacity}
+#fyt-bogo35-bar .fyt-bogo35-cd b{font:900 20px/1 var(--disp);position:relative;z-index:2}
+#fyt-bogo35-bar .fyt-bogo35-cd::after{content:"";position:absolute;left:5px;top:5px;width:9px;height:7px;border-radius:2px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.35));opacity:.8}
+#fyt-bogo35-bar .fyt-bogo35-cd1{left:0;z-index:4;color:var(--cobalt);background:linear-gradient(160deg,#fff 0%,#DDF6FF 60%,#9EDFFF 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 8px 18px rgba(2,8,70,.5),0 0 22px rgba(191,241,255,.55);animation:fyt-bogo35-cardbob 3.6s ease-in-out infinite}
+#fyt-bogo35-bar .fyt-bogo35-cd1::after{background:linear-gradient(135deg,#1560FF,#4FD8FF)}
+#fyt-bogo35-bar .fyt-bogo35-cd2,#fyt-bogo35-bar .fyt-bogo35-cd3{color:#fff;background:linear-gradient(160deg,#4FD8FF 0%,#1F6BFF 60%,#0A2BD6 100%);
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 8px 18px rgba(2,8,70,.5),0 0 18px rgba(79,216,255,.7),inset 0 1px 0 rgba(255,255,255,.6)}
+#fyt-bogo35-bar .fyt-bogo35-cd2{left:48px;z-index:3;transform:translate3d(0,-5px,0) rotate(-4deg);animation:fyt-bogo35-pop2 6.4s cubic-bezier(.2,1.2,.3,1) infinite}
+#fyt-bogo35-bar .fyt-bogo35-cd3{left:92px;z-index:2;transform:translate3d(0,-10px,0) rotate(-8deg);animation:fyt-bogo35-pop3 6.4s cubic-bezier(.2,1.2,.3,1) infinite}
+#fyt-bogo35-bar .fyt-bogo35-cd2::before,#fyt-bogo35-bar .fyt-bogo35-cd3::before{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);opacity:0;transform:translate3d(-120%,0,0) skewX(-20deg);animation:fyt-bogo35-cardshine 6.4s ease-in-out infinite}
+#fyt-bogo35-bar .fyt-bogo35-cd3::before{animation-delay:.12s}
+#fyt-bogo35-bar .fyt-bogo35-ring{position:absolute;left:50px;top:6px;width:52px;height:52px;border-radius:50%;pointer-events:none;border:2px solid rgba(255,255,255,.9);opacity:0;z-index:1;animation:fyt-bogo35-ring 6.4s ease-out infinite}
+#fyt-bogo35-bar .fyt-bogo35-arr{position:absolute;left:46px;top:25px;width:0;height:0;z-index:0}
+
+/* ================= headline ================= */
+#fyt-bogo35-bar .fyt-bogo35-head{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;flex:none}
+#fyt-bogo35-bar .fyt-bogo35-eb{display:inline-flex;align-items:center;gap:7px;height:20px;padding:0 10px 0 8px;border-radius:999px;background:rgba(3,10,70,.55);box-shadow:inset 0 0 0 1px rgba(191,241,255,.5);
+  font:900 10px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;color:#fff;white-space:nowrap}
+#fyt-bogo35-bar .fyt-bogo35-eb u{display:block;width:7px;height:7px;border-radius:50%;background:var(--sun1);box-shadow:0 0 8px var(--sun1);animation:fyt-bogo35-dot 1.3s ease-in-out infinite}
+#fyt-bogo35-bar .fyt-bogo35-hero{font:900 33px/1 var(--disp);letter-spacing:.015em;text-transform:uppercase;color:#fff;white-space:nowrap;
+  text-shadow:0 3px 0 rgba(3,10,90,.55),0 0 26px rgba(191,241,255,.45)}
+#fyt-bogo35-bar .fyt-bogo35-hero em,#fyt-bogo35-bar .fyt-bogo35-rh em{text-transform:uppercase}
+#fyt-bogo35-bar .fyt-bogo35-hero em{font-style:normal;background:linear-gradient(180deg,#fff 0%,#C9F4FF 55%,#6FDCFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 rgba(3,10,90,.55)) drop-shadow(0 0 14px rgba(111,220,255,.7))}
+
+/* ================= 35% OFF starburst seal ================= */
+#fyt-bogo35-bar .fyt-bogo35-seal{position:relative;flex:none;width:86px;height:86px;display:flex;align-items:center;justify-content:center;animation:fyt-bogo35-beat 2.6s ease-in-out infinite}
+#fyt-bogo35-bar .fyt-bogo35-burst{position:absolute;inset:0;clip-path:polygon(50.00% 0.00%,56.41% 9.50%,65.45% 2.45%,68.61% 13.47%,79.39% 9.55%,78.99% 21.01%,90.45% 20.61%,86.53% 31.39%,97.55% 34.55%,90.50% 43.59%,100.00% 50.00%,90.50% 56.41%,97.55% 65.45%,86.53% 68.61%,90.45% 79.39%,78.99% 78.99%,79.39% 90.45%,68.61% 86.53%,65.45% 97.55%,56.41% 90.50%,50.00% 100.00%,43.59% 90.50%,34.55% 97.55%,31.39% 86.53%,20.61% 90.45%,21.01% 78.99%,9.55% 79.39%,13.47% 68.61%,2.45% 65.45%,9.50% 56.41%,0.00% 50.00%,9.50% 43.59%,2.45% 34.55%,13.47% 31.39%,9.55% 20.61%,21.01% 21.01%,20.61% 9.55%,31.39% 13.47%,34.55% 2.45%,43.59% 9.50%);background:conic-gradient(from 0deg,#FFE24A,#FF9F1C,#FF5A1F,#FF9F1C,#FFE24A,#FF9F1C,#FF5A1F,#FF9F1C,#FFE24A);animation:fyt-bogo35-spin 14s linear infinite;filter:drop-shadow(0 0 10px rgba(255,159,28,.9))}
+#fyt-bogo35-bar .fyt-bogo35-glow{position:absolute;inset:-14px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,200,60,.65),transparent);animation:fyt-bogo35-glow 2.6s ease-in-out infinite}
+#fyt-bogo35-bar .fyt-bogo35-disc{position:relative;width:66px;height:66px;border-radius:50%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  background:radial-gradient(circle at 35% 25%,#FFF6A8 0%,#FFE24A 28%,#FF9F1C 72%,#FF5A1F 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.75),inset 0 -6px 10px rgba(255,90,31,.55),0 0 0 2px rgba(120,40,0,.25)}
+#fyt-bogo35-bar .fyt-bogo35-disc b{font:900 27px/.95 var(--disp);color:var(--deep);letter-spacing:-.01em;position:relative;z-index:2}
+#fyt-bogo35-bar .fyt-bogo35-disc s{text-decoration:none;font:900 12px/1 var(--disp);letter-spacing:.2em;color:var(--deep);padding-left:.2em;position:relative;z-index:2}
+#fyt-bogo35-bar .fyt-bogo35-disc::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:34%;z-index:3;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);transform:translate3d(-200%,0,0) skewX(-20deg);animation:fyt-bogo35-sealshine 3.4s ease-in-out .6s infinite}
+
+/* ================= code ticket ================= */
+#fyt-bogo35-bar .fyt-bogo35-code{position:relative;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 16px 0 18px;flex:none;border-radius:14px;overflow:hidden;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 6px 16px rgba(2,8,70,.4)}
+#fyt-bogo35-bar .fyt-bogo35-code::before{content:"";position:absolute;inset:4px;border-radius:10px;border:1.5px dashed rgba(255,255,255,.55);pointer-events:none}
+#fyt-bogo35-bar .fyt-bogo35-code::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:30%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:translate3d(-220%,0,0) skewX(-20deg);animation:fyt-bogo35-codeshine 4.2s ease-in-out 1.4s infinite}
+#fyt-bogo35-bar .fyt-bogo35-cl{font:900 10px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--ice);writing-mode:horizontal-tb}
+#fyt-bogo35-bar .fyt-bogo35-cv{font:900 25px/1 var(--disp);letter-spacing:.07em;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 rgba(3,10,90,.5)}
+#fyt-bogo35-bar .fyt-bogo35-ci{width:18px;height:18px;flex:none;color:var(--ice)}
+#fyt-bogo35-bar .fyt-bogo35-ok{display:none;font:900 19px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt)}
+#fyt-bogo35-bar .fyt-bogo35-copied{background:linear-gradient(180deg,#fff,#CDF3FF);box-shadow:inset 0 0 0 2px #fff,0 0 24px rgba(255,255,255,.7)}
+#fyt-bogo35-bar .fyt-bogo35-copied::before{border-color:rgba(10,43,214,.4)}
+#fyt-bogo35-bar .fyt-bogo35-copied .fyt-bogo35-cl,#fyt-bogo35-bar .fyt-bogo35-copied .fyt-bogo35-cv,#fyt-bogo35-bar .fyt-bogo35-copied .fyt-bogo35-ci,#fyt-bogo35-bar .fyt-bogo35-copied .fyt-bogo35-hint{display:none}
+#fyt-bogo35-bar .fyt-bogo35-copied .fyt-bogo35-ok{display:inline;position:relative;z-index:2}
+
+/* ================= countdown ================= */
+#fyt-bogo35-bar .fyt-bogo35-time{display:flex;align-items:center;gap:10px;flex:none;height:64px}
+#fyt-bogo35-bar .fyt-bogo35-ends{font:900 11px/1.15 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--ice);white-space:nowrap;text-align:right}
+#fyt-bogo35-bar .fyt-bogo35-clock{display:flex;align-items:center;gap:5px}
+#fyt-bogo35-bar .fyt-bogo35-unit{display:block}
+#fyt-bogo35-bar .fyt-bogo35-dg{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:58px;height:62px;padding:6px 5px 5px;border-radius:11px;overflow:hidden;flex:none;gap:3px;
+  background:linear-gradient(180deg,#14238F 0%,#071056 50%,#030836 50%,#0A1470 100%);box-shadow:inset 0 0 0 1.5px rgba(191,241,255,.75),0 6px 14px rgba(2,8,70,.5),0 0 14px rgba(79,216,255,.35)}
+#fyt-bogo35-bar .fyt-bogo35-dg::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;border-radius:11px 11px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0));pointer-events:none}
+#fyt-bogo35-bar .fyt-bogo35-dg b{display:block;width:100%;text-align:center;font:900 26px/1 var(--disp);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;letter-spacing:0;color:#fff;position:relative;z-index:2;text-shadow:0 1px 0 rgba(3,10,90,.55),0 0 8px rgba(79,216,255,.55)}
+#fyt-bogo35-bar .fyt-bogo35-dg b.fyt-bogo35-chg{animation:fyt-bogo35-tick .28s cubic-bezier(.2,1,.3,1) both}
+#fyt-bogo35-bar .fyt-bogo35-dg i{position:static;display:block;width:100%;text-align:center;font:800 8px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ice);font-style:normal;z-index:2;flex:none}
+#fyt-bogo35-bar .fyt-bogo35-dg.fyt-bogo35-wide{width:70px}
+#fyt-bogo35-bar .fyt-bogo35-dg.fyt-bogo35-wide b{font-size:22px}
+#fyt-bogo35-bar .fyt-bogo35-col{font:900 22px/1 var(--disp);color:#fff;opacity:.95;animation:fyt-bogo35-blink 1s steps(2,jump-none) infinite}
+#fyt-bogo35-bar .fyt-bogo35-livechip{display:none;align-items:center;gap:10px;height:44px;padding:0 18px 0 16px;border-radius:999px;background:rgba(3,10,70,.5);box-shadow:inset 0 0 0 2px rgba(255,255,255,.85);
+  font:900 15px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:#fff;white-space:nowrap}
+#fyt-bogo35-bar .fyt-bogo35-livechip u{display:block;width:11px;height:11px;border-radius:50%;background:var(--sun1);box-shadow:0 0 12px 2px var(--sun1);text-decoration:none;animation:fyt-bogo35-dot 1.2s ease-in-out infinite}
+#fyt-bogo35-bar.fyt-bogo35-nodate .fyt-bogo35-clock,#fyt-bogo35-bar.fyt-bogo35-nodate .fyt-bogo35-ends{display:none}
+#fyt-bogo35-bar.fyt-bogo35-nodate .fyt-bogo35-livechip{display:inline-flex}
+#fyt-bogo35-bar.fyt-bogo35-soon .fyt-bogo35-dg b{color:var(--sun1);text-shadow:0 1px 0 rgba(80,30,0,.5),0 0 8px rgba(255,226,74,.7)}
+#fyt-bogo35-bar.fyt-bogo35-soon .fyt-bogo35-dg{box-shadow:inset 0 0 0 1.5px rgba(255,226,74,.9),0 6px 14px rgba(2,8,70,.5),0 0 16px rgba(255,159,28,.5)}
+#fyt-bogo35-bar.fyt-bogo35-final .fyt-bogo35-dg{background:linear-gradient(180deg,#FF5A3C 0%,#C8102E 50%,#8A0620 50%,#B50C28 100%);box-shadow:inset 0 0 0 1.5px rgba(255,200,180,.9),0 6px 14px rgba(70,0,10,.6),0 0 18px rgba(255,60,60,.8)}
+#fyt-bogo35-bar.fyt-bogo35-final .fyt-bogo35-dg b{color:#fff;text-shadow:0 1px 0 rgba(80,0,10,.5),0 0 8px rgba(255,255,255,.5)}
+#fyt-bogo35-bar.fyt-bogo35-final .fyt-bogo35-dg i{color:#FFD9CF}
+
+/* ================= CTA ================= */
+#fyt-bogo35-bar .fyt-bogo35-ctaw{position:relative;flex:none;animation:fyt-bogo35-beat 2.6s ease-in-out infinite}
+#fyt-bogo35-bar .fyt-bogo35-cta{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 24px;border-radius:999px;overflow:hidden;white-space:nowrap;
+  color:var(--cobalt);font:900 19px/1 var(--disp);letter-spacing:.01em;background:linear-gradient(180deg,#FFFFFF 0%,#E6F8FF 55%,#A9E4FF 100%);
+  box-shadow:0 0 0 3px rgba(255,255,255,.35),0 10px 22px rgba(2,8,70,.55),inset 0 -3px 0 rgba(21,96,255,.25)}
+#fyt-bogo35-bar .fyt-bogo35-cta::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:34%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(21,96,255,.0) 20%,rgba(79,216,255,.55) 50%,rgba(21,96,255,.0) 80%,transparent);transform:translate3d(-200%,0,0) skewX(-20deg);animation:fyt-bogo35-ctashine 2.6s ease-in-out .8s infinite}
+#fyt-bogo35-bar .fyt-bogo35-halo{position:absolute;inset:-6px;border-radius:999px;border:3px solid rgba(255,255,255,.9);opacity:0;pointer-events:none;animation:fyt-bogo35-halo 2.6s ease-out infinite}
+#fyt-bogo35-bar .fyt-bogo35-ctat{position:relative;z-index:1}
+#fyt-bogo35-bar .fyt-bogo35-ar{position:relative;z-index:1;width:20px;height:20px;flex:none;animation:fyt-bogo35-nudge 1.3s ease-in-out infinite}
+
+/* ================= states ================= */
+#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-code,#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-seal,#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-livechip,
+#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-clock,#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-ends,#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-eb{display:none}
+#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-cta{background:linear-gradient(180deg,#2B3A9E,#14205F);color:#fff;box-shadow:inset 0 0 0 2px rgba(191,241,255,.5),0 6px 14px rgba(2,8,70,.5)}
+#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-cta::after,#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-halo,#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-ar{display:none}
+#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-ctaw{animation:none}
+#fyt-bogo35-bar .fyt-bogo35-endedchip{display:none;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:rgba(3,10,70,.5);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5);font:900 15px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:#fff;white-space:nowrap}
+#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-endedchip{display:inline-flex}
+
+/* ================= mobile (<=767): ONE slim line with vertical rotator ================= */
+#fyt-bogo35-bar .fyt-bogo35-mcards{display:none}
+#fyt-bogo35-bar .fyt-bogo35-mtrio{display:none;position:relative;flex:none;width:56px;height:32px}
+#fyt-bogo35-bar .fyt-bogo35-mi{position:absolute;top:4px;width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font:900 11px/1 var(--disp);letter-spacing:0;box-shadow:0 2px 6px rgba(2,8,70,.45)}
+#fyt-bogo35-bar .fyt-bogo35-mi1{left:0;z-index:3;color:var(--cobalt);background:linear-gradient(160deg,#fff 0%,#DDF6FF 60%,#9EDFFF 100%);box-shadow:0 0 0 1px rgba(255,255,255,.95),0 2px 6px rgba(2,8,70,.45)}
+#fyt-bogo35-bar .fyt-bogo35-mi2{left:16px;top:2px;z-index:2;color:#fff;background:linear-gradient(160deg,#4FD8FF 0%,#1F6BFF 60%,#0A2BD6 100%);transform:rotate(-8deg);box-shadow:0 0 0 1px rgba(255,255,255,.85),0 2px 6px rgba(2,8,70,.45)}
+#fyt-bogo35-bar .fyt-bogo35-mi3{left:32px;top:1px;z-index:1;color:#fff;background:linear-gradient(160deg,#4FD8FF 0%,#1F6BFF 60%,#0A2BD6 100%);transform:rotate(-14deg);box-shadow:0 0 0 1px rgba(255,255,255,.85),0 2px 6px rgba(2,8,70,.45)}
+#fyt-bogo35-bar .fyt-bogo35-rot{position:relative;flex:1;min-width:0;height:38px;overflow:hidden}
+#fyt-bogo35-bar .fyt-bogo35-s{position:absolute;left:0;right:0;top:0;height:38px;display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;transform:translate3d(0,100%,0);opacity:0}
+#fyt-bogo35-bar .fyt-bogo35-s.fyt-bogo35-on{transform:translate3d(0,0,0);opacity:1}
+#fyt-bogo35-bar .fyt-bogo35-s.fyt-bogo35-out{transform:translate3d(0,-100%,0);opacity:0}
+#fyt-bogo35-bar .fyt-bogo35-s.fyt-bogo35-wait{transform:translate3d(0,100%,0);opacity:0}
+#fyt-bogo35-bar .fyt-bogo35-s.fyt-bogo35-anim{transition:transform .46s cubic-bezier(.2,1.1,.3,1),opacity .36s ease}
+#fyt-bogo35-bar .fyt-bogo35-rh{font:900 20px/1 var(--disp);letter-spacing:.02em;text-transform:uppercase;color:#fff;white-space:nowrap;text-shadow:0 2px 0 rgba(3,10,90,.55),0 0 12px rgba(191,241,255,.45)}
+#fyt-bogo35-bar .fyt-bogo35-rh em{font-style:normal;color:#BFF1FF}
+#fyt-bogo35-bar .fyt-bogo35-ro{font:900 22px/1 var(--disp);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;color:#FFE24A;background:linear-gradient(180deg,#FFF6A8,#FFE24A 35%,#FF9F1C 80%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(3,10,90,.55)) drop-shadow(0 0 8px rgba(255,159,28,.7))}
+#fyt-bogo35-bar .fyt-bogo35-ro small{font-size:15px;letter-spacing:.12em}
+#fyt-bogo35-bar .fyt-bogo35-mc{position:relative;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 10px 0 11px;border-radius:9px;min-width:0;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.08));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)}
+#fyt-bogo35-bar .fyt-bogo35-mc::before{content:"";position:absolute;inset:3px;border-radius:6px;border:1px dashed rgba(255,255,255,.5);pointer-events:none}
+#fyt-bogo35-bar .fyt-bogo35-mc::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:30%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:translate3d(-220%,0,0) skewX(-20deg);animation:fyt-bogo35-codeshine 2.6s ease-in-out .4s infinite}
+#fyt-bogo35-bar .fyt-bogo35-mc .fyt-bogo35-cl{font-size:8px}
+#fyt-bogo35-bar .fyt-bogo35-mc .fyt-bogo35-cv{font-size:16px;letter-spacing:.06em}
+#fyt-bogo35-bar .fyt-bogo35-mc .fyt-bogo35-ci{width:13px;height:13px}
+#fyt-bogo35-bar .fyt-bogo35-hint{font:700 9px/1 var(--sans);letter-spacing:.02em;text-transform:none;color:var(--ice);white-space:nowrap;position:relative;z-index:2}
+#fyt-bogo35-bar .fyt-bogo35-mc .fyt-bogo35-ok{font-size:14px}
+#fyt-bogo35-bar .fyt-bogo35-mc.fyt-bogo35-copied::before{border-color:rgba(10,43,214,.4)}
+#fyt-bogo35-bar .fyt-bogo35-mc.fyt-bogo35-copied{background:linear-gradient(180deg,#fff,#CDF3FF);box-shadow:inset 0 0 0 2px #fff,0 0 18px rgba(255,255,255,.7)}
+#fyt-bogo35-bar .fyt-bogo35-mclock{display:flex;align-items:center;gap:6px}
+#fyt-bogo35-bar .fyt-bogo35-mclock .fyt-bogo35-ends{font-size:8px;letter-spacing:.1em;line-height:1.1}
+#fyt-bogo35-bar .fyt-bogo35-mclock .fyt-bogo35-clock{gap:3px}
+#fyt-bogo35-bar .fyt-bogo35-mclock .fyt-bogo35-dg{width:34px;height:30px;padding:4px 3px;border-radius:7px;gap:0}
+#fyt-bogo35-bar .fyt-bogo35-mclock .fyt-bogo35-dg::before{border-radius:7px 7px 0 0}
+#fyt-bogo35-bar .fyt-bogo35-mclock .fyt-bogo35-dg b{font-size:16px}
+#fyt-bogo35-bar .fyt-bogo35-mclock .fyt-bogo35-dg i{display:none}
+#fyt-bogo35-bar .fyt-bogo35-mclock .fyt-bogo35-dg.fyt-bogo35-wide{width:42px}
+#fyt-bogo35-bar .fyt-bogo35-mclock .fyt-bogo35-dg.fyt-bogo35-wide b{font-size:14px}
+#fyt-bogo35-bar .fyt-bogo35-mclock .fyt-bogo35-col{font-size:15px}
+#fyt-bogo35-bar .fyt-bogo35-mlive{display:none;align-items:center;gap:8px;font:900 17px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:#fff}
+#fyt-bogo35-bar .fyt-bogo35-mlive u{display:block;width:10px;height:10px;border-radius:50%;background:var(--sun1);box-shadow:0 0 10px 2px var(--sun1);text-decoration:none;animation:fyt-bogo35-dot 1.2s ease-in-out infinite}
+#fyt-bogo35-bar.fyt-bogo35-nodate .fyt-bogo35-mclock{display:none}
+#fyt-bogo35-bar.fyt-bogo35-nodate .fyt-bogo35-mlive{display:inline-flex}
+#fyt-bogo35-bar .fyt-bogo35-mend{display:none;font:900 17px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:#fff;white-space:nowrap}
+#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-rot .fyt-bogo35-s{display:none}
+#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-mtrio{display:none}
+#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-ctam-w::before{display:none}
+#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-cta-m{padding:0 12px;font-size:12px}
+#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-mend{font-size:15px}
+#fyt-bogo35-bar.fyt-bogo35-ended .fyt-bogo35-mend{display:flex;align-items:center;flex:1;justify-content:center;height:38px}
+#fyt-bogo35-bar .fyt-bogo35-static{display:none;align-items:center;gap:7px;flex:1;min-width:0;height:38px;overflow:hidden;white-space:nowrap}
+#fyt-bogo35-bar .fyt-bogo35-static .fyt-bogo35-rh{font-size:15px}
+#fyt-bogo35-bar .fyt-bogo35-chip35{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;background:var(--sunbg);color:var(--deep);font:900 13px/1 var(--disp);letter-spacing:.02em;white-space:nowrap;box-shadow:0 0 12px rgba(255,159,28,.7)}
+#fyt-bogo35-bar .fyt-bogo35-static .fyt-bogo35-mc{height:26px;padding:0 8px}
+#fyt-bogo35-bar .fyt-bogo35-static .fyt-bogo35-mc .fyt-bogo35-cv{font-size:13px}
+#fyt-bogo35-bar .fyt-bogo35-static .fyt-bogo35-cl,#fyt-bogo35-bar .fyt-bogo35-static .fyt-bogo35-ci,#fyt-bogo35-bar .fyt-bogo35-static .fyt-bogo35-hint{display:none}
+#fyt-bogo35-bar.fyt-bogo35-reduce .fyt-bogo35-rot,#fyt-bogo35-bar.fyt-bogo35-reduce .fyt-bogo35-mtrio,#fyt-bogo35-bar.fyt-bogo35-reduce .fyt-bogo35-mcards{display:none}
+#fyt-bogo35-bar.fyt-bogo35-reduce .fyt-bogo35-mob .fyt-bogo35-static{display:flex}
+#fyt-bogo35-bar.fyt-bogo35-ended.fyt-bogo35-reduce .fyt-bogo35-mob .fyt-bogo35-static{display:none}
+#fyt-bogo35-bar .fyt-bogo35-ctam-w{position:relative;flex:none;animation:fyt-bogo35-beat 2.6s ease-in-out infinite}
+#fyt-bogo35-bar .fyt-bogo35-cta-m{height:32px;padding:0 12px;font-size:12.5px;gap:0;box-shadow:0 0 0 2px rgba(255,255,255,.4),0 5px 12px rgba(2,8,70,.5),inset 0 -2px 0 rgba(21,96,255,.25)}
+#fyt-bogo35-bar .fyt-bogo35-cta-m .fyt-bogo35-ar{display:none}
+#fyt-bogo35-bar .fyt-bogo35-ctam-w{margin-left:2px}
+#fyt-bogo35-bar .fyt-bogo35-ctam-w::before{content:"";position:absolute;left:-7px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.55),transparent)}
+#fyt-bogo35-bar .fyt-bogo35-ctabrief{display:none}
+#fyt-bogo35-bar .fyt-bogo35-ctam-w .fyt-bogo35-halo{inset:-4px;border-width:2px}
+
+/* ================= breakpoints ================= */
+@media (max-width:1279px){
+  #fyt-bogo35-bar .fyt-bogo35-in{height:84px;padding:0 16px}
+  #fyt-bogo35-bar .fyt-bogo35-desk{gap:14px}
+  #fyt-bogo35-bar .fyt-bogo35-desk .fyt-bogo35-cards{width:148px;transform:scale(.76);transform-origin:50% 50%;margin:0 -18px}
+  #fyt-bogo35-bar .fyt-bogo35-hero{font-size:29px}
+  #fyt-bogo35-bar .fyt-bogo35-seal{width:78px;height:78px}
+  #fyt-bogo35-bar .fyt-bogo35-disc{width:60px;height:60px}
+  #fyt-bogo35-bar .fyt-bogo35-disc b{font-size:24px}
+  #fyt-bogo35-bar .fyt-bogo35-code{height:52px;padding:0 13px 0 15px}
+  #fyt-bogo35-bar .fyt-bogo35-cv{font-size:21px}
+  #fyt-bogo35-bar .fyt-bogo35-dg{width:54px;height:58px;padding:5px 4px 4px}
+  #fyt-bogo35-bar .fyt-bogo35-dg b{font-size:24px}
+  #fyt-bogo35-bar .fyt-bogo35-dg.fyt-bogo35-wide{width:64px}
+  #fyt-bogo35-bar .fyt-bogo35-dg.fyt-bogo35-wide b{font-size:20px}
+  #fyt-bogo35-bar .fyt-bogo35-cta{height:54px;padding:0 22px;font-size:17px}
+}
+@media (max-width:1139px){
+  #fyt-bogo35-bar .fyt-bogo35-desk .fyt-bogo35-cards{display:none}
+  #fyt-bogo35-bar .fyt-bogo35-in{height:80px}
+}
+@media (max-width:999px){
+  #fyt-bogo35-bar .fyt-bogo35-in{height:76px;padding:0 12px}
+  #fyt-bogo35-bar .fyt-bogo35-desk{gap:11px}
+  #fyt-bogo35-bar .fyt-bogo35-eb{display:none}
+  #fyt-bogo35-bar .fyt-bogo35-hero{font-size:24px}
+  #fyt-bogo35-bar .fyt-bogo35-seal{width:68px;height:68px}
+  #fyt-bogo35-bar .fyt-bogo35-disc{width:52px;height:52px}
+  #fyt-bogo35-bar .fyt-bogo35-disc b{font-size:20px}
+  #fyt-bogo35-bar .fyt-bogo35-disc s{font-size:10px}
+  #fyt-bogo35-bar .fyt-bogo35-cl,#fyt-bogo35-bar .fyt-bogo35-ci{display:none}
+  #fyt-bogo35-bar .fyt-bogo35-code{height:46px;padding:0 14px}
+  #fyt-bogo35-bar .fyt-bogo35-cv{font-size:18px}
+  #fyt-bogo35-bar .fyt-bogo35-desk .fyt-bogo35-ends{display:none}
+  #fyt-bogo35-bar .fyt-bogo35-time{height:56px}
+  #fyt-bogo35-bar .fyt-bogo35-dg{width:48px;height:54px;padding:5px 4px 4px;border-radius:9px;gap:2px}
+  #fyt-bogo35-bar .fyt-bogo35-dg b{font-size:22px}
+  #fyt-bogo35-bar .fyt-bogo35-dg i{font-size:7px}
+  #fyt-bogo35-bar .fyt-bogo35-dg.fyt-bogo35-wide{width:58px}
+  #fyt-bogo35-bar .fyt-bogo35-dg.fyt-bogo35-wide b{font-size:18px}
+  #fyt-bogo35-bar .fyt-bogo35-col{font-size:18px}
+  #fyt-bogo35-bar .fyt-bogo35-cta{height:48px;padding:0 18px;font-size:15px;gap:7px}
+}
+@media (max-width:859px){
+  #fyt-bogo35-bar .fyt-bogo35-in{padding:0 8px}
+  #fyt-bogo35-bar .fyt-bogo35-desk{gap:8px}
+  #fyt-bogo35-bar .fyt-bogo35-hero{font-size:20px}
+  #fyt-bogo35-bar .fyt-bogo35-seal{width:62px;height:62px}
+  #fyt-bogo35-bar .fyt-bogo35-disc{width:48px;height:48px}
+  #fyt-bogo35-bar .fyt-bogo35-disc b{font-size:18px}
+  #fyt-bogo35-bar .fyt-bogo35-code{padding:0 10px}
+  #fyt-bogo35-bar .fyt-bogo35-cv{font-size:16px}
+  #fyt-bogo35-bar .fyt-bogo35-dg{width:44px;height:52px;padding:5px 3px 4px;gap:2px}
+  #fyt-bogo35-bar .fyt-bogo35-dg b{font-size:20px}
+  #fyt-bogo35-bar .fyt-bogo35-dg i{font-size:7px;letter-spacing:.08em}
+  #fyt-bogo35-bar .fyt-bogo35-dg.fyt-bogo35-wide{width:54px}
+  #fyt-bogo35-bar .fyt-bogo35-dg.fyt-bogo35-wide b{font-size:16px}
+  #fyt-bogo35-bar .fyt-bogo35-cta{padding:0 14px;font-size:14px}
+  #fyt-bogo35-bar .fyt-bogo35-ar{display:none}
+}
+@media (max-width:767px){
+  #fyt-bogo35-bar .fyt-bogo35-in{height:52px;padding:0 8px 0 10px}
+  #fyt-bogo35-bar .fyt-bogo35-desk{display:none}
+  #fyt-bogo35-bar .fyt-bogo35-mob{display:flex;gap:8px}
+  #fyt-bogo35-bar .fyt-bogo35-mtrio{display:block}
+  #fyt-bogo35-bar .fyt-bogo35-beam:nth-of-type(3){display:none}
+  #fyt-bogo35-bar .fyt-bogo35-botline{height:3px}
+  #fyt-bogo35-bar .fyt-bogo35-topline{height:2px}
+}
+@media (max-width:389px){
+  #fyt-bogo35-bar .fyt-bogo35-in{padding:0 7px 0 8px}
+  #fyt-bogo35-bar .fyt-bogo35-mob{gap:6px}
+  #fyt-bogo35-bar .fyt-bogo35-mtrio{width:50px}
+  #fyt-bogo35-bar .fyt-bogo35-mi{width:22px;height:22px;font-size:10px}
+  #fyt-bogo35-bar .fyt-bogo35-mi2{left:14px}
+  #fyt-bogo35-bar .fyt-bogo35-mi3{left:28px}
+  #fyt-bogo35-bar .fyt-bogo35-cta-m{padding:0 10px;font-size:12px}
+  #fyt-bogo35-bar .fyt-bogo35-rh{font-size:18px}
+  #fyt-bogo35-bar .fyt-bogo35-ro{font-size:20px}
+  #fyt-bogo35-bar .fyt-bogo35-mc .fyt-bogo35-cl{display:none}
+  #fyt-bogo35-bar .fyt-bogo35-mc{padding:0 8px}
+  #fyt-bogo35-bar .fyt-bogo35-mc .fyt-bogo35-cv{font-size:14px}
+  #fyt-bogo35-bar .fyt-bogo35-hint{font-size:8px}
+  #fyt-bogo35-bar .fyt-bogo35-mclock .fyt-bogo35-ends{display:none}
+  #fyt-bogo35-bar .fyt-bogo35-mclock .fyt-bogo35-dg{width:32px;height:28px}
+  #fyt-bogo35-bar .fyt-bogo35-mclock .fyt-bogo35-dg b{font-size:15px}
+  #fyt-bogo35-bar .fyt-bogo35-mclock .fyt-bogo35-dg.fyt-bogo35-wide{width:40px}
+}
+@media (max-width:360px){
+  #fyt-bogo35-bar .fyt-bogo35-mtrio{display:none}
+  #fyt-bogo35-bar .fyt-bogo35-hint{display:none}
+  #fyt-bogo35-bar .fyt-bogo35-ctafull{display:none}
+  #fyt-bogo35-bar .fyt-bogo35-ctabrief{display:inline}
+  #fyt-bogo35-bar .fyt-bogo35-cta-m{padding:0 12px;font-size:13px}
+}
+
+@media (max-width:430px){
+  #fyt-bogo35-bar .fyt-bogo35-static{gap:5px}
+  #fyt-bogo35-bar .fyt-bogo35-static .fyt-bogo35-rh{font-size:13px;letter-spacing:0}
+  #fyt-bogo35-bar .fyt-bogo35-chip35{height:21px;padding:0 5px;font-size:10px;border-radius:6px}
+  #fyt-bogo35-bar .fyt-bogo35-static .fyt-bogo35-mc{padding:0 6px;height:23px}
+  #fyt-bogo35-bar .fyt-bogo35-static .fyt-bogo35-mc::before{display:none}
+  #fyt-bogo35-bar .fyt-bogo35-static .fyt-bogo35-mc .fyt-bogo35-cv{font-size:11px;letter-spacing:.03em}
+}
+@media (max-width:339px){
+  #fyt-bogo35-bar .fyt-bogo35-static .fyt-bogo35-mc{display:none}
+}
+
+/* ================= motion (transform + opacity only) ================= */
+@keyframes fyt-bogo35-beam{0%{transform:translate3d(-160%,0,0) skewX(-24deg);opacity:0}10%{opacity:.95}60%{opacity:.5}100%{transform:translate3d(980%,0,0) skewX(-24deg);opacity:0}}
+@keyframes fyt-bogo35-twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes fyt-bogo35-run{0%{transform:translate3d(-100%,0,0)}70%,100%{transform:translate3d(100%,0,0)}}
+@keyframes fyt-bogo35-cardbob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
+@keyframes fyt-bogo35-pop2{0%,6%{transform:translate3d(-48px,4px,0) scale(.35) rotate(0deg);opacity:0}20%{transform:translate3d(2px,-9px,0) scale(1.18) rotate(-4deg);opacity:1}28%,88%{transform:translate3d(0,-5px,0) scale(1) rotate(-4deg);opacity:1}96%,100%{transform:translate3d(0,-5px,0) scale(1) rotate(-4deg);opacity:0}}
+@keyframes fyt-bogo35-pop3{0%,12%{transform:translate3d(-92px,4px,0) scale(.35) rotate(0deg);opacity:0}28%{transform:translate3d(2px,-15px,0) scale(1.18) rotate(-8deg);opacity:1}36%,88%{transform:translate3d(0,-10px,0) scale(1) rotate(-8deg);opacity:1}96%,100%{transform:translate3d(0,-10px,0) scale(1) rotate(-8deg);opacity:0}}
+@keyframes fyt-bogo35-cardshine{0%,32%{opacity:0;transform:translate3d(-120%,0,0) skewX(-20deg)}40%{opacity:1}56%,100%{opacity:0;transform:translate3d(320%,0,0) skewX(-20deg)}}
+@keyframes fyt-bogo35-ring{0%,6%{opacity:0;transform:scale(.4)}12%{opacity:.9}34%,100%{opacity:0;transform:scale(2.1)}}
+@keyframes fyt-bogo35-beat{0%,100%{transform:scale(1)}8%{transform:scale(1.07)}16%{transform:scale(1)}24%{transform:scale(1.045)}34%{transform:scale(1)}}
+@keyframes fyt-bogo35-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes fyt-bogo35-glow{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes fyt-bogo35-sealshine{0%,40%{transform:translate3d(-200%,0,0) skewX(-20deg)}70%,100%{transform:translate3d(420%,0,0) skewX(-20deg)}}
+@keyframes fyt-bogo35-codeshine{0%,45%{transform:translate3d(-220%,0,0) skewX(-20deg)}80%,100%{transform:translate3d(520%,0,0) skewX(-20deg)}}
+@keyframes fyt-bogo35-ctashine{0%,35%{transform:translate3d(-200%,0,0) skewX(-20deg)}70%,100%{transform:translate3d(460%,0,0) skewX(-20deg)}}
+@keyframes fyt-bogo35-halo{0%{transform:scale(.94);opacity:.8}70%,100%{transform:scale(1.22,1.5);opacity:0}}
+@keyframes fyt-bogo35-nudge{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(4px,0,0)}}
+@keyframes fyt-bogo35-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.7)}}
+@keyframes fyt-bogo35-blink{0%,49%{opacity:1}50%,100%{opacity:.3}}
+@keyframes fyt-bogo35-tick{0%{transform:translate3d(0,18%,0);opacity:.4}100%{transform:translate3d(0,0,0);opacity:1}}
+#fyt-bogo35-bar.fyt-bogo35-paused *,#fyt-bogo35-bar.fyt-bogo35-paused *::before,#fyt-bogo35-bar.fyt-bogo35-paused *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+  #fyt-bogo35-bar,#fyt-bogo35-bar *,#fyt-bogo35-bar *::before,#fyt-bogo35-bar *::after{animation:none!important;transition:none!important}
+  #fyt-bogo35-bar .fyt-bogo35-beam,#fyt-bogo35-bar .fyt-bogo35-sweep,#fyt-bogo35-bar .fyt-bogo35-ring,#fyt-bogo35-bar .fyt-bogo35-sparks i,#fyt-bogo35-bar .fyt-bogo35-botline i{opacity:0}
+  #fyt-bogo35-bar .fyt-bogo35-botline i{transform:none;opacity:1}
+}
+#fyt-bogo35-bar .fyt-bogo35-cd3,#fyt-bogo35-bar .fyt-bogo35-mi3{display:none!important}
+</style>
+<div id="fyt-bogo35-bar" class="fyt-bogo35-nodate" role="region" aria-label="Buy 1, Get 2, plus 35 percent off. Code BOGO35.">
+  <div class="fyt-bogo35-bg" aria-hidden="true"></div>
+  <div class="fyt-bogo35-grid" aria-hidden="true"></div>
+  <div class="fyt-bogo35-vig" aria-hidden="true"></div>
+  <div class="fyt-bogo35-beam" aria-hidden="true"></div><div class="fyt-bogo35-beam" aria-hidden="true"></div><div class="fyt-bogo35-beam" aria-hidden="true"></div>
+  <div class="fyt-bogo35-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="fyt-bogo35-topline" aria-hidden="true"></div>
+  <div class="fyt-bogo35-sweep" aria-hidden="true"></div>
+  <div class="fyt-bogo35-botline" aria-hidden="true"><i></i></div>
+  <div class="fyt-bogo35-in">
+    <div class="fyt-bogo35-desk">
+      <div class="fyt-bogo35-cards" aria-hidden="true">
+        <span class="fyt-bogo35-ring"></span>
+        <span class="fyt-bogo35-cd fyt-bogo35-cd3"><b>+1</b></span>
+        <span class="fyt-bogo35-cd fyt-bogo35-cd2"><b>+1</b></span>
+        <span class="fyt-bogo35-cd fyt-bogo35-cd1"><b>1</b></span>
+      </div>
+      <div class="fyt-bogo35-head">
+        <span class="fyt-bogo35-eb" id="fyt-bogo35-eb"><u></u><span id="fyt-bogo35-ebt">New offer</span></span>
+        <span class="fyt-bogo35-hero" id="fyt-bogo35-hero">Buy 1, <em>Get 2</em></span>
+      </div>
+      <div class="fyt-bogo35-seal" id="fyt-bogo35-seal">
+        <span class="fyt-bogo35-glow"></span><span class="fyt-bogo35-burst"></span>
+        <span class="fyt-bogo35-disc"><b id="fyt-bogo35-sn">35%</b><s id="fyt-bogo35-so">OFF</s></span>
+      </div>
+      <button type="button" class="fyt-bogo35-code" id="fyt-bogo35-code" aria-label="Copy coupon code BOGO35">
+        <span class="fyt-bogo35-cl" id="fyt-bogo35-cl">Code</span>
+        <span class="fyt-bogo35-cv" id="fyt-bogo35-cv">BOGO35</span>
+        <svg class="fyt-bogo35-ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+        <span class="fyt-bogo35-ok" id="fyt-bogo35-ok">Copied</span>
+      </button>
+      <div class="fyt-bogo35-time" id="fyt-bogo35-time">
+        <span class="fyt-bogo35-ends" id="fyt-bogo35-ends">Ends<br>in</span>
+        <div class="fyt-bogo35-clock" id="fyt-bogo35-clock" aria-hidden="true">
+          <div class="fyt-bogo35-unit"><span class="fyt-bogo35-dg" data-u="h"><b>00</b><i>HRS</i></span></div>
+          <span class="fyt-bogo35-col">:</span>
+          <div class="fyt-bogo35-unit"><span class="fyt-bogo35-dg" data-u="m"><b>00</b><i>MIN</i></span></div>
+          <span class="fyt-bogo35-col">:</span>
+          <div class="fyt-bogo35-unit"><span class="fyt-bogo35-dg" data-u="s"><b>00</b><i>SEC</i></span></div>
+        </div>
+        <span class="fyt-bogo35-livechip" id="fyt-bogo35-livechip"><u></u><span id="fyt-bogo35-livet">Offer live</span></span>
+        <span class="fyt-bogo35-endedchip" id="fyt-bogo35-endedchip">Offer ended</span>
+      </div>
+      <span class="fyt-bogo35-ctaw"><a class="fyt-bogo35-cta" id="fyt-bogo35-cta" href="https://fundingyourtrades.com/#challenge"><span class="fyt-bogo35-ctat" id="fyt-bogo35-ctat">Claim 35% Off</span><svg class="fyt-bogo35-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><span class="fyt-bogo35-halo" aria-hidden="true"></span></span>
+    </div>
+    <div class="fyt-bogo35-mob">
+      <div class="fyt-bogo35-mtrio" aria-hidden="true">
+        <span class="fyt-bogo35-mi fyt-bogo35-mi1">1</span>
+        <span class="fyt-bogo35-mi fyt-bogo35-mi2">+1</span>
+        <span class="fyt-bogo35-mi fyt-bogo35-mi3">+1</span>
+      </div>
+      <div class="fyt-bogo35-rot" id="fyt-bogo35-rot" aria-hidden="true"></div>
+      <div class="fyt-bogo35-static" id="fyt-bogo35-static"></div>
+      <span class="fyt-bogo35-mend" id="fyt-bogo35-mend">Offer ended</span>
+      <span class="fyt-bogo35-ctam-w"><a class="fyt-bogo35-cta fyt-bogo35-cta-m" id="fyt-bogo35-ctam" href="https://fundingyourtrades.com/#challenge"><span class="fyt-bogo35-ctat" id="fyt-bogo35-ctatm"><span class="fyt-bogo35-ctafull">Claim Offer</span><span class="fyt-bogo35-ctabrief">Claim</span></span><svg class="fyt-bogo35-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><span class="fyt-bogo35-halo" aria-hidden="true"></span></span>
+    </div>
+  </div>
+  <div class="fyt-bogo35-sr" id="fyt-bogo35-sr" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  if (window.__FYT_BOGO35__) return; window.__FYT_BOGO35__ = true;
+
+  /* ============================ CONFIG: edit here ============================ */
+  var CONFIG = {
+    /* [PLACEHOLDER] Real end date is not set. Use ISO WITH an offset, e.g. '2026-12-15T13:00:00+05:30'.
+       Leave as '' (or 'SET-END-DATE') to show the Offer live state instead of a countdown. */
+    endDate:    '', // [PLACEHOLDER]
+    couponCode: 'BOGO35',
+    ctaUrl:     'https://fundingyourtrades.com/#challenge',
+    soonHours:  6,         // last N hours: digits turn sun-yellow
+    finalMins:  60,        // last N minutes: tiles turn hot red
+    rotateMs:   3000,      // phones: ms per rotating message
+    stickyMode: 'fixed',   // 'fixed' | 'sticky' | 'none'
+    whenEnded:  'message', // 'message' | 'hide'
+    ctaNewTab:  false,
+    copy: {
+      eyebrow:     'New offer',
+      heroA:       'Buy 1, ',
+      heroB:       'Get 2',
+      offNum:      '35%',
+      offWord:     'OFF',
+      codeLabel:   'Code',
+      copied:      'Copied',
+      copyHint:    '(tap to copy)',
+      endsIn:      'Ends<br>in',
+      endsInShort: 'Ends in',
+      offerLive:   'Offer live',
+      offerEnded:  'Offer ended',
+      cta:         'Claim 35% Off',
+      ctaShort:    'Claim Offer',
+      ctaMini:     'Claim',
+      ctaEnded:    'View Challenges',
+      srLine:      'Buy 1, Get 2, plus 35 percent off with code BOGO35.'
+    }
+  };
+  /* Optional override without editing this file: set window.FYT_BOGO35_CONFIG = {...} before this snippet. */
+  var ov = window.FYT_BOGO35_CONFIG || {};
+  for (var k in ov){ if (k==='copy'){ for (var c in ov.copy) CONFIG.copy[c]=ov.copy[c]; } else CONFIG[k]=ov[k]; }
+
+  var T = CONFIG.copy, bar = document.getElementById('fyt-bogo35-bar');
+  if (!bar) return;
+  var root = document.documentElement, body = document.body;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (reduce) bar.classList.add('fyt-bogo35-reduce');
+
+  function $(id){ return document.getElementById('fyt-bogo35-'+id); }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(ch){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]); }); }
+  function pad2(n){ n=Math.max(0,n|0); if(n>99)n=99; return (n<10?'0':'')+n; }
+  function padH(n){ n=Math.max(0,n|0); if(n>999)n=999; return n>=100?String(n):((n<10?'0':'')+n); }
+  function parseEnd(s){
+    if (!s || typeof s!=='string') return NaN;
+    var t=s.trim();
+    if (!t || /PLACEHOLDER|SET-END-DATE|^TBD$|^TODO$/i.test(t)) return NaN;
+    var ms=Date.parse(t);
+    return isFinite(ms)?ms:NaN;
+  }
+  var ICON='<svg class="fyt-bogo35-ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>';
+
+  if (CONFIG.stickyMode!=='none' && body && bar!==body.firstChild) body.insertBefore(bar, body.firstChild);
+  if (CONFIG.stickyMode==='fixed') bar.classList.add('fyt-bogo35-fixed');
+  else if (CONFIG.stickyMode==='sticky') bar.classList.add('fyt-bogo35-sticky');
+
+  $('ebt').textContent=T.eyebrow;
+  $('hero').innerHTML=esc(T.heroA)+'<em>'+esc(T.heroB)+'</em>';
+  $('sn').textContent=T.offNum; $('so').textContent=T.offWord;
+  $('cl').textContent=T.codeLabel; $('cv').textContent=CONFIG.couponCode; $('ok').textContent=T.copied;
+  $('ends').innerHTML=T.endsIn;
+  $('livet').textContent=T.offerLive; $('endedchip').textContent=T.offerEnded; $('mend').textContent=T.offerEnded;
+  $('ctat').textContent=T.cta;
+  var cfull=document.querySelector('#fyt-bogo35-ctatm .fyt-bogo35-ctafull');
+  var cbrief=document.querySelector('#fyt-bogo35-ctatm .fyt-bogo35-ctabrief');
+  if(cfull) cfull.textContent=T.ctaShort; else $('ctatm').textContent=T.ctaShort;
+  if(cbrief) cbrief.textContent=T.ctaMini;
+  var cta=$('cta'), ctam=$('ctam');
+  cta.href=CONFIG.ctaUrl; ctam.href=CONFIG.ctaUrl;
+  if (CONFIG.ctaNewTab){ cta.target='_blank'; cta.rel='noopener'; ctam.target='_blank'; ctam.rel='noopener'; }
+  $('code').setAttribute('aria-label','Copy coupon code '+CONFIG.couponCode);
+  bar.setAttribute('aria-label', T.srLine);
+
+  /* ---- phones: vertical rotator + reduced-motion static line ---- */
+  var rot=$('rot'), staticEl=$('static');
+  var mclockHtml='<div class="fyt-bogo35-mclock" id="fyt-bogo35-mclock">'+
+    '<span class="fyt-bogo35-ends">'+esc(T.endsInShort)+'</span>'+
+    '<div class="fyt-bogo35-clock">'+
+      '<span class="fyt-bogo35-dg" data-u="h"><b>00</b></span><span class="fyt-bogo35-col">:</span>'+
+      '<span class="fyt-bogo35-dg" data-u="m"><b>00</b></span><span class="fyt-bogo35-col">:</span>'+
+      '<span class="fyt-bogo35-dg" data-u="s"><b>00</b></span>'+
+    '</div></div>'+
+    '<span class="fyt-bogo35-mlive" id="fyt-bogo35-mlive"><u></u><span>'+esc(T.offerLive)+'</span></span>';
+  var codeBtn=function(id){ return '<button type="button" class="fyt-bogo35-mc" id="'+id+'" aria-label="Copy coupon code '+esc(CONFIG.couponCode)+'"><span class="fyt-bogo35-cl">'+esc(T.codeLabel)+'</span><span class="fyt-bogo35-cv">'+esc(CONFIG.couponCode)+'</span>'+ICON+'<span class="fyt-bogo35-hint">'+esc(T.copyHint)+'</span><span class="fyt-bogo35-ok">'+esc(T.copied)+'</span></button>'; };
+  rot.innerHTML=
+    '<div class="fyt-bogo35-s" data-k="hero"><span class="fyt-bogo35-rh">'+esc(T.heroA)+'<em>'+esc(T.heroB)+'</em></span></div>'+
+    '<div class="fyt-bogo35-s" data-k="off"><span class="fyt-bogo35-ro">'+esc(T.offNum)+' <small>'+esc(T.offWord)+'</small></span></div>'+
+    '<div class="fyt-bogo35-s" data-k="code">'+codeBtn('fyt-bogo35-mcode')+'</div>'+
+    '<div class="fyt-bogo35-s" data-k="time">'+mclockHtml+'</div>';
+  staticEl.innerHTML=
+    '<span class="fyt-bogo35-rh">'+esc(T.heroA)+'<em>'+esc(T.heroB)+'</em></span>'+
+    '<span class="fyt-bogo35-chip35">'+esc(T.offNum)+' '+esc(T.offWord)+'</span>'+
+    codeBtn('fyt-bogo35-scode');
+
+  var slots=[].slice.call(rot.querySelectorAll('.fyt-bogo35-s'));
+  var rotIdx=0, rotTimer=0, rotHold=false, copyHold=false;
+  function setSlot(el, on){
+    el.classList.remove('fyt-bogo35-on','fyt-bogo35-out','fyt-bogo35-wait','fyt-bogo35-anim');
+    el.classList.add(on?'fyt-bogo35-on':'fyt-bogo35-wait');
+  }
+  function jumpTo(i){ for (var n=0;n<slots.length;n++) setSlot(slots[n], n===i); rotIdx=i; }
+  jumpTo(0);
+  function canRotate(){ return !reduce && !bar.classList.contains('fyt-bogo35-ended') && !rotHold && !copyHold && !document.hidden; }
+  function rotate(){
+    if (!canRotate()) return;
+    var next=(rotIdx+1)%slots.length, outEl=slots[rotIdx], inEl=slots[next];
+    inEl.classList.remove('fyt-bogo35-on','fyt-bogo35-out','fyt-bogo35-anim');
+    inEl.classList.add('fyt-bogo35-wait');
+    void inEl.offsetWidth;
+    outEl.classList.add('fyt-bogo35-anim'); inEl.classList.add('fyt-bogo35-anim');
+    outEl.classList.remove('fyt-bogo35-on'); outEl.classList.add('fyt-bogo35-out');
+    inEl.classList.remove('fyt-bogo35-wait'); inEl.classList.add('fyt-bogo35-on');
+    rotIdx=next;
+  }
+  function stopRot(){ if (rotTimer){ clearInterval(rotTimer); rotTimer=0; } }
+  function startRot(){ stopRot(); if (reduce || bar.classList.contains('fyt-bogo35-ended')) return; rotTimer=setInterval(rotate, CONFIG.rotateMs||3000); }
+  function pauseRot(){ rotHold=true; } function resumeRot(){ rotHold=false; }
+  rot.addEventListener('mouseenter',pauseRot); rot.addEventListener('mouseleave',resumeRot);
+  rot.addEventListener('focusin',pauseRot); rot.addEventListener('focusout',resumeRot);
+  rot.addEventListener('touchstart',pauseRot,{passive:true});
+  rot.addEventListener('touchend',function(){ setTimeout(resumeRot,1200); },{passive:true});
+
+  /* ---- click to copy ---- */
+  var copyT=0;
+  function markCopied(on){
+    var nodes=bar.querySelectorAll('.fyt-bogo35-code, .fyt-bogo35-mc');
+    for (var i=0;i<nodes.length;i++){ if(on) nodes[i].classList.add('fyt-bogo35-copied'); else nodes[i].classList.remove('fyt-bogo35-copied'); }
+  }
+  function copyCode(){
+    var txt=CONFIG.couponCode;
+    function ok(){
+      markCopied(true); $('sr').textContent='Code '+txt+' copied'; copyHold=true;
+      clearTimeout(copyT);
+      copyT=setTimeout(function(){ markCopied(false); copyHold=false; $('sr').textContent=''; },1800);
+    }
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;left:-9999px;top:0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta); ok();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(fallback); else fallback();
+  }
+  $('code').addEventListener('click',copyCode);
+  bar.addEventListener('click',function(e){
+    var btn=e.target.closest ? e.target.closest('#fyt-bogo35-mcode, #fyt-bogo35-scode') : null;
+    if (btn){ e.preventDefault(); copyCode(); }
+  });
+
+  /* ---- sticky height / body padding ---- */
+  var basePad=parseFloat(getComputedStyle(body).paddingTop)||0;
+  function fit(){
+    var shown=bar.style.display!=='none';
+    var h=shown?Math.round(bar.getBoundingClientRect().height):0;
+    root.style.setProperty('--fyt-bogo35-h', h+'px'); root.style.setProperty('--fyt-bf-h', h+'px');
+    if (CONFIG.stickyMode==='fixed') body.style.paddingTop=(basePad+h)+'px';
+  }
+  if (window.ResizeObserver){ try{ new ResizeObserver(fit).observe(bar); }catch(e){} }
+  window.addEventListener('resize',fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  setTimeout(fit,60); setTimeout(fit,400);
+
+  /* ---- countdown ---- */
+  var endMs=parseEnd(CONFIG.endDate), tickT=0, ended=false, lastSr=-1, started=false;
+  function setMode(mode){
+    bar.classList.toggle('fyt-bogo35-nodate', mode==='nodate');
+    bar.classList.toggle('fyt-bogo35-soon', mode==='soon');
+    bar.classList.toggle('fyt-bogo35-final', mode==='final');
+    bar.classList.toggle('fyt-bogo35-ended', mode==='ended');
+  }
+  function restart(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  function setDigits(scope,h,m,s,animate){
+    var map={h:padH(h),m:pad2(m),s:pad2(s)}, wide=h>=100, cells=scope.querySelectorAll('.fyt-bogo35-dg');
+    for (var i=0;i<cells.length;i++){
+      var u=cells[i].getAttribute('data-u'), b=cells[i].querySelector('b'); if(!u||!b) continue;
+      cells[i].classList.toggle('fyt-bogo35-wide', u==='h' && wide);
+      if (b.textContent!==map[u]){
+        b.textContent=map[u];
+        if (animate && !reduce) restart(b,'fyt-bogo35-chg');
+      }
+    }
+  }
+  function applyEnded(){
+    if (ended) return; ended=true; setMode('ended'); stopRot();
+    $('ctat').textContent=T.ctaEnded;
+    var tm=$('ctatm'); if(tm){ tm.textContent=T.ctaEnded; }
+    $('sr').textContent=T.offerEnded;
+    if (CONFIG.whenEnded==='hide') bar.style.display='none';
+    fit();
+  }
+  function tick(){
+    if (!isFinite(endMs)){ setMode('nodate'); if(!started){ $('sr').textContent=T.srLine+' '+T.offerLive+'.'; } started=true; return; }
+    var left=endMs-Date.now();
+    if (left<=0){ applyEnded(); return; }
+    var sec=Math.floor(left/1000), h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60;
+    setMode(left<=CONFIG.finalMins*60000 ? 'final' : (left<=CONFIG.soonHours*3600000 ? 'soon' : 'live'));
+    setDigits($('clock'),h,m,s,started);
+    var mc=$('mclock'); if (mc) setDigits(mc,h,m,s,false);
+    started=true;
+    var mins=Math.floor(sec/60);
+    if (mins!==lastSr){ lastSr=mins; $('sr').textContent=T.srLine+' Ends in '+h+' hours '+m+' minutes.'; }
+  }
+  function startTick(){ tick(); if (tickT) clearInterval(tickT); if (!ended && isFinite(endMs)) tickT=setInterval(tick,250); }
+
+  document.addEventListener('visibilitychange',function(){
+    if (document.hidden){ bar.classList.add('fyt-bogo35-paused'); stopRot(); if (tickT){ clearInterval(tickT); tickT=0; } }
+    else { bar.classList.remove('fyt-bogo35-paused'); startTick(); startRot(); }
+  });
+
+  startTick(); startRot(); fit();
+})();
+</script>

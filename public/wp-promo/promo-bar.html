@@ -1631,6 +1631,31 @@
 
 <!-- /Cyber Monday top bar -->
 
+<!-- ===================== BOGO35 bar v3 (new design, TEST ONLY for now) =====================
+  Only a browser that opened any page once with ?bogobar=v3 sees it (?bogobar=off goes back). Everyone else keeps the
+  current BOGO35 bar below. Never on the checkout. -->
+<script>
+(function () {
+  try {
+    var q = location.search;
+    if (/[?&]bogobar=v3(&|$)/.test(q)) localStorage.setItem('fyt_bogobar', 'v3');
+    if (/[?&]bogobar=off(&|$)/.test(q)) localStorage.removeItem('fyt_bogobar');
+    if (localStorage.getItem('fyt_bogobar') !== 'v3') return;
+  } catch (e) { return; }
+  if (!window.FYT_BOGO || document.getElementById('fyt-custom-checkout') || /\/checkout(\/|$)/.test(location.pathname)) return;
+  window.FYT_BOGOBAR_V3 = true;
+  var END = '2026-12-08T17:00:00+05:30';
+  window.FYT_BOGO35_CONFIG = { endDate: Date.now() < new Date(END).getTime() ? END : '', couponCode: 'BOGO35', ctaUrl: 'https://fundingyourtrades.com/#challenge', stickyMode: 'fixed' };
+  fetch('/wp-content/react-home/wp-promo/bogobar-v3.html', { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (html) {
+    html = html.replace(/<!--[\s\S]*?-->/g, '');
+    var host = document.createElement('div');
+    host.innerHTML = html.replace(/<script>[\s\S]*?<\/script>/g, '');
+    while (host.firstChild) document.body.appendChild(host.firstChild);
+    (html.match(/<script>[\s\S]*?<\/script>/g) || []).forEach(function (sc) { try { new Function(sc.slice(8, -9))(); } catch (e) {} });
+  }).catch(function () {});
+})();
+</script>
+
 <!-- ===================== BOGO35 bar (same bar as before Black Friday). Shows only while window.FYT_BOGO is set (from 4 Dec 2026, 1:00 PM IST). Never on the checkout. ===================== -->
 <style>
 #fyt-bg-bar,#fyt-bg-bar *{box-sizing:border-box;margin:0;padding:0}
@@ -1683,7 +1708,7 @@
   var URL = 'https://fundingyourtrades.com/#challenge';
 
   var bar = document.getElementById('fyt-bg-bar'); if (!bar) return;
-  if (!window.FYT_BOGO || document.getElementById('fyt-custom-checkout') || /\/checkout(\/|$)/.test(location.pathname)) { if (bar.parentNode) bar.parentNode.removeChild(bar); return; }
+  if (!window.FYT_BOGO || window.FYT_BOGOBAR_V3 || document.getElementById('fyt-custom-checkout') || /\/checkout(\/|$)/.test(location.pathname)) { if (bar.parentNode) bar.parentNode.removeChild(bar); return; }
   var left = bar.querySelector('.bg-left'), body = document.body, basePad = null, t = null;
   function pad(n){ return n < 10 ? '0' + n : '' + n; }
   function place(){

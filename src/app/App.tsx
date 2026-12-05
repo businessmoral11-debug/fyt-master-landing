@@ -20,11 +20,11 @@ import { HERO_STAGE_WIDTH, heroStageScale, heroLabelScale } from "@/app/motion/h
 import { heroSweepCss } from "@/app/motion/heroSweep";
 import { HERO_CONTENT, KEY_METRICS, NAV_LINKS, FOOTER_COLUMNS, FOOTER_LINKS, FAQ_ITEMS } from "@/app/data/liveSiteContent";
 import { CM_ON, CM_OFF } from "@/app/data/cybermonday";
-import { BOGO_ON } from "@/app/data/bogo";
+import { BOGO_ON, BOGO_COUNTDOWN_TO } from "@/app/data/bogo";
 import { PROMO_BENEFITS, PROMO_CODE, PROMO_DEAL_LINE, PROMO_DEAL_SHORT, PROMO_DEADLINE, formatHoursLeft } from "@/app/data/promoBanner";
 import { HalloweenPromoBar } from "@/app/HalloweenPromoBar";
 import { DiwaliPromoBar } from "@/app/diwali/DiwaliPromoBar";
-import { BlackFridayBar } from "@/app/blackfriday/BlackFridayBar";
+import { BlackFridayBar, BogoBarV3, bogoBarV3On } from "@/app/blackfriday/BlackFridayBar";
 import { FLASH_OFF, useFlash } from "@/app/data/flash";
 import { GiftStrip } from "@/app/diwali/GiftStrip";
 import { DIWALI_OFF, isDiwaliLive } from "@/app/data/diwali";
@@ -665,7 +665,7 @@ function PromoSlot() {
   const { compact } = useContext(HeaderModeContext);
   if (isHalloweenLive()) return <HalloweenPromoBar compact={compact} />;
   if (isDiwaliLive()) return (<><DiwaliPromoBar /><GiftStrip /></>);
-  if (BOGO_ON) return <PromoBanner />;
+  if (BOGO_ON) return bogoBarV3On() ? <BogoBarV3 end={BOGO_COUNTDOWN_TO} /> : <PromoBanner />;
   return <BlackFridayBar compact={compact} />;
 }
 

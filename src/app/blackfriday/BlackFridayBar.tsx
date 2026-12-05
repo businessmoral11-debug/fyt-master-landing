@@ -6,6 +6,7 @@ import { FLASH_OFF, useFlash } from "@/app/data/flash";
 import barHtml from "./topbar.html?raw";
 import flashHtml from "./flashbar.html?raw";
 import cmHtml from "./cmbar.html?raw";
+import bogoHtml from "./bogobar.html?raw";
 import { CM_CODE, CM_END, CM_ON } from "@/app/data/cybermonday";
 
 /** Top bar: the 24-hour flash bar while this visitor's flash runs, the Black Friday bar otherwise. */
@@ -84,3 +85,32 @@ function CmBar() {
   }, []);
   return <div ref={host} style={{ width: "100%" }} />;
 }
+
+/** BOGO35 bar v3 (new design). TEST ONLY: shown to a browser that opened the site once with ?bogobar=v3 (?bogobar=off goes back). */
+export function bogoBarV3On(): boolean {
+  try {
+    const q = window.location.search;
+    if (/[?&]bogobar=v3(&|$)/.test(q)) window.localStorage.setItem("fyt_bogobar", "v3");
+    if (/[?&]bogobar=off(&|$)/.test(q)) window.localStorage.removeItem("fyt_bogobar");
+    return window.localStorage.getItem("fyt_bogobar") === "v3";
+  } catch { return false; }
+}
+
+export function BogoBarV3({ end }: { end: string }) {
+  const host = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = host.current;
+    if (!el || el.dataset.ready) return;
+    el.dataset.ready = "1";
+    (window as unknown as { FYT_BOGO35_CONFIG?: Record<string, unknown> }).FYT_BOGO35_CONFIG = {
+      stickyMode: "none", endDate: Date.now() < new Date(end).getTime() ? end : "", couponCode: "BOGO35", ctaUrl: "#challenge",
+    };
+    const html = bogoHtml.replace(/<!--[\s\S]*?-->/g, "");
+    el.innerHTML = html.replace(/<script>[\s\S]*?<\/script>/g, "");
+    (html.match(/<script>[\s\S]*?<\/script>/g) || []).forEach((sc) => {
+      try { new Function(sc.slice(8, -9))(); } catch { /* bar stays static if a script fails */ }
+    });
+  }, []);
+  return <div ref={host} style={{ width: "100%" }} />;
+}
+
