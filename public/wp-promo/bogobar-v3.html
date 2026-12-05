@@ -397,7 +397,25 @@
 /* button: plain white pill */
 #fyt-bogo35-bar .fyt-bogo35-cta{background:#fff!important;color:#0a1a5c!important;box-shadow:0 6px 18px rgba(0,0,0,.25)!important;font-weight:700!important}
 /* 5 Dec: phone line reads "35% OFF + BUY 1, GET 2", then the two extras; the small 1/+1 cards are gone on phones */
-#fyt-bogo35-bar .fyt-bogo35-mtrio{display:none!important}
+/* 5 Dec (2): phone 1 + 1 account cards back, cleaner; slimmer Claim buttons */
+#fyt-bogo35-bar .fyt-bogo35-mtrio{display:none}
+@media (max-width:767px) and (min-width:340px){
+  #fyt-bogo35-bar .fyt-bogo35-mtrio{display:block!important;width:50px!important;height:30px!important;margin-right:2px}
+  #fyt-bogo35-bar .fyt-bogo35-mi{top:3px!important;width:22px!important;height:26px!important;border-radius:5px!important;font:700 11px/1 var(--disp)!important;padding:5px 0 0!important;justify-content:center!important;letter-spacing:-.02em!important;transform:none;box-shadow:0 3px 8px rgba(0,0,0,.35)!important}
+  #fyt-bogo35-bar .fyt-bogo35-mi::before{content:"";position:absolute;left:4px;top:4px;width:6px;height:4px;border-radius:1px;background:currentColor;opacity:.35}
+  #fyt-bogo35-bar .fyt-bogo35-mi1{left:0!important;z-index:2!important;color:#0b2380!important;background:#fff!important;transform:rotate(-6deg)!important}
+  #fyt-bogo35-bar .fyt-bogo35-mi2{left:25px!important;top:1px!important;z-index:3!important;color:#fff!important;background:linear-gradient(160deg,#4F93FE,#1560FF)!important;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 3px 8px rgba(0,0,0,.35)!important;transform:rotate(6deg)!important}
+  #fyt-bogo35-bar .fyt-bogo35-mi3{display:none!important}
+  #fyt-bogo35-bar .fyt-bogo35-rot .fyt-bogo35-s{justify-content:flex-start}
+}
+/* phone button: slim pill */
+#fyt-bogo35-bar .fyt-bogo35-ctam-w::before,#fyt-bogo35-bar .fyt-bogo35-ctam-w .fyt-bogo35-halo{display:none!important}
+#fyt-bogo35-bar .fyt-bogo35-cta-m{height:30px!important;min-height:0!important;padding:0 13px!important;border-radius:999px!important;font:700 12px/1 var(--disp)!important;letter-spacing:.01em!important;box-shadow:0 4px 12px rgba(0,0,0,.25)!important}
+#fyt-bogo35-bar .fyt-bogo35-cta-m .fyt-bogo35-ctafull{display:none!important}
+#fyt-bogo35-bar .fyt-bogo35-cta-m .fyt-bogo35-ctabrief{display:inline!important}
+#fyt-bogo35-bar .fyt-bogo35-cta-m .fyt-bogo35-ar{display:inline-block!important;width:12px;height:12px;margin-left:5px}
+/* desktop button: a little slimmer */
+#fyt-bogo35-bar .fyt-bogo35-desk .fyt-bogo35-cta{height:46px!important;padding:0 24px!important;font-size:15px!important}
 #fyt-bogo35-bar .fyt-bogo35-rot .fyt-bogo35-ro{font-size:17px!important}
 #fyt-bogo35-bar .fyt-bogo35-rot .fyt-bogo35-rh{font-size:15px!important}
 #fyt-bogo35-bar .fyt-bogo35-rx{display:inline-flex;align-items:center;gap:7px;font:600 14.5px/1 var(--disp);letter-spacing:.01em;color:#fff;white-space:nowrap}
