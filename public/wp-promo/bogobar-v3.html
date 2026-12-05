@@ -396,6 +396,15 @@
 #fyt-bogo35-bar .fyt-bogo35-col{opacity:.45}
 /* button: plain white pill */
 #fyt-bogo35-bar .fyt-bogo35-cta{background:#fff!important;color:#0a1a5c!important;box-shadow:0 6px 18px rgba(0,0,0,.25)!important;font-weight:700!important}
+/* 5 Dec: phone line reads "35% OFF + BUY 1, GET 2", then the two extras; the small 1/+1 cards are gone on phones */
+#fyt-bogo35-bar .fyt-bogo35-mtrio{display:none!important}
+#fyt-bogo35-bar .fyt-bogo35-rot .fyt-bogo35-ro{font-size:17px!important}
+#fyt-bogo35-bar .fyt-bogo35-rot .fyt-bogo35-rh{font-size:15px!important}
+#fyt-bogo35-bar .fyt-bogo35-rx{display:inline-flex;align-items:center;gap:7px;font:600 14.5px/1 var(--disp);letter-spacing:.01em;color:#fff;white-space:nowrap}
+#fyt-bogo35-bar .fyt-bogo35-rx i{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;font:700 10px/1 var(--sans);font-style:normal;color:#0a1a5c;background:#A8E8FF}
+#fyt-bogo35-bar .fyt-bogo35-eb{font-size:11px!important}
+@media (max-width:1279px){#fyt-bogo35-bar .fyt-bogo35-cards{display:none!important}}
+@media (max-width:1139px){#fyt-bogo35-bar .fyt-bogo35-eb{display:none!important}}
 </style>
 <div id="fyt-bogo35-bar" class="fyt-bogo35-nodate" role="region" aria-label="Buy 1, Get 2, plus 35 percent off. Code BOGO35.">
   <div class="fyt-bogo35-bg" aria-hidden="true"></div>
@@ -474,7 +483,7 @@
     whenEnded:  'message', // 'message' | 'hide'
     ctaNewTab:  false,
     copy: {
-      eyebrow:     'New offer',
+      eyebrow:     'Free drawdown reset \u00b7 First payout on demand',
       heroA:       'Buy 1, ',
       heroB:       'Get 2',
       offNum:      '35%',
@@ -549,8 +558,9 @@
     '<span class="fyt-bogo35-mlive" id="fyt-bogo35-mlive"><u></u><span>'+esc(T.offerLive)+'</span></span>';
   var codeBtn=function(id){ return '<button type="button" class="fyt-bogo35-mc" id="'+id+'" aria-label="Copy coupon code '+esc(CONFIG.couponCode)+'"><span class="fyt-bogo35-cl">'+esc(T.codeLabel)+'</span><span class="fyt-bogo35-cv">'+esc(CONFIG.couponCode)+'</span>'+ICON+'<span class="fyt-bogo35-hint">'+esc(T.copyHint)+'</span><span class="fyt-bogo35-ok">'+esc(T.copied)+'</span></button>'; };
   rot.innerHTML=
-    '<div class="fyt-bogo35-s" data-k="hero"><span class="fyt-bogo35-rh">'+esc(T.heroA)+'<em>'+esc(T.heroB)+'</em></span></div>'+
-    '<div class="fyt-bogo35-s" data-k="off"><span class="fyt-bogo35-ro">'+esc(T.offNum)+' <small>'+esc(T.offWord)+'</small></span></div>'+
+    '<div class="fyt-bogo35-s" data-k="hero"><span class="fyt-bogo35-ro">'+esc(T.offNum)+' <small>'+esc(T.offWord)+'</small></span><span class="fyt-bogo35-rh">+ '+esc(T.heroA)+'<em>'+esc(T.heroB)+'</em></span></div>'+
+    '<div class="fyt-bogo35-s" data-k="dd"><span class="fyt-bogo35-rx"><i>&#10003;</i>Free drawdown reset</span></div>'+
+    '<div class="fyt-bogo35-s" data-k="fp"><span class="fyt-bogo35-rx"><i>&#10003;</i>First payout on demand</span></div>'+
     '<div class="fyt-bogo35-s" data-k="code">'+codeBtn('fyt-bogo35-mcode')+'</div>'+
     '<div class="fyt-bogo35-s" data-k="time">'+mclockHtml+'</div>';
   staticEl.innerHTML=
