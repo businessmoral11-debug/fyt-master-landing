@@ -86,14 +86,14 @@ function CmBar() {
   return <div ref={host} style={{ width: "100%" }} />;
 }
 
-/** BOGO35 bar v3 (new design). TEST ONLY: shown to a browser that opened the site once with ?bogobar=v3 (?bogobar=off goes back). */
+/** BOGO35 bar v3 (new design). LIVE for everyone since 5 Dec 2026; ?bogobar=old shows the previous bar in that browser. */
 export function bogoBarV3On(): boolean {
   try {
     const q = window.location.search;
-    if (/[?&]bogobar=v3(&|$)/.test(q)) window.localStorage.setItem("fyt_bogobar", "v3");
-    if (/[?&]bogobar=off(&|$)/.test(q)) window.localStorage.removeItem("fyt_bogobar");
-    return window.localStorage.getItem("fyt_bogobar") === "v3";
-  } catch { return false; }
+    if (/[?&]bogobar=old(&|$)/.test(q)) window.localStorage.setItem("fyt_bogobar", "old");
+    if (/[?&]bogobar=(v3|off)(&|$)/.test(q)) window.localStorage.removeItem("fyt_bogobar");
+    return window.localStorage.getItem("fyt_bogobar") !== "old";
+  } catch { return true; }
 }
 
 export function BogoBarV3({ end }: { end: string }) {
