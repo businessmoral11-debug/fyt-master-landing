@@ -559,7 +559,7 @@
             const BF_END = 0;
             if (!BF_END || now < BF_END) {
                 // 27 Nov: list price cut, 50K -5, 100K and 200K -10.
-                const bump = S.amount <= 5000 ? 10 : S.amount <= 10000 ? 14 : S.amount <= 25000 ? 20 : S.amount <= 50000 ? 15 : 10;
+                const bump = S.amount <= 5000 ? 10 : S.amount <= 10000 ? 9 : S.amount <= 25000 ? 10 : S.amount <= 50000 ? 5 : 0; // 7 Dec: 10K -5, 25K to 200K -10
                 // Flash sale ("Black Friday Upgraded"): 60% off for everyone until 28 Nov 2026, 4:00 PM IST.
                 const cm = fytCmOn();
                 const flash = !cm && fytFlashOn();
@@ -570,9 +570,9 @@
                 // 27 Nov: 100K lists set so the 60% price is 197 / 199 (1-Step), 399 (Instant Prime), 365 (Instant Plus).
                 const rt = realType(), p5 = S.platform === "platform-5";
                 const set100 = S.amount !== 100000 ? 0
-                    : rt === "1-STEP" ? (p5 ? 497.5 : 492.5)
-                    : rt === "INSTANT" ? 997.5
-                    : rt === "INSTANT-PLUS" ? 912.5 : 0;
+                    : rt === "1-STEP" ? (p5 ? 487.5 : 482.5)
+                    : rt === "INSTANT" ? 987.5
+                    : rt === "INSTANT-PLUS" ? 902.5 : 0;
                 const list = set100 || (base + bump - cut);
                 // BOGO35 back after Cyber Monday (from 4 Dec 2026, 1:00 PM IST; ?bogo=1 previews it): 35% off the
                 // same list prices + 1 free bonus account + free drawdown reset + first payout on demand.
