@@ -626,12 +626,12 @@ window.FYT_PT=function(k){for(var i=0;i<S.length;i++)if(S[i].k===k){cur=i;paint(
 var Q=['100K','50K','25K','10K'],z=document.getElementById('pdz'),q=document.getElementById('pdq'),a=document.getElementById('pda'),ln=document.getElementById('pdl'),bob=document.getElementById('pdb'),gr=document.getElementById('pgr'),hero=document.querySelector('.fpa-hero'),c=document.getElementById('pdc');if(!z)return;
 c.innerHTML=Q.map(function(k){return '<button type="button" class="pdchip" data-k="'+k+'">'+k+'</button>'}).join('');
 c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(window.FYT_PT)window.FYT_PT(b.dataset.k);var p=document.getElementById('fpa-pricing');if(p)p.scrollIntoView();});
-var still=matchMedia('(prefers-reduced-motion:reduce)').matches,T=5600,last=-1,t0=performance.now();
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches,T=5000,last=-1,t0=performance.now();
 function cut(el,lx,keepLeft){var r=el.getBoundingClientRect(),xt=lx(r.top)-r.left,xb=lx(r.bottom)-r.left,w=r.width+14;
   el.style.clipPath=keepLeft?'polygon(-8px 0,'+xt+'px 0,'+xb+'px 100%,-8px 100%)':'polygon('+xt+'px 0,'+w+'px 0,'+w+'px 100%,'+xb+'px 100%)';}
 function f(now){var hr=hero.getBoundingClientRect(),zr=z.getBoundingClientRect(),px=zr.left+zr.width/2,py=hr.top-40,by=zr.bottom+8,half=(zr.width/2+12)*(by-py)/Math.max(60,zr.top-py),L=Math.hypot(half,by-py);
-  /* the swing lingers a little at each end, so the size (left end) and "to start." (right end) can be read */
-  var ph=(now-t0)/T,cs=Math.cos(2*Math.PI*ph),sh=(cs<0?-1:1)*Math.pow(Math.abs(cs),.5),th=-Math.asin(half/L)*sh,x=px+L*Math.sin(th),y=py+L*Math.cos(th);
+  /* plain smooth pendulum swing, no pauses */
+  var ph=(now-t0)/T,th=-Math.asin(half/L)*Math.cos(2*Math.PI*ph),x=px+L*Math.sin(th),y=py+L*Math.cos(th);
   var X1=px-hr.left,Y1=py-hr.top,X2=x-hr.left,Y2=y-hr.top;
   ln.setAttribute('x1',X1);ln.setAttribute('y1',Y1);ln.setAttribute('x2',X2);ln.setAttribute('y2',Y2);bob.setAttribute('cx',X2);bob.setAttribute('cy',Y2);
   gr.setAttribute('x1',X1);gr.setAttribute('y1',Y1);gr.setAttribute('x2',X2);gr.setAttribute('y2',Y2);
