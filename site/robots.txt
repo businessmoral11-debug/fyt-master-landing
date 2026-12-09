@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fyt7.fundingyourtrades.com/sitemap.xml
