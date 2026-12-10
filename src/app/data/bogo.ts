@@ -9,8 +9,8 @@ import { CM_END, CM_ON } from "@/app/data/cybermonday";
 export const BOGO_CODE = "BOGO35";
 export const BOGO_OFF = 35;
 export const BOGO_START = CM_END;
-/** Countdown shown on the bar. Extended by 48 hours on 7 Dec: now 10 Dec 2026, 5:00 PM IST. */
-export const BOGO_COUNTDOWN_TO = "2026-12-10T17:00:00+05:30";
+/** Countdown shown on the bar. Extended by 48 hours on 7 Dec, then 24 hours more on 10 Dec: now 11 Dec 2026, 5:00 PM IST. */
+export const BOGO_COUNTDOWN_TO = "2026-12-11T17:00:00+05:30";
 
 function readPreview(): boolean {
   if (typeof window === "undefined") return false;

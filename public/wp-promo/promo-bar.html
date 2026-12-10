@@ -1644,7 +1644,7 @@
   } catch (e) {}
   if (!window.FYT_BOGO || document.getElementById('fyt-custom-checkout') || /\/checkout(\/|$)/.test(location.pathname)) return;
   window.FYT_BOGOBAR_V3 = true;
-  var END = '2026-12-10T17:00:00+05:30';
+  var END = '2026-12-11T17:00:00+05:30';
   window.FYT_BOGO35_CONFIG = { endDate: Date.now() < new Date(END).getTime() ? END : '', couponCode: 'BOGO35', ctaUrl: 'https://fundingyourtrades.com/#challenge', stickyMode: 'fixed' };
   fetch('/wp-content/react-home/wp-promo/bogobar-v3.html', { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (html) {
     html = html.replace(/<!--[\s\S]*?-->/g, '');
@@ -1704,7 +1704,7 @@
   /* BOGO35 bar settings */
   var START = 0; // shown while window.FYT_BOGO is set (BOGO35 script at the top of this file)
   var END   = 0;   // offer end (bar hides). 0 = no end. e.g. new Date('2026-11-30T23:59:59+05:30').getTime()
-  var COUNTDOWN_TO = new Date('2026-12-10T17:00:00+05:30').getTime(); // extended by 48 hours on 7 Dec: now 10 Dec 2026, 5:00 PM IST (0 = no countdown)
+  var COUNTDOWN_TO = new Date('2026-12-11T17:00:00+05:30').getTime(); // extended again on 10 Dec: now 11 Dec 2026, 5:00 PM IST (0 = no countdown)
   var URL = 'https://fundingyourtrades.com/#challenge';
 
   var bar = document.getElementById('fyt-bg-bar'); if (!bar) return;
