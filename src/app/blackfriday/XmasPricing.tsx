@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { STEP_PLANS, STEP_SIZES, PLATFORM_OPTIONS, getEntry, checkoutUrl, refundLine, planFlag, type StepId, type PlanId, type PlatformId, type PricingEntry } from "@/app/data/pricing";
 import { CM_CODE, CM_OFF, cmGetFor } from "@/app/data/cybermonday";
-import { ChristmasStrip } from "./ChristmasStrip";
 
 const money = (n: number) => "$" + (n % 1 ? n.toFixed(2) : String(n));
 const MODES: { id: StepId; name: string; sub: string }[] = [
@@ -38,7 +37,7 @@ const CSS = `
 .xp-was{margin-bottom:4px;display:flex;align-items:center;gap:10px;font-size:14px;color:#8A93A3}
 .xp-was s{color:#8A93A3}
 .xp-off{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.04em;color:#7a5200;background:linear-gradient(180deg,#FFF3C9,#FFD98A);border:1px solid #F2B440;border-radius:999px;padding:5px 11px}
-.xp-card ul{list-style:none;margin:16px 0 18px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:13.5px;line-height:1.45;color:#4a5265}
+.xp-card ul{list-style:none;margin:14px 0 8px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:13.5px;line-height:1.45;color:#4a5265}
 .xp-card li{padding-left:26px;position:relative}
 .xp-card li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:#4F93FE;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 100 16A8 8 0 008 0zm3.9 5.9L7 11.1 4.1 8.3l1-1L7 9.1l3.9-4.2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 100 16A8 8 0 008 0zm3.9 5.9L7 11.1 4.1 8.3l1-1L7 9.1l3.9-4.2z'/%3E%3C/svg%3E") center/contain no-repeat}
 .xp-card li b{color:#05070d;font-weight:600}
@@ -49,16 +48,38 @@ const CSS = `
 .xp-card:not(.xp-hot) .xp-go{border:1.5px solid #05070d;color:#05070d}
 .xp-foot{margin-top:18px;text-align:center;font-size:13px;color:#4a5265}
 @media(max-width:720px){.xp-sizes{grid-template-columns:repeat(3,1fr)!important}.xp-sizes button{height:40px}.xp-card ul{grid-template-columns:1fr}.xp-mode button{padding:9px 4px}.xp-row{flex-wrap:nowrap;gap:6px}.xp-seg button{padding:0 10px;font-size:12.5px;height:32px}}
+.xp-rib{display:flex;justify-content:center;margin-bottom:14px}
+.xp-rib span{display:inline-flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:999px;background:linear-gradient(90deg,#fff7e0,#fff);border:1px solid #F2D58A;font-size:13px;color:#5a4300;box-shadow:0 10px 24px -16px rgba(200,150,30,.8)}
+.xp-rib b{font-weight:700;color:#7a5200}
+.xp-rib button{border:1px dashed #d9a93a;background:#fffaf0;border-radius:999px;padding:4px 10px;font:700 12px inherit;font-family:inherit;letter-spacing:.12em;color:#7a5200;cursor:pointer}
+.xp-acc{margin-top:16px;padding:12px;border-radius:16px;background:#F6F8FC;border:1px solid #E6EAF1}
+.xp-acc-l{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4a5265;margin-bottom:8px}
+.xp-chips{display:flex;align-items:center;gap:8px}
+.xp-chip{flex:1;text-align:center;border-radius:12px;padding:9px 4px 7px;background:#fff;border:1px solid #DFE3EA}
+.xp-chip b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;color:#05070d;line-height:1.1}
+.xp-chip small{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#4a5265}
+.xp-chip.xp-free{background:linear-gradient(180deg,#FFF6DA,#fff);border-color:#F2D58A}
+.xp-chip.xp-free small{color:#a06d00}
+.xp-plus{font-size:18px;font-weight:600;color:#c79a2e}
+.xp-more{display:flex;align-items:center;gap:6px;margin:2px auto 16px;border:0;background:none;color:#1560ff;font:600 13.5px inherit;font-family:inherit;cursor:pointer}
+.xp-more i{font-style:normal;transition:transform .2s}.xp-more[aria-expanded=true] i{transform:rotate(180deg)}
 `;
 
-function bullets(step: StepId, plan: PlanId, e: PricingEntry, get: number): { t: React.ReactNode; gift?: boolean }[] {
-  const out: { t: React.ReactNode; gift?: boolean }[] = [{ t: <><b>Buy 1, Get {get}</b> accounts instantly</>, gift: true }];
-  if (step === "Instant") out.push({ t: <><b>No evaluation</b>, trade funded straight away</> });
-  else out.push({ t: <>Phase 1 target <b>{e.p1}</b>{step === "2-Step" && e.p2 ? <>, phase 2 <b>{e.p2}</b></> : null}</> });
-  out.push({ t: <>Max drawdown <b>{e.maxOverall}</b>{e.maxDaily && e.maxDaily !== "N/A" ? <>, daily <b>{e.maxDaily}</b></> : null}</> });
-  out.push({ t: <>Profit split <b>{e.split}</b></> });
-  if (planFlag(plan)) out.push({ t: <><b>No consistency rule</b></> });
-  return out;
+type B = { t: React.ReactNode };
+function rules(step: StepId, plan: PlanId, e: PricingEntry): { key: B[]; rest: B[] } {
+  const key: B[] = [];
+  if (step === "Instant") key.push({ t: <><b>No evaluation</b>, trade funded straight away</> });
+  else key.push({ t: <>Target <b>{e.p1}</b>{step === "2-Step" && e.p2 ? <> then <b>{e.p2}</b></> : null}</> });
+  key.push({ t: <>Profit split <b>{e.split}</b></> });
+  const rest: B[] = [];
+  rest.push({ t: <>Max drawdown <b>{e.maxOverall}</b></> });
+  if (e.maxDaily && e.maxDaily !== "N/A") rest.push({ t: <>Daily drawdown <b>{e.maxDaily}</b></> });
+  if (e.time) rest.push({ t: e.time === "None" ? <><b>No time limit</b></> : <>Time limit <b>{e.time}</b></> });
+  if (e.minDays) rest.push({ t: e.minDays === "None" ? <><b>No minimum trading days</b></> : <>Min trading days <b>{e.minDays}</b></> });
+  if (e.payout) rest.push({ t: <>Payouts <b>{e.payout}</b></> });
+  if (planFlag(plan)) rest.push({ t: <><b>No consistency rule</b></> });
+  rest.push({ t: <>{refundLine(plan)}</> });
+  return { key, rest };
 }
 
 /** Christmas pricing table (test), in the same style as the FYT 7 landing page table. */
@@ -67,6 +88,9 @@ export function XmasPricing() {
   const [size, setSize] = useState(50000);
   const [platform, setPlatform] = useState<PlatformId>("match-trader");
   const [plan, setPlan] = useState<PlanId>("classic");
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const copy = () => { try { void navigator.clipboard.writeText(CM_CODE); } catch { /* ignore */ } setCopied(true); window.setTimeout(() => setCopied(false), 1500); };
   const sizes = STEP_SIZES[step];
   const sz = sizes.includes(size) ? size : sizes[sizes.length > 3 ? 3 : 0];
   const get = cmGetFor(sz);
@@ -77,9 +101,8 @@ export function XmasPricing() {
       <style>{CSS}</style>
       <div aria-hidden="true" className="xp-lights" />
       <div className="xp-in">
-        <ChristmasStrip />
+        <div className="xp-rib"><span>&#127876; Christmas: <b>{CM_OFF}% off</b> + <b>Buy 1, Get 3</b><button type="button" onClick={copy}>{copied ? "COPIED" : CM_CODE}</button></span></div>
         <h2>Pick your size.</h2>
-        <p className="xp-sub">Christmas price shown. Buy 1, Get {get} accounts instantly.</p>
         <div className="xp-mode" role="group" aria-label="Model">
           {MODES.map((m) => (
             <button key={m.id} type="button" aria-pressed={step === m.id} onClick={() => setStep(m.id)}><b>{m.name}</b><span>{m.sub}</span></button>
@@ -103,11 +126,24 @@ export function XmasPricing() {
             const pl = plans.find((x) => x.id === planId)!;
             const e = getEntry(step, pl.id, platform, sz);
             if (!e) return null;
+            const r = rules(step, pl.id, e);
             return (
               <div className="xp-card xp-hot">
-                <div className="xp-top"><div className="xp-k">{pl.label}</div><div className="xp-h">{refundLine(pl.id)}</div></div>
+                <div className="xp-top"><div className="xp-k">{pl.label} &middot; {sz / 1000}K</div></div>
                 <div className="xp-pr"><div className="xp-big">{money(e.priceNew)}<small>today</small></div><div className="xp-was"><s>{money(e.priceOld)}</s><em className="xp-off">{CM_OFF}% off</em></div></div>
-                <ul>{bullets(step, pl.id, e, get).map((b, k) => <li key={k} className={b.gift ? "xp-gift" : undefined}>{b.t}</li>)}</ul>
+                <div className="xp-acc">
+                  <div className="xp-acc-l">You get {get} accounts instantly</div>
+                  <div className="xp-chips">
+                    {Array.from({ length: get }).map((_, k) => (
+                      <span key={k} style={{ display: "contents" }}>
+                        {k > 0 && <span className="xp-plus">+</span>}
+                        <span className={"xp-chip" + (k > 0 ? " xp-free" : "")}><b>{sz / 1000}K</b><small>{k === 0 ? "Paid" : "Free"}</small></span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <ul>{r.key.map((x, k) => <li key={k}>{x.t}</li>)}{open && r.rest.map((x, k) => <li key={"r" + k}>{x.t}</li>)}</ul>
+                <button type="button" className="xp-more" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Hide rules" : "View all rules"} <i>&#8964;</i></button>
                 <a className="xp-go" href={checkoutUrl(e.productId)}>Claim {sz / 1000}K for {money(e.priceNew)}</a>
               </div>
             );
