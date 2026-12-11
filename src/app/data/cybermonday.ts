@@ -11,12 +11,12 @@ import { useEffect, useState } from "react";
  *  "preview"  only a browser that opened the site once with ?cm=1 (?cm=off turns it off again)
  *  "live"     everyone between CM_START and CM_END (preview browsers see it any time before CM_END)
  */
-export const CM_MODE: "off" | "preview" | "live" = "live";
-export const CM_CODE = "CYBERMONDAY";
-export const CM_OFF = 55;
+export const CM_MODE: "off" | "preview" | "live" = "preview";
+export const CM_CODE = "XMAS";
+export const CM_OFF = 50;
 /** Live 30 Nov 2026 12:00 PM IST. Extended on demand by 72 hours: now until 4 Dec 2026 1:00 PM IST (2:30 AM New York). */
 export const CM_START = "2026-11-30T12:00:00+05:30";
-export const CM_END = "2026-12-04T13:00:00+05:30";
+export const CM_END = "2027-01-01T00:00:00+05:30";
 /** Shown as "Extended on demand" on the bar and the section above the table. */
 export const CM_EXTENDED = true;
 /** Length used by the drain bar. */
@@ -28,7 +28,7 @@ export const CM_LAYOUT_DEFAULT: "a" | "b" = "a";
 
 export const CM_TIERS = [{ buy: 1, off: CM_OFF, get: 3 }];
 /** 25K and above: 2 bonus accounts (Buy 1 Get 3). 5K and 10K: 1 bonus account (Buy 1 Get 2). */
-export const CM_BIG_FROM = 25000;
+export const CM_BIG_FROM = 0;
 export function cmGetFor(size: number): number { return size > 0 && size < CM_BIG_FROM ? 2 : 3; }
 /** Bundle for an account size: during Cyber Monday small sizes get one bonus account less. */
 export function sizeTier<T extends { buy: number; get: number }>(t: T, size: number): T {

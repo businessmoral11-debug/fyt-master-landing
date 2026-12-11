@@ -20,20 +20,20 @@ export const PROMO_BENEFITS: readonly string[] = BOGO_ON
   : ["Buy 4 Get 10 Accounts", "Daily 100K Funded Giveaway"];
 
 /** Deal line shown after benefits on the top banner. */
-export const PROMO_DEAL_LINE = BOGO_ON ? "BOGO Offer: 35% off + Buy 1 Get 1 Free" : CM_ON ? "Cyber Monday: 55% off + 2 Free Accounts" : "Black Friday: 50% off + 1 Free Account";
+export const PROMO_DEAL_LINE = BOGO_ON ? "BOGO Offer: 35% off + Buy 1 Get 1 Free" : CM_ON ? "Christmas: 50% off + Buy 1 Get 3" : "Black Friday: 50% off + 1 Free Account";
 
 /** Short deal (no "Dashboard Launch Offer:" label) for the phone banner and floating button. */
-export const PROMO_DEAL_SHORT = BOGO_ON ? "35% off + Buy 1 Get 1 Free" : CM_ON ? "55% off + 2 Free Accounts" : "50% off + 1 Free Account";
+export const PROMO_DEAL_SHORT = BOGO_ON ? "35% off + Buy 1 Get 1 Free" : CM_ON ? "50% off + Buy 1 Get 3" : "50% off + 1 Free Account";
 
 /** Offer card next to the pricing table: one big headline plus two short extras. */
-export const PROMO_CARD_HEADLINE = BOGO_ON ? "35% off" : CM_ON ? "55% off" : "50% off";
+export const PROMO_CARD_HEADLINE = BOGO_ON ? "35% off" : CM_ON ? "50% off" : "50% off";
 export const PROMO_CARD_EXTRAS: readonly string[] = BOGO_ON ? ["1 Bonus Account Instantly", "Free Drawdown Reset"] : CM_ON ? ["2 Free Accounts Instantly", "6% Cashback"] : ["1 Free Account Instantly", "Daily 100K Giveaway"];
 
 /** Full banner copy order: deal first, then benefits. */
 export const PROMO_BANNER_ITEMS = [PROMO_DEAL_LINE, ...PROMO_BENEFITS];
 
 /** Promo code shown in the top-banner CODE pill (also used at checkout). */
-export const PROMO_CODE = BOGO_ON ? "BOGO35" : CM_ON ? "CYBERMONDAY" : "BLACKFRIDAY";
+export const PROMO_CODE = BOGO_ON ? "BOGO35" : CM_ON ? "XMAS" : "BLACKFRIDAY";
 
 /** Alternate welcome offer shown on the pricing card (manual code entry). */
 export const ALT_PROMO_LABEL = "For new traders";
@@ -45,7 +45,7 @@ export const PROMO_ITEMS: PromoItem[] = [
   BOGO_ON
     ? { kind: "code", label: "BOGO Offer", text: "35% off + Buy 1 Get 1 Free + Free Drawdown Reset + First Payout on Demand", code: PROMO_CODE }
     : CM_ON
-    ? { kind: "code", label: "Cyber Monday", text: "55% off + Buy 1 Get 3 Accounts Instantly", code: PROMO_CODE }
+    ? { kind: "code", label: "Christmas", text: "50% off + Buy 1 Get 3 Accounts Instantly", code: PROMO_CODE }
     : { kind: "code", label: "Black Friday", text: "50% off + 1 Free Account + Daily 100K Funded Giveaway", code: PROMO_CODE },
 ];
 

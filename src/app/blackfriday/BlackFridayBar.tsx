@@ -5,7 +5,7 @@ import { BF_CODE } from "@/app/data/blackfriday";
 import { FLASH_OFF, useFlash } from "@/app/data/flash";
 import barHtml from "./topbar.html?raw";
 import flashHtml from "./flashbar.html?raw";
-import cmHtml from "./cmbar.html?raw";
+import cmHtml from "./xmasbar.html?raw";
 import bogoHtml from "./bogobar.html?raw";
 import { CM_CODE, CM_END, CM_ON } from "@/app/data/cybermonday";
 
@@ -73,9 +73,8 @@ function CmBar() {
     const el = host.current;
     if (!el || el.dataset.ready) return;
     el.dataset.ready = "1";
-    (window as unknown as { FYT_CM_CONFIG?: Record<string, unknown> }).FYT_CM_CONFIG = {
-      stickyMode: "none", endDate: CM_END, couponCode: CM_CODE, ctaUrl: "#challenge", whenEnded: "hide",
-      copy: { today: "Extended on demand" },
+    (window as unknown as { FYT_XMAS_CONFIG?: Record<string, unknown> }).FYT_XMAS_CONFIG = {
+      stickyMode: "none", couponCode: CM_CODE, ctaUrl: "#fyt-bf-picker",
     };
     const html = cmHtml.replace(/<!--[\s\S]*?-->/g, "");
     el.innerHTML = html.replace(/<script>[\s\S]*?<\/script>/g, "");

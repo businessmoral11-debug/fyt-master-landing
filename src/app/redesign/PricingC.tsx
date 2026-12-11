@@ -39,7 +39,7 @@ const OFFERS: Record<OfferId, { off: number; code: string; title: string; extras
   launch: BOGO_ON
     ? { off: 0.35, code: PROMO_CODE, title: "35% OFF", extras: ["+ 1 free account instantly", "+ free drawdown reset", "+ first payout on demand"], who: "Buy 1 Get 1 · Free reset" }
     : CM_ON
-    ? { off: 0.55, code: PROMO_CODE, title: "55% OFF", extras: ["+ 2 free accounts instantly", "+ 6% cashback"], who: "Cyber Monday · Buy 1 Get 3" }
+    ? { off: 0.5, code: PROMO_CODE, title: "50% OFF", extras: ["+ 2 free accounts instantly"], who: "Christmas · Buy 1 Get 3" }
     : { off: 0.5, code: PROMO_CODE, title: "50% OFF", extras: ["+ 1 free account instantly", "+ daily 100K giveaway entry"], who: "Black Friday · +1 free account" },
   welcome: { off: 0.45, code: ALT_PROMO_CODE, title: "45% OFF", extras: ["+ 1 free account instantly", "+ 5% instant cashback"], who: "Welcome gift" },
   halloween: { off: HALLOWEEN_OFF, code: HALLOWEEN_CODE, title: "45% OFF", extras: ["+ 1 free account instantly", "+ any 2 treats"], who: "Haunted Vault" },
