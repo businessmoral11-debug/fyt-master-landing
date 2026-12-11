@@ -575,17 +575,32 @@
 }
 #fyt-xmas-bar,#fyt-xmas-bar *{font-family:'FYT Unbounded',Unbounded,'Arial Black',Arial,sans-serif!important;font-synthesis:none}
 
-/* thin on scroll: only a slim line with what matters */
+/* thin on scroll: a designed slim band with only what matters */
 #fyt-xmas-bar{transition:height .25s ease}
 #fyt-xmas-bar .fyt-xmas-slim{display:none}
-#fyt-xmas-bar.fyt-xmas-thin{height:40px!important;min-height:0!important}
+#fyt-xmas-bar.fyt-xmas-thin{height:46px!important;min-height:0!important;background:linear-gradient(90deg,#0b0d12 0%,#15120a 50%,#0b0d12 100%)!important;box-shadow:inset 0 -1px 0 rgba(233,196,106,.55),0 10px 30px -18px rgba(233,196,106,.6)!important}
 #fyt-xmas-bar.fyt-xmas-thin > *:not(.fyt-xmas-slim){display:none!important}
-#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{position:relative;z-index:9;display:flex;align-items:center;justify-content:center;gap:14px;height:40px;padding:0 12px;font:700 13px/1 'FYT Unbounded',system-ui,sans-serif;color:#fff;white-space:nowrap;letter-spacing:.01em}
-#fyt-xmas-bar .fyt-xmas-slim b{color:#F3D58A;font-weight:700}
-#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sd{width:4px;height:4px;border-radius:50%;background:#E9C46A;opacity:.7}
-#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-ss{color:#FF9A8F;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
-#fyt-xmas-bar .fyt-xmas-slim a{height:28px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;background:linear-gradient(180deg,#FFF1BF,#E9C46A);color:#1a1405!important;font:700 12px/1 'FYT Unbounded',system-ui,sans-serif;text-decoration:none}
-@media (max-width:640px){#fyt-xmas-bar.fyt-xmas-thin,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{height:38px}#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{gap:9px;font-size:11.5px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-ss,#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sd{display:none}}
+#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{position:relative;z-index:9;display:flex;align-items:center;justify-content:center;gap:16px;height:46px;padding:0 14px;white-space:nowrap;overflow:hidden}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sl{position:absolute;left:0;right:0;top:0;height:3px;opacity:.9;background:radial-gradient(circle,#ffd86b 0 1.4px,transparent 1.8px) 0 0/22px 3px repeat-x,radial-gradient(circle,#ff7a6b 0 1.4px,transparent 1.8px) 11px 0/22px 3px repeat-x;animation:fyt-xmas-twk 1.6s steps(2) infinite}
+@keyframes fyt-xmas-twk{50%{opacity:.45}}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-gi{width:22px;height:22px;flex:0 0 auto;filter:drop-shadow(0 0 6px rgba(233,196,106,.55))}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-o{font:700 17px/1 'FYT Unbounded',system-ui,sans-serif;letter-spacing:.01em;background:linear-gradient(180deg,#FFF3C4,#E9C46A 55%,#B8892A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-o small{font-size:11px;margin-left:3px}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-dm{width:6px;height:6px;transform:rotate(45deg);background:#E9C46A;opacity:.85;flex:0 0 auto}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-h{font:700 15px/1 'FYT Unbounded',system-ui,sans-serif;color:#fff;letter-spacing:.01em}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-h i{font-style:normal;color:#F3D58A}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2{font:400 12px/1 Inter,system-ui,sans-serif;color:#b9bfcc;margin-left:-8px}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sp2{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:99px;background:linear-gradient(180deg,rgba(255,92,72,.22),rgba(255,92,72,.08));box-shadow:inset 0 0 0 1px rgba(255,120,100,.55);font:700 11px/1 'FYT Unbounded',system-ui,sans-serif;color:#FFB4A6;letter-spacing:.04em;text-transform:uppercase}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sp2 b{color:#fff}
+#fyt-xmas-bar .fyt-xmas-slim a{position:relative;overflow:hidden;height:30px;display:inline-flex;align-items:center;gap:6px;padding:0 16px;border-radius:99px;background:linear-gradient(180deg,#FFF1BF,#E9C46A)!important;color:#1a1405!important;font:700 12px/1 'FYT Unbounded',system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px -8px rgba(233,196,106,.9)}
+#fyt-xmas-bar .fyt-xmas-slim a::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);animation:fyt-xmas-swp 3.2s ease-in-out infinite}
+@keyframes fyt-xmas-swp{60%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sl,#fyt-xmas-bar .fyt-xmas-slim a::after{animation:none}}
+@media (max-width:640px){#fyt-xmas-bar.fyt-xmas-thin,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{height:42px}#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{gap:9px;padding:0 10px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-o{font-size:14px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-h{font-size:12.5px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-gi{width:18px;height:18px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2,#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sp2{display:none}#fyt-xmas-bar .fyt-xmas-slim a{height:28px;padding:0 12px;font-size:11px}}
+@media (max-width:360px){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-gi{display:none}}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cs{display:none}
+@media (max-width:640px){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cl2{display:none}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cs{display:inline}}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2{font-family:Inter,system-ui,sans-serif!important;font-weight:400!important;letter-spacing:0}
 </style>
 
 <div id="fyt-xmas-bar" role="region" aria-label="Christmas offer: 50% off, buy 1 get 3, code XMAS">
@@ -835,7 +850,7 @@
   });
 
   var slim=document.createElement('div'); slim.className='fyt-xmas-slim';
-  slim.innerHTML='<span><b>'+esc(T.offNum)+' OFF</b> + Buy 1, Get 3 instantly</span><span class="fyt-xmas-sd"></span><span class="fyt-xmas-ss">Only '+esc(T.spotsNum)+' spots</span><a href="'+esc(CONFIG.ctaUrl)+'">'+esc(T.ctaMini)+'</a>';
+  slim.innerHTML='<span class="fyt-xmas-sl"></span><svg class="fyt-xmas-gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2" fill="#E9C46A"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#F6E2A3"/><rect x="10.6" y="7" width="2.8" height="14" fill="#C0392B"/><path d="M12 7C9 2 5 4 7.5 7M12 7c3-5 7-3 4.5 0" stroke="#C0392B" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="fyt-xmas-o">'+esc(T.offNum)+'<small>OFF</small></span><span class="fyt-xmas-dm"></span><span class="fyt-xmas-h">BUY 1, GET <i>3</i></span><span class="fyt-xmas-in2">instantly</span><span class="fyt-xmas-sp2">Only <b>'+esc(T.spotsNum)+'</b> spots</span><a href="'+esc(CONFIG.ctaUrl)+'"><span class="fyt-xmas-cl2">'+esc(T.cta)+'</span><span class="fyt-xmas-cs">'+esc(T.ctaMini)+'</span> &rarr;</a>';
   bar.appendChild(slim);
   var thin=false;
   function onScroll(){ var y=window.pageYOffset||0; var t=thin?y>20:y>70; if(t!==thin){ thin=t; bar.classList.toggle('fyt-xmas-thin',t); } }
