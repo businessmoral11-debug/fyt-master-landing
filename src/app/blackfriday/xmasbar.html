@@ -523,9 +523,8 @@
   });
 
   var slim=document.createElement('div'); slim.className='fyt-xmas-slim';
-  slim.innerHTML='<b>'+esc(T.offNum)+' OFF</b><span>+ Buy 1, Get 3</span><span class="fyt-xmas-sd"></span><button type="button" class="fyt-xmas-sc" id="fyt-xmas-slimcode">'+esc(CONFIG.couponCode)+'</button><span class="fyt-xmas-sd fyt-xmas-sd2"></span><span class="fyt-xmas-ss">Only '+esc(T.spotsNum)+' spots</span><a href="'+esc(CONFIG.ctaUrl)+'">'+esc(T.ctaMini)+'</a>';
+  slim.innerHTML='<b>'+esc(T.offNum)+' OFF</b><span>+ Buy 1, Get 3 instantly</span><span class="fyt-xmas-sd fyt-xmas-sd2"></span><span class="fyt-xmas-ss">Only '+esc(T.spotsNum)+' spots</span><a href="'+esc(CONFIG.ctaUrl)+'">'+esc(T.ctaMini)+'</a>';
   bar.appendChild(slim);
-  slim.querySelector('.fyt-xmas-sc').addEventListener('click',function(e){ e.preventDefault(); copyCode(); this.textContent=T.copied; var b=this; setTimeout(function(){ b.textContent=CONFIG.couponCode; },1400); });
   var thin=false;
   function onScroll(){ var y=window.pageYOffset||0; var t=thin?y>20:y>70; if(t!==thin){ thin=t; bar.classList.toggle('fyt-xmas-thin',t); } }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
