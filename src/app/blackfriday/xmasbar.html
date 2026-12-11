@@ -278,13 +278,18 @@
   #fyt-xmas-bar .fyt-xmas-halo,#fyt-xmas-bar .fyt-xmas-cta::before{display:none}
 }
 
-/* thin on scroll: decorations fold away and the lockup shrinks */
+/* thin on scroll: a purpose-built slim line replaces the full bar */
 #fyt-xmas-bar{transition:height .25s ease}
-#fyt-xmas-bar .fyt-xmas-in{transition:transform .25s ease}
-#fyt-xmas-bar.fyt-xmas-thin{height:54px}
-#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-in{height:84px;transform:scale(.64);transform-origin:50% 0}
-#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-tree,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-cane,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-gift,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-eb,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-santa,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-lights{display:none}
-@media (max-width:900px){#fyt-xmas-bar.fyt-xmas-thin{height:42px}#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-in{height:64px;transform:scale(.66)}}
+#fyt-xmas-bar .fyt-xmas-slim{display:none}
+#fyt-xmas-bar.fyt-xmas-thin{height:40px}
+#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-in,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-santa,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-lights,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-glow{display:none}
+#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{position:relative;z-index:7;display:flex;align-items:center;justify-content:center;gap:14px;height:100%;padding:0 12px;font:500 14px/1 var(--sans);color:#fff;white-space:nowrap}
+#fyt-xmas-bar .fyt-xmas-slim b{font-family:var(--disp);font-weight:700;letter-spacing:.01em;background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#E9C46A}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sd{width:4px;height:4px;border-radius:50%;background:#E9C46A;opacity:.7}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sc{border:1px dashed rgba(233,196,106,.75);border-radius:6px;padding:4px 8px;font-size:12px;letter-spacing:.12em;color:#FBEFC8;background:rgba(255,255,255,.05);cursor:pointer}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-ss{color:#FF9A8F;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+#fyt-xmas-bar .fyt-xmas-slim a{height:28px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;background:linear-gradient(180deg,#FFF1BF,#E9C46A);color:#1a1405!important;font:700 12.5px/1 var(--sans);text-decoration:none}
+@media (max-width:640px){#fyt-xmas-bar.fyt-xmas-thin{height:38px}#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{gap:10px;font-size:13px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-ss,#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sd2{display:none}}
 </style>
 
 <div id="fyt-xmas-bar" role="region" aria-label="Christmas offer: 50% off, buy 1 get 3, code XMAS">
@@ -517,6 +522,10 @@
     else { bar.classList.remove('fyt-xmas-paused'); startRot(); }
   });
 
+  var slim=document.createElement('div'); slim.className='fyt-xmas-slim';
+  slim.innerHTML='<b>'+esc(T.offNum)+' OFF</b><span>+ Buy 1, Get 3</span><span class="fyt-xmas-sd"></span><button type="button" class="fyt-xmas-sc" id="fyt-xmas-slimcode">'+esc(CONFIG.couponCode)+'</button><span class="fyt-xmas-sd fyt-xmas-sd2"></span><span class="fyt-xmas-ss">Only '+esc(T.spotsNum)+' spots</span><a href="'+esc(CONFIG.ctaUrl)+'">'+esc(T.ctaMini)+'</a>';
+  bar.appendChild(slim);
+  slim.querySelector('.fyt-xmas-sc').addEventListener('click',function(e){ e.preventDefault(); copyCode(); this.textContent=T.copied; var b=this; setTimeout(function(){ b.textContent=CONFIG.couponCode; },1400); });
   var thin=false;
   function onScroll(){ var y=window.pageYOffset||0; var t=thin?y>20:y>70; if(t!==thin){ thin=t; bar.classList.toggle('fyt-xmas-thin',t); } }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
