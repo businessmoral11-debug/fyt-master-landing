@@ -277,6 +277,14 @@
 @media (prefers-reduced-motion:reduce){
   #fyt-xmas-bar .fyt-xmas-halo,#fyt-xmas-bar .fyt-xmas-cta::before{display:none}
 }
+
+/* thin on scroll: decorations fold away and the lockup shrinks */
+#fyt-xmas-bar{transition:height .25s ease}
+#fyt-xmas-bar .fyt-xmas-in{transition:transform .25s ease}
+#fyt-xmas-bar.fyt-xmas-thin{height:54px}
+#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-in{height:84px;transform:scale(.64);transform-origin:50% 0}
+#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-tree,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-cane,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-gift,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-eb,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-santa,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-lights{display:none}
+@media (max-width:900px){#fyt-xmas-bar.fyt-xmas-thin{height:42px}#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-in{height:64px;transform:scale(.66)}}
 </style>
 
 <div id="fyt-xmas-bar" role="region" aria-label="Christmas offer: 50% off, buy 1 get 3, code XMAS">
@@ -496,7 +504,7 @@
     var shown=bar.style.display!=='none';
     var h=shown?Math.round(bar.getBoundingClientRect().height):0;
     root.style.setProperty('--fyt-xmas-h', h+'px');
-    if (CONFIG.stickyMode==='fixed') body.style.paddingTop=(basePad+h)+'px';
+    if (CONFIG.stickyMode==='fixed' && !bar.classList.contains('fyt-xmas-thin')) body.style.paddingTop=(basePad+h)+'px';
   }
   if (window.ResizeObserver){ try{ new ResizeObserver(fit).observe(bar); }catch(e){} }
   window.addEventListener('resize',fit);
@@ -509,6 +517,9 @@
     else { bar.classList.remove('fyt-xmas-paused'); startRot(); }
   });
 
+  var thin=false;
+  function onScroll(){ var y=window.pageYOffset||0; var t=thin?y>20:y>70; if(t!==thin){ thin=t; bar.classList.toggle('fyt-xmas-thin',t); } }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   startRot(); fit();
 })();
 </script>
