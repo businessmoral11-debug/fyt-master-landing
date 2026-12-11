@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { STEP_PLANS, STEP_SIZES, PLATFORM_OPTIONS, getEntry, checkoutUrl, refundLine, planFlag, type StepId, type PlanId, type PlatformId, type PricingEntry } from "@/app/data/pricing";
 import { CM_CODE, CM_OFF, cmGetFor } from "@/app/data/cybermonday";
+import imgMT from "@/assets/live-site/platform-logos/match-trader.png";
+import imgP5 from "@/assets/live-site/platform-logos/platform-5-clear.png";
+const LOGO: Record<string, string> = { "match-trader": imgMT, "platform-5": imgP5 };
 
 const money = (n: number) => "$" + (n % 1 ? n.toFixed(2) : String(n));
 const MODES: { id: StepId; name: string; sub: string }[] = [
@@ -47,7 +50,7 @@ const CSS = `
 .xp-hot .xp-go{background:linear-gradient(180deg,#ffe9a8,#e9c46a);color:#1a1405;box-shadow:0 16px 40px -14px rgba(233,196,106,.95)}
 .xp-card:not(.xp-hot) .xp-go{border:1.5px solid #05070d;color:#05070d}
 .xp-foot{margin-top:18px;text-align:center;font-size:13px;color:#4a5265}
-@media(max-width:720px){.xp-sizes{grid-template-columns:repeat(3,1fr)!important}.xp-sizes button{height:40px}.xp-card ul{grid-template-columns:1fr}.xp-mode button{padding:9px 4px}.xp-row{flex-wrap:nowrap;gap:6px}.xp-seg button{padding:0 10px;font-size:12.5px;height:32px}}
+@media(max-width:720px){.xp-sizes{grid-template-columns:repeat(3,1fr)!important}.xp-sizes button{height:40px}.xp-card ul{grid-template-columns:1fr}.xp-mode button{padding:9px 4px}.xp-row{flex-wrap:wrap;gap:6px}.xp-seg button{padding:0 10px;font-size:12.5px;height:32px}}
 .xp-rib{display:flex;justify-content:center;margin-bottom:14px}
 .xp-rib span{display:inline-flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:999px;background:linear-gradient(90deg,#fff7e0,#fff);border:1px solid #F2D58A;font-size:13px;color:#5a4300;box-shadow:0 10px 24px -16px rgba(200,150,30,.8)}
 .xp-rib b{font-weight:700;color:#7a5200}
@@ -63,6 +66,11 @@ const CSS = `
 .xp-plus{font-size:18px;font-weight:600;color:#c79a2e}
 .xp-more{display:flex;align-items:center;gap:6px;margin:2px auto 16px;border:0;background:none;color:#1560ff;font:600 13.5px inherit;font-family:inherit;cursor:pointer}
 .xp-more i{font-style:normal;transition:transform .2s}.xp-more[aria-expanded=true] i{transform:rotate(180deg)}
+.xp-seg button{display:inline-flex;align-items:center;gap:7px}
+.xp-nc{white-space:nowrap;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;padding:3px 7px;border-radius:999px;background:linear-gradient(180deg,#FFF1BF,#E9C46A);color:#5a3d00}
+.xp-pl{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#05070d}
+.xp-pl img{width:16px;height:16px;object-fit:contain}
+.xp-seg button[aria-pressed=true] .xp-pl{background:#1c2433}
 `;
 
 type B = { t: React.ReactNode };
@@ -70,6 +78,7 @@ function rules(step: StepId, plan: PlanId, e: PricingEntry): { key: B[]; rest: B
   const key: B[] = [];
   if (step === "Instant") key.push({ t: <><b>No evaluation</b>, trade funded straight away</> });
   else key.push({ t: <>Target <b>{e.p1}</b>{step === "2-Step" && e.p2 ? <> then <b>{e.p2}</b></> : null}</> });
+  if (planFlag(plan)) key.push({ t: <><b>No consistency rule</b></> });
   key.push({ t: <>Profit split <b>{e.split}</b></> });
   const rest: B[] = [];
   rest.push({ t: <>Max drawdown <b>{e.maxOverall}</b></> });
@@ -77,17 +86,16 @@ function rules(step: StepId, plan: PlanId, e: PricingEntry): { key: B[]; rest: B
   if (e.time) rest.push({ t: e.time === "None" ? <><b>No time limit</b></> : <>Time limit <b>{e.time}</b></> });
   if (e.minDays) rest.push({ t: e.minDays === "None" ? <><b>No minimum trading days</b></> : <>Min trading days <b>{e.minDays}</b></> });
   if (e.payout) rest.push({ t: <>Payouts <b>{e.payout}</b></> });
-  if (planFlag(plan)) rest.push({ t: <><b>No consistency rule</b></> });
   rest.push({ t: <>{refundLine(plan)}</> });
   return { key, rest };
 }
 
 /** Christmas pricing table (test), in the same style as the FYT 7 landing page table. */
 export function XmasPricing() {
-  const [step, setStep] = useState<StepId>("1-Step");
-  const [size, setSize] = useState(50000);
+  const [step, setStep] = useState<StepId>("2-Step");
+  const [size, setSize] = useState(100000);
   const [platform, setPlatform] = useState<PlatformId>("match-trader");
-  const [plan, setPlan] = useState<PlanId>("classic");
+  const [plan, setPlan] = useState<PlanId>("prime");
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const copy = () => { try { void navigator.clipboard.writeText(CM_CODE); } catch { /* ignore */ } setCopied(true); window.setTimeout(() => setCopied(false), 1500); };
@@ -115,10 +123,10 @@ export function XmasPricing() {
         </div>
         <div className="xp-row">
           <div className="xp-seg" role="group" aria-label="Plan">
-            {plans.map((p) => <button key={p.id} type="button" aria-pressed={planId === p.id} onClick={() => setPlan(p.id)}>{p.label}</button>)}
+            {plans.map((p) => <button key={p.id} type="button" aria-pressed={planId === p.id} onClick={() => setPlan(p.id)}>{p.label}{planFlag(p.id) && <em className="xp-nc">No consistency</em>}</button>)}
           </div>
           <div className="xp-seg" role="group" aria-label="Platform">
-            {PLATFORM_OPTIONS.map((p) => <button key={p.id} type="button" aria-pressed={platform === p.id} onClick={() => setPlatform(p.id)}>{p.label}</button>)}
+            {PLATFORM_OPTIONS.map((p) => <button key={p.id} type="button" aria-pressed={platform === p.id} onClick={() => setPlatform(p.id)}><span className="xp-pl"><img src={LOGO[p.id]} alt="" /></span>{p.label}</button>)}
           </div>
         </div>
         <div className="xp-grid">
@@ -129,7 +137,7 @@ export function XmasPricing() {
             const r = rules(step, pl.id, e);
             return (
               <div className="xp-card xp-hot">
-                <div className="xp-top"><div className="xp-k">{pl.label} &middot; {sz / 1000}K</div></div>
+                <div className="xp-top"><div className="xp-k">{pl.label}{planFlag(pl.id) ? " · No consistency" : ""} &middot; {sz / 1000}K</div></div>
                 <div className="xp-pr"><div className="xp-big">{money(e.priceNew)}<small>today</small></div><div className="xp-was"><s>{money(e.priceOld)}</s><em className="xp-off">{CM_OFF}% off</em></div></div>
                 <div className="xp-acc">
                   <div className="xp-acc-l">You get {get} accounts instantly</div>
