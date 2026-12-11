@@ -6,10 +6,10 @@ import imgP5 from "@/assets/live-site/platform-logos/platform-5-clear.png";
 const LOGO: Record<string, string> = { "match-trader": imgMT, "platform-5": imgP5 };
 
 const money = (n: number) => "$" + (n % 1 ? n.toFixed(2) : String(n));
-const MODES: { id: StepId; name: string; sub: string }[] = [
-  { id: "1-Step", name: "One-Step", sub: "One phase" },
-  { id: "2-Step", name: "Two-Step", sub: "Two phases" },
-  { id: "Instant", name: "Instant", sub: "No evaluation" },
+const MODES: { id: StepId; name: string; sub: string; tag?: string }[] = [
+  { id: "1-Step", name: "1-Step", sub: "One phase", tag: "Recommended" },
+  { id: "2-Step", name: "2-Step", sub: "Two phases" },
+  { id: "Instant", name: "Instant", sub: "No evaluation", tag: "Popular" },
 ];
 
 const CSS = `
@@ -71,6 +71,10 @@ const CSS = `
 .xp-pl{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#05070d}
 .xp-pl img{width:16px;height:16px;object-fit:contain}
 .xp-seg button[aria-pressed=true] .xp-pl{background:#1c2433}
+.xp-mode{margin-top:14px}
+.xp-mode button{position:relative}
+.xp-tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#05070d;color:#fff;box-shadow:0 4px 10px -4px rgba(0,0,0,.4)}
+.xp-tag-hot{background:linear-gradient(180deg,#FFF1BF,#E9C46A);color:#5a3d00}
 `;
 
 type B = { t: React.ReactNode };
@@ -113,7 +117,7 @@ export function XmasPricing() {
         <h2>Pick your size.</h2>
         <div className="xp-mode" role="group" aria-label="Model">
           {MODES.map((m) => (
-            <button key={m.id} type="button" aria-pressed={step === m.id} onClick={() => setStep(m.id)}><b>{m.name}</b><span>{m.sub}</span></button>
+            <button key={m.id} type="button" aria-pressed={step === m.id} onClick={() => setStep(m.id)}>{m.tag && <em className={"xp-tag" + (m.tag === "Popular" ? " xp-tag-hot" : "")}>{m.tag}</em>}<b>{m.name}</b><span>{m.sub}</span></button>
           ))}
         </div>
         <div className="xp-sizes" role="group" aria-label="Account size" style={{ gridTemplateColumns: `repeat(${sizes.length},1fr)` }}>
