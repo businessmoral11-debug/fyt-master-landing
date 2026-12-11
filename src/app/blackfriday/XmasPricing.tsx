@@ -52,7 +52,7 @@ const CSS = `
 .xp-foot{margin-top:18px;text-align:center;font-size:13px;color:#4a5265}
 @media(max-width:720px){.xp-sizes{grid-template-columns:repeat(3,1fr)!important}.xp-sizes button{height:40px}.xp-card ul{grid-template-columns:1fr}.xp-mode button{padding:9px 4px}.xp-row{flex-wrap:wrap;gap:6px}.xp-seg button{padding:0 10px;font-size:12.5px;height:32px}}
 .xp-rib{display:flex;justify-content:center;margin-bottom:14px}
-.xp-rib span{display:inline-flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:999px;background:linear-gradient(90deg,#fff7e0,#fff);border:1px solid #F2D58A;font-size:13px;color:#5a4300;box-shadow:0 10px 24px -16px rgba(200,150,30,.8)}
+.xp-rib span{display:inline-flex;flex-wrap:wrap;justify-content:center;text-align:center;align-items:center;gap:6px 10px;padding:7px 8px 7px 14px;border-radius:999px;background:linear-gradient(90deg,#fff7e0,#fff);border:1px solid #F2D58A;font-size:13px;color:#5a4300;box-shadow:0 10px 24px -16px rgba(200,150,30,.8)}
 .xp-rib b{font-weight:700;color:#7a5200}
 .xp-rib button{border:1px dashed #d9a93a;background:#fffaf0;border-radius:999px;padding:4px 10px;font:700 12px inherit;font-family:inherit;letter-spacing:.12em;color:#7a5200;cursor:pointer}
 .xp-acc{margin-top:16px;padding:12px;border-radius:16px;background:#F6F8FC;border:1px solid #E6EAF1}
@@ -113,7 +113,7 @@ export function XmasPricing() {
       <style>{CSS}</style>
       <div aria-hidden="true" className="xp-lights" />
       <div className="xp-in">
-        <div className="xp-rib"><span>&#127876; Christmas: <b>{CM_OFF}% off</b> + <b>Buy 1, Get 3</b><button type="button" onClick={copy}>{copied ? "COPIED" : CM_CODE}</button></span></div>
+        <div className="xp-rib"><span>&#127876; Christmas: <b>{CM_OFF}% off</b> + <b>Buy 1, Get 3</b> + <b>6% instant cashback</b><button type="button" onClick={copy}>{copied ? "COPIED" : CM_CODE}</button></span></div>
         <h2>Pick your size.</h2>
         <div className="xp-mode" role="group" aria-label="Model">
           {MODES.map((m) => (
