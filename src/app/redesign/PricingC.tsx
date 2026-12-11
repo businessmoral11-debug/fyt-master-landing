@@ -18,6 +18,7 @@ import { BlackFridaySummary } from "@/app/blackfriday/BlackFridaySummary";
 import { useBfTiers, useFlash } from "@/app/data/flash";
 import { CM_ON, sizeTier } from "@/app/data/cybermonday";
 import { BOGO_ON } from "@/app/data/bogo";
+import { XmasPricing } from "@/app/blackfriday/XmasPricing";
 import { HALLOWEEN_CODE, HALLOWEEN_END, HALLOWEEN_OFF, TREATS, TREAT_PICKS, halloweenStage, isHalloweenLive, withHalloween, type TreatId } from "@/app/data/halloween";
 
 const STEPS: StepId[] = ["1-Step", "2-Step", "Instant"];
@@ -1988,7 +1989,7 @@ function MobileTwo({ p, heading, compare, setCompare, openSheet }: LayoutProps) 
   );
 }
 
-export function ChallengePricing({ heading }: { heading?: ReactNode }) {
+function ChallengePricingOriginal({ heading }: { heading?: ReactNode }) {
   const p = usePick();
   const reduce = useReducedMotion();
   const first = useRef(true);
@@ -2033,4 +2034,9 @@ export function ChallengePricing({ heading }: { heading?: ReactNode }) {
       <AnimatePresence>{sheet && <TreatSheet p={p} onClose={() => setSheet(false)} />}</AnimatePresence>
     </section>
   );
+}
+
+
+export function ChallengePricing({ heading }: { heading?: ReactNode }) {
+  return CM_ON ? <XmasPricing /> : <ChallengePricingOriginal heading={heading} />;
 }

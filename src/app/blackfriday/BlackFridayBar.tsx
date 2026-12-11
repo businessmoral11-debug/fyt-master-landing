@@ -74,7 +74,7 @@ function CmBar() {
     if (!el || el.dataset.ready) return;
     el.dataset.ready = "1";
     (window as unknown as { FYT_XMAS_CONFIG?: Record<string, unknown> }).FYT_XMAS_CONFIG = {
-      stickyMode: "none", couponCode: CM_CODE, ctaUrl: "#fyt-bf-picker",
+      stickyMode: "fixed", couponCode: CM_CODE, ctaUrl: "#fyt-bf-picker",
     };
     const html = cmHtml.replace(/<!--[\s\S]*?-->/g, "");
     el.innerHTML = html.replace(/<script>[\s\S]*?<\/script>/g, "");

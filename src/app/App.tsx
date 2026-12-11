@@ -21,6 +21,7 @@ import { heroSweepCss } from "@/app/motion/heroSweep";
 import { HERO_CONTENT, KEY_METRICS, NAV_LINKS, FOOTER_COLUMNS, FOOTER_LINKS, FAQ_ITEMS } from "@/app/data/liveSiteContent";
 import { CM_ON, CM_OFF } from "@/app/data/cybermonday";
 import { BOGO_ON, BOGO_COUNTDOWN_TO } from "@/app/data/bogo";
+import { SnowLayer } from "@/app/blackfriday/SnowLayer";
 import { PROMO_BENEFITS, PROMO_CODE, PROMO_DEAL_LINE, PROMO_DEAL_SHORT, PROMO_DEADLINE, formatHoursLeft } from "@/app/data/promoBanner";
 import { HalloweenPromoBar } from "@/app/HalloweenPromoBar";
 import { DiwaliPromoBar } from "@/app/diwali/DiwaliPromoBar";
@@ -1687,7 +1688,7 @@ function SiteHeader({ children }: { children: ReactNode }) {
 
   return (
     <HeaderModeContext.Provider value={mode}>
-      <div ref={ref} className="fixed inset-x-0 top-0 z-40 w-full">
+      <div ref={ref} className="fixed inset-x-0 top-0 z-40 w-full" style={{ top: "var(--fyt-xmas-h, 0px)" }}>
         {children}
       </div>
       <div aria-hidden="true" className="w-full shrink-0" style={{ height: spacer }} />
@@ -1706,6 +1707,7 @@ export default function App() {
   return (
     <div className="bg-[#070810] content-stretch flex flex-col items-start relative w-full min-h-screen">
       <CursorSpotlight />
+      <SnowLayer />
       <SiteHeader>
         <DesktopTopDisclaimer />
         <PromoSlot />
