@@ -90,7 +90,7 @@ function rules(step: StepId, plan: PlanId, e: PricingEntry): { key: B[]; rest: B
   if (e.time) rest.push({ t: e.time === "None" ? <><b>No time limit</b></> : <>Time limit <b>{e.time}</b></> });
   if (e.minDays) rest.push({ t: e.minDays === "None" ? <><b>No minimum trading days</b></> : <>Min trading days <b>{e.minDays}</b></> });
   if (e.payout) rest.push({ t: <>Payouts <b>{e.payout}</b></> });
-  rest.push({ t: <>{refundLine(plan)}</> });
+  if (step !== "Instant") rest.push({ t: <>{refundLine(plan)}</> });
   return { key, rest };
 }
 
