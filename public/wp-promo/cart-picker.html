@@ -578,12 +578,13 @@
                 // same list prices + 1 free bonus account + free drawdown reset + first payout on demand.
                 let bogo = now >= CM_END;
                 try { if (/[?&]bogo=1(&|$)/.test(location.search)) localStorage.setItem("fyt_bogo_preview", "1"); bogo = bogo || !!window.FYT_BOGO || localStorage.getItem("fyt_bogo_preview") === "1"; } catch (e) {}
+                // Christmas (XMAS) after BOGO35 ended on 11 Dec 2026: 50% off + Buy 1 Get 3 Instantly (5K and 10K: Buy 1 Get 2).
                 if (bogo) return Object.assign({}, r, {
-                    code: "BOGO35",
-                    url: (r.url || "") + (r.url ? "&coupon=BOGO35" : ""),
+                    code: "XMAS",
+                    url: (r.url || "") + (r.url ? "&coupon=XMAS" : ""),
                     priceOld: list,
-                    priceNew: Math.round(list * 0.65 * 100) / 100,
-                    coupon: "35% off + 1 Bonus Account + Free Drawdown Reset + First Payout on Demand"
+                    priceNew: Math.round(list * 0.5 * 100) / 100,
+                    coupon: "Christmas: 50% off + Buy 1 Get " + (S.amount >= 25000 ? 3 : 2) + " Instantly"
                 });
                 if (cm) return Object.assign({}, r, {
                     code: "CYBERMONDAY",
@@ -597,8 +598,8 @@
                     url: (r.url || "") + (r.url ? "&coupon=BLACKFRIDAY" : ""),
                     priceOld: list,
                     priceNew: Math.round(list * (flash ? 0.4 : 0.5) * 100) / 100,
-                    coupon: flash ? "Black Friday Upgraded: 60% off + 1 Bonus Account + Daily 100K Giveaway Entry"
-                                  : "50% off + 1 Bonus Account + Daily 100K Giveaway Entry"
+                    coupon: flash ? "Black Friday Upgraded: 60% off + 1 Bonus Account"
+                                  : "50% off + 1 Bonus Account"
                 });
             }
             return Object.assign({}, r, { priceNew: r.priceOld, coupon: "", code: "" });
