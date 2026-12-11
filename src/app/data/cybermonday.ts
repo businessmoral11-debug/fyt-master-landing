@@ -28,7 +28,7 @@ export const CM_LAYOUT_DEFAULT: "a" | "b" = "a";
 
 export const CM_TIERS = [{ buy: 1, off: CM_OFF, get: 3 }];
 /** 25K and above: 2 bonus accounts (Buy 1 Get 3). 5K and 10K: 1 bonus account (Buy 1 Get 2). */
-export const CM_BIG_FROM = 0;
+export const CM_BIG_FROM = 25000;
 export function cmGetFor(size: number): number { return size > 0 && size < CM_BIG_FROM ? 2 : 3; }
 /** Bundle for an account size: during Cyber Monday small sizes get one bonus account less. */
 export function sizeTier<T extends { buy: number; get: number }>(t: T, size: number): T {
