@@ -11,7 +11,7 @@ import { useEffect, useState } from "react";
  *  "preview"  only a browser that opened the site once with ?cm=1 (?cm=off turns it off again)
  *  "live"     everyone between CM_START and CM_END (preview browsers see it any time before CM_END)
  */
-export const CM_MODE: "off" | "preview" | "live" = "preview";
+export const CM_MODE: "off" | "preview" | "live" = "live";
 export const CM_CODE = "XMAS";
 export const CM_OFF = 50;
 /** Live 30 Nov 2026 12:00 PM IST. Extended on demand by 72 hours: now until 4 Dec 2026 1:00 PM IST (2:30 AM New York). */

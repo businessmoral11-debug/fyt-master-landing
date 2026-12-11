@@ -47,7 +47,7 @@ export function priceBump(size: number): number {
   if (size <= 10000) return 9;
   if (size <= 25000) return 10;
   if (size <= 50000) return 5;
-  return -10; // Christmas test: 100K and 200K -10 USD
+  return 0;
 }
 
 export function salePrice(priceOld: number): number {
