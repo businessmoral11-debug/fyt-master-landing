@@ -337,6 +337,7 @@ describe("FOOTER_COLUMNS", () => {
         heading: "COMPANY",
         items: [
           { label: "FAQ", href: "https://fundingyourtrades.com/faq/" },
+          { label: "Facts", href: "https://fundingyourtrades.com/facts/" },
           { label: "Affiliate", href: "https://fundingyourtrades.com/affiliate-registration/" },
           { label: "Contact", href: "https://fundingyourtrades.com/contact/" },
         ],
