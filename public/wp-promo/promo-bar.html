@@ -711,15 +711,15 @@
       heroA:       'Buy 1,',
       heroB:       'Get 3',
       spotsPre:    'Only',                // [BRIAN TO CONFIRM]
-      spotsNum:    '250',
-      spotsWord:   'spots',
+      spotsNum:    '150',
+      spotsWord:   'spots left',
       codeLabel:   'Code',
       copied:      'Copied',
       copyHint:    'Tap to copy',         // [BRIAN TO CONFIRM]
       cta:         'Claim 50% Off',       // [BRIAN TO CONFIRM]
       ctaShort:    'Claim Offer',         // [BRIAN TO CONFIRM]
       ctaMini:     'Claim',
-      srLine:      'Christmas offer: 50 percent off, buy 1 get 3, only 250 spots, with code XMAS.'
+      srLine:      'Christmas offer: 50 percent off, buy 1 get 3, only 150 spots left, with code XMAS.'
     }
   };
   /* Optional override without editing this file: set window.FYT_XMAS_CONFIG = {...} before this snippet. */
@@ -866,7 +866,7 @@
   });
 
   var slim=document.createElement('div'); slim.className='fyt-xmas-slim';
-  slim.innerHTML='<span class="fyt-xmas-sl"></span><svg class="fyt-xmas-gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2" fill="#E9C46A"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#F6E2A3"/><rect x="10.6" y="7" width="2.8" height="14" fill="#C0392B"/><path d="M12 7C9 2 5 4 7.5 7M12 7c3-5 7-3 4.5 0" stroke="#C0392B" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="fyt-xmas-o">'+esc(T.offNum)+'<small>OFF</small></span><span class="fyt-xmas-dm"></span><span class="fyt-xmas-h">BUY 1, GET <i>3</i></span><span class="fyt-xmas-in2">instantly</span><span class="fyt-xmas-sp2">Only <b>'+esc(T.spotsNum)+'</b> spots</span><a href="'+esc(CONFIG.ctaUrl)+'"><span class="fyt-xmas-cl2">'+esc(T.cta)+'</span><span class="fyt-xmas-cs">'+esc(T.ctaMini)+'</span> &rarr;</a>';
+  slim.innerHTML='<span class="fyt-xmas-sl"></span><svg class="fyt-xmas-gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2" fill="#E9C46A"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#F6E2A3"/><rect x="10.6" y="7" width="2.8" height="14" fill="#C0392B"/><path d="M12 7C9 2 5 4 7.5 7M12 7c3-5 7-3 4.5 0" stroke="#C0392B" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="fyt-xmas-o">'+esc(T.offNum)+'<small>OFF</small></span><span class="fyt-xmas-dm"></span><span class="fyt-xmas-h">BUY 1, GET <i>3</i></span><span class="fyt-xmas-in2">instantly</span><span class="fyt-xmas-sp2">Only <b>'+esc(T.spotsNum)+'</b> '+esc(T.spotsWord)+'</span><a href="'+esc(CONFIG.ctaUrl)+'"><span class="fyt-xmas-cl2">'+esc(T.cta)+'</span><span class="fyt-xmas-cs">'+esc(T.ctaMini)+'</span> &rarr;</a>';
   bar.appendChild(slim);
   var thin=false;
   function onScroll(){ var y=window.pageYOffset||0; var t=thin?y>20:y>70; if(t!==thin){ thin=t; bar.classList.toggle('fyt-xmas-thin',t); } }
