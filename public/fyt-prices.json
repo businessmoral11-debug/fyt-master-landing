@@ -1,0 +1,246 @@
+{
+ "schema": 1,
+ "fetched": "2026-12-22T16:06:49+00:00",
+ "firms": {
+  "FundingPips": {
+   "model": "2 Step Standard · 5% daily",
+   "fee": 652,
+   "deal": null,
+   "source": "Prop Firm Center",
+   "asOf": "2026-12-22",
+   "status": "Matched"
+  },
+  "FTMO": {
+   "model": "2-Step · US",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "Stale, unverified or different rules"
+  },
+  "The5ers": {
+   "model": "High Stakes · New",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "Stale, unverified or different rules"
+  },
+  "FundedNext": {
+   "model": "Stellar 2-Step",
+   "fee": 549.99,
+   "deal": null,
+   "source": "Prop Firm Center",
+   "asOf": "2026-12-22",
+   "status": "Matched"
+  },
+  "FundingTraders": {
+   "model": "2-Step Day",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "No matching USD plan"
+  },
+  "Alpha Capital Group": {
+   "model": "Alpha Pro 8% · On demand",
+   "fee": 527,
+   "deal": null,
+   "source": "Prop Firm Center",
+   "asOf": "2026-12-22",
+   "status": "Matched"
+  },
+  "Blueberry Funded": {
+   "model": "Prime",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "Large price difference, no corroboration"
+  },
+  "BrightFunded": {
+   "model": "2-Step Bright",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "Stale, unverified or different rules"
+  },
+  "AquaFunded": {
+   "model": "2 Step Standard",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "Stale, unverified or different rules"
+  },
+  "Goat Funded Trader": {
+   "model": "2 Step GOAT",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "Large price difference, no corroboration"
+  },
+  "FXIFY": {
+   "model": "2-Phase Pro",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "Stale, unverified or different rules"
+  },
+  "Funded Trading Plus": {
+   "model": "2-Step Classic",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "Large price difference, no corroboration"
+  },
+  "City Traders Imperium": {
+   "model": "2-Step",
+   "fee": 549,
+   "deal": null,
+   "source": "Prop Firm Center",
+   "asOf": "2026-12-22",
+   "status": "Matched"
+  },
+  "FundedElite": {
+   "model": "LITE 2-Step",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "No matching USD plan"
+  },
+  "FunderPro": {
+   "model": "Classic",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "Stale, unverified or different rules"
+  },
+  "ThinkCapital": {
+   "model": "Dual Step Intraday",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "Stale, unverified or different rules"
+  },
+  "Maven Trading": {
+   "model": "Standard 2-Step",
+   "fee": 440,
+   "deal": null,
+   "source": "Prop Firm Center",
+   "asOf": "2026-12-22",
+   "status": "Matched"
+  },
+  "FundedFirm": {
+   "model": "2-Step",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "No matching USD plan"
+  },
+  "Instant Funding": {
+   "model": "Two-Phase",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "No matching USD plan"
+  },
+  "FX2 Funding": {
+   "model": "2-Step Fixed",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "Stale, unverified or different rules"
+  },
+  "FTUK": {
+   "model": "Two-Step Forex",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "No matching USD plan"
+  },
+  "Blue Guardian": {
+   "model": "2 Step Standard",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "Large price difference, no corroboration"
+  },
+  "Fintokei": {
+   "model": "ProTrader",
+   "fee": 529,
+   "deal": null,
+   "source": "Prop Firm Center",
+   "asOf": "2026-12-22",
+   "status": "Matched"
+  },
+  "Traderscale": {
+   "model": "Pro 2.0",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "No matching USD plan"
+  },
+  "Top One Trader": {
+   "model": "2-Step Pro V2",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "Large price difference, no corroboration"
+  },
+  "Funding Frontier": {
+   "model": "2-Step Classic",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "No matching USD plan"
+  },
+  "TradingPLUS": {
+   "model": "Two-Step",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "No matching USD plan"
+  },
+  "For Traders": {
+   "model": "Two-Step Pro",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "No matching USD plan"
+  },
+  "PipFarm": {
+   "model": "Swing",
+   "fee": null,
+   "deal": null,
+   "source": null,
+   "asOf": null,
+   "status": "No matching USD plan"
+  },
+  "FundingRock": {
+   "model": "2-Step",
+   "fee": 350,
+   "deal": null,
+   "source": "PropFirmMap",
+   "asOf": "2026-12-10",
+   "status": "Matched"
+  }
+ }
+}
