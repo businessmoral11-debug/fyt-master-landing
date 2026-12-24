@@ -26,7 +26,7 @@ const firms=[
 {"name": "FundingTraders", "model": "2-Step Day", "p1": 10, "p2": 5, "daily": 5, "max": 10, "days": "None", "split": "80%", "note": "Day accounts close most positions at the end of the day. Swing accounts have a different day minimum. Higher splits require add-ons.", "links": ["https://fundingtraders.com/help/en/articles/17589312-2-step-day-swing", "https://propfirmbridge.com/education/fundingtraders-coupon-code-bridge-price-every-account"], "alias": "", "fee": 669},
 {"name": "Alpha Capital Group", "model": "Alpha Pro 8% · On demand", "p1": 8, "p2": 5, "daily": 4, "max": 8, "days": "3 days", "split": "80%", "note": "This plan uses a balance-based daily limit. The 10% version has different loss limits. On-demand accounts offer an optional 90% split.", "links": ["https://help.alphacapitalgroup.uk/en/articles/8420429-alpha-pro-8-10", "https://alphacapitalgroup.uk/posts/alpha-pro-explained", "https://bestprops.com/programs/alpha-capital/alpha-pro-8/100k/"], "alias": "ACG", "fee": 527},
 {"name": "Blueberry Funded", "model": "Prime", "p1": 8, "p2": 6, "daily": 4, "max": 10, "days": "3 profitable", "split": "80%", "note": "For purchases from 17 August 2026, each qualifying day requires a gain of at least 0.5% of the initial balance. This fee reflects the advertised list price. The reset page may show a different amount.", "links": ["https://help.blueberryfunded.com/en/articles/12136509-what-is-the-prime-challenge", "https://help.blueberryfunded.com/en/articles/9550580-do-you-have-minimum-trading-days", "https://proptested.com/firms/blueberry-funded/pricing"], "alias": "BBF", "fee": 893},
-{"name": "BrightFunded", "model": "2-Step Bright", "p1": 8, "p2": 5, "daily": 4, "max": 8, "days": "3 profitable", "split": "80%", "note": "Each qualifying day requires at least 0.5% net profit. The maximum loss limit is static. A 90% split is optional. The reference fee is a USD estimate of the €477 price at about $1.09 per euro.", "links": ["https://help.brightfunded.com/en/articles/18450320-2-step-bright-evaluation-rules", "https://propdesknews.com/firms/brightfunded/"], "alias": "", "fee": "≈$518"},
+{"name": "BrightFunded", "model": "2-Step Bright", "p1": 8, "p2": 5, "daily": 4, "max": 8, "days": "3 profitable", "split": "80%", "note": "Each qualifying day requires at least 0.5% net profit. The maximum loss limit is static. A 90% split is optional. The reference fee is a USD estimate of the €477 price at about $1.09 per euro.", "links": ["https://help.brightfunded.com/en/articles/18450320-2-step-bright-evaluation-rules", "https://propdesknews.com/firms/brightfunded/"], "alias": "", "fee": 518},
 {"name": "AquaFunded", "model": "2 Step Standard", "p1": 8, "p2": 5, "daily": 5, "max": 8, "days": "3 profitable", "split": "90%", "note": "Each qualifying day needs at least 0.5% profit. The daily reset uses the higher of balance and equity.", "links": ["https://help.aquafunded.com/en/articles/15281226-2-step-standard", "https://propfirmtrading.net/reviews/aquafunded"], "alias": "", "fee": 472.98},
 {"name": "Goat Funded Trader", "model": "2 Step GOAT", "p1": 8, "p2": 6, "daily": 4, "max": 10, "days": "3 valid days", "split": "80%", "note": "This is the GOAT model. The funded payout cycle has separate day and risk requirements.", "links": ["https://help.goatfundedtrader.com/en/articles/14022951-2-step-goat-model", "https://futurespropfirmoffers.com/deals/goat-funded-trader-discount-code"], "alias": "GFT", "fee": 478},
 {"name": "FXIFY", "model": "2-Phase Pro", "p1": 4, "p2": 8, "daily": 4, "max": 8, "days": "3 profitable", "split": "80%", "note": "The second target is higher than the first. Each qualifying day requires at least 0.5% profit.", "links": ["https://fxify.com/blog/introducing-fxify-2-phase-pro/"], "alias": "", "fee": 599},
@@ -139,7 +139,7 @@ li svg{width:20px;height:20px;padding:3px;stroke-width:2.8;background:#2b92ff2b;
 .field input::placeholder{font-weight:450;color:#9aaac2}
 .field>svg{width:21px;height:21px}.field button{height:54px;padding:0 16px 0 0}
 .count{font-size:12px;font-weight:500;color:#bac9dd;padding-right:13px;border-right:1px solid var(--line)}
-.menu{position:absolute;left:0;right:0;top:calc(100% + 7px);border:1px solid #364b6c;border-radius:15px;background:#0f192b;box-shadow:0 18px 45px #010510ad;padding:6px;max-height:292px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#354763 transparent}
+.menu{position:absolute;left:0;right:0;top:calc(100% + 7px);border:1px solid #364b6c;border-radius:15px;background:#0f192b;box-shadow:0 18px 45px #010510ad;padding:6px;max-height:228px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#354763 transparent}
 .opt{padding:12px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;line-height:1.35;font-size:15px}
 .opt span{font-size:12px;color:#98adc9;text-align:right}
 .opt.active,.opt:hover{background:#1c3456}.opt[aria-selected=true]{color:#85c1ff}.opt.active span{color:#c6dcff}
@@ -158,7 +158,7 @@ tbody tr:last-child>*{border-bottom-color:transparent}tbody tr:last-child td:nth
 tbody tr:hover{background:#c0d9ff06}
 th .row{display:flex;gap:10px}th svg{color:#8395b3;width:16px;height:16px}
 .delta{display:block;color:#91cdff;font-size:11px;font-weight:520;letter-spacing:-.01em;margin-top:3px}.delta:empty{display:none}tbody td:last-child{color:#e4ebf5}
-.dataLine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin:15px 0 0;font-size:12px;color:#abbbd0}
+.dataLine{display:none;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin:15px 0 0;font-size:12px;color:#abbbd0}
 #deal{color:#b4d9ff}.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;margin-top:20px;padding-top:17px;border-top:1px solid var(--line)}
 summary,.actions button{font-size:13px;font-weight:530;color:#9dccff;list-style:none;gap:7px;line-height:1.5}
 summary::-webkit-details-marker{display:none}
@@ -182,7 +182,7 @@ footer .fine:last-child{flex:1;text-align:right;min-width:min(100%,340px)}
 <defs><linearGradient id="fade"><stop stop-color="#1879ff" stop-opacity=".38"/><stop offset=".32" stop-color="#368cff" stop-opacity="0"/><stop offset=".68" stop-color="#348bff" stop-opacity="0"/><stop offset="1" stop-color="#318aff" stop-opacity=".34"/></linearGradient></defs>
 <g fill="none" stroke="url(#fade)" stroke-width=".85">${Array.from({length:28},(_,i)=>'<path d="M-40 '+(40+6*i)+' C220 '+(48+8*i)+' 200 '+(334-7*i)+' 530 '+(270-i*2)+' S1050 '+(100+i*8)+' 1230 '+(168+i*3)+' S1450 '+(62+i*2)+' 1560 '+(65+i*8)+'"/>').join('')}</g></svg>
 <div class="wrap">
-<header><h2 id="heading">How does <span>FYT compare?</span></h2><p>Compare two-step challenges from 30 prop firms, side by side.</p></header>
+<header><h2 id="heading">How does <span>FYT compare?</span></h2><p>Pick any prop firm and see how its $100K two-step challenge stacks up against FYT.</p></header>
 <div class="grid">
 <article class="panel offer" aria-label="FundingYourTrades two-step Prime offer">
   <div class="ohead"><div class="row brand">${icon('layers')}FundingYourTrades</div><span class="badge">2-Step Prime</span></div>
@@ -234,8 +234,8 @@ footer .fine:last-child{flex:1;text-align:right;min-width:min(100%,340px)}
 </article>
 <article class="panel compare" aria-label="Challenge comparison">
  <div class="search">
-   <div class="field">${icon('search')}<input id="pick" type="text" role="combobox" aria-autocomplete="list" aria-label="Search 30 prop firms" aria-controls="options" aria-expanded="false" spellcheck="false" autocomplete="off" placeholder="Search prop firms" value="FundingPips">
-   <span class="count">30 firms</span><button id="toggle" type="button" aria-label="Show or hide firms" aria-controls="options">${icon('down')}</button></div>
+   <div class="field">${icon('search')}<input id="pick" type="text" role="combobox" aria-autocomplete="list" aria-label="Search prop firms" aria-controls="options" aria-expanded="false" spellcheck="false" autocomplete="off" placeholder="Search prop firms" value="FundingPips">
+   <button id="toggle" type="button" aria-label="Show or hide firms" aria-controls="options">${icon('down')}</button></div>
    <div class="menu" id="options" role="listbox" aria-label="Prop firms" hidden></div>
  </div>
  <div aria-live="polite" class="sr" id="live"></div>
@@ -267,6 +267,8 @@ footer .fine:last-child{flex:1;text-align:right;min-width:min(100%,340px)}
 <footer><div class="fine">Rules · ${checked} · <span id="report"></span></div><div class="fine">Trading is simulated. Fees and rules can change. Confirm the final offer at checkout.</div></footer>
 </div>
 </section>`;
+for(let i=firms.length-1;i>=0;i--){if(typeof firms[i].fee!=='number')firms.splice(i,1)}
+const DEFAULT_OFFER={size:100000,list:449,price:224.5,bonuses:2,code:'XMAS',preview:true};
 const pick=$('#pick'), menu=$('#options'),live=$('#live'),field=$('#cost');
 let chosen=firms[0], shown=[],pos=-1,offer=null, timer,manual=false,copyTimer;
 const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
@@ -276,16 +278,16 @@ const set=(selector,t)=>$(selector).textContent=t;
 const list=()=>offer?.list||449;
 function draw(){
  const info=daily(chosen);
- const f={...chosen,fee:info?.fee??null};
+ const f={...chosen,fee:typeof chosen.fee==='number'?chosen.fee:(info?.fee??null)};
  const promo=info?.deal;
  const good=promo&&typeof promo.text==='string'&&Date.parse(promo.until)>Date.now()&&feeStamp()<86400000;
  const stamp=info?info.source+' · '+info.asOf:'No current price match';
- set('#freshness',stamp);
- set('#deal',good?promo.text.slice(0,64):'No confirmed offer');
- set('#report',available()?'Price feeds checked '+pricing.fetched.slice(0,10)+' UTC':'Price feed unavailable or expired');
+ set('#freshness','');
+ set('#deal','');
+ set('#report','Other firms: $100K list price before their promo codes, checked December 2026');
  
  set('#firm',f.name);set('#plan',f.model);
- const rows=[['tag','$100K list fee',offer?money(list()):'See FYT',typeof f.fee==='number'?money(f.fee):f.fee],
+ const rows=[['tag','$100K price',offer?money(offer.price):money(list()),typeof f.fee==='number'?money(f.fee):f.fee],
  ['split','Profit split','95%',f.split],['calendar','Min. days per phase','None',f.days],
  ['day','Daily loss limit','6%',pct(f.daily)],['shield','Max. loss','10%',pct(f.max)],
  ['target','Phase 1 target','10%',pct(f.p1)],['target','Phase 2 target','6%',pct(f.p2)]];
@@ -293,9 +295,9 @@ function draw(){
  const tr=document.createElement('tr'),th=document.createElement('th');
  th.scope='row';th.innerHTML='<span class="row">'+icon(symbol)+key+'</span>';tr.append(th);
  const ours=tr.insertCell();ours.textContent=a;
- if(offer&&i===0&&typeof f.fee==='number'&&f.fee!==list()){
+ if(offer&&i===0&&typeof f.fee==='number'&&f.fee>offer.price){
  const diff=document.createElement('span'); diff.className='delta';
- diff.textContent=money(Math.round(Math.abs(f.fee-list())*100)/100)+(f.fee>list()?' lower':' higher');
+ diff.textContent=money(Math.round((f.fee-offer.price)*100)/100)+' less';
  ours.append(diff);
  }
  const cell=tr.insertCell();
@@ -378,7 +380,7 @@ function update(o){
  set('#offerLabel',o?'$100K challenge':'Two-step challenge');set('#promo',pctOff?pctOff+'% off':'$100K');
  set('#bonus',o?.bonuses?'+'+o.bonuses+' bonus account'+(o.bonuses===1?'':'s'):'Prime evaluation');
  set('#price',o?money(o.price):'View pricing');set('#was',money(list()));$('#was').hidden=!pctOff;
- set('#priceCaption',o?(o.preview?'Offer on Dec 22, 2026':'Challenge fee'):'See current checkout fee');
+ set('#priceCaption',o?'With code XMAS + '+(o.bonuses||0)+' free accounts':'');
  $('.code').hidden=!o?.code;copyLabel();
  set('#conditions',o?.code==='XMAS'&&o.bonuses?'Bonus accounts have a 70% split and a 14-day wait for the first payout request.':'Check current pricing and eligibility.');
  set('#cta span',o?'Get my $100K challenge':'View current offers');
@@ -407,7 +409,7 @@ function readCard(){
  const listPrice=panel?.querySelector('.xp-was')?.innerText?.match(/\$([\d,.]+)/);
  const title=text.match(/PRIME[^\n]*\b100K\b/i);
  const active=Array.from(panel?.querySelectorAll('button[aria-pressed=true]')||[]).map(b=>b.innerText).join(' ');
- if(!match||!listPrice||!title||/offer ended|offer expired|sold out/i.test(text)||!/2[- ]Step/i.test(active)||!/^.*\b100K\b/i.test(active.replace(/\n/g,' '))||!/prime/i.test(active)){if(offer)update(null);return}
+ if(!match||!listPrice||!title||/offer ended|offer expired|sold out/i.test(text)||!/2[- ]Step/i.test(active)||!/^.*\b100K\b/i.test(active.replace(/\n/g,' '))||!/prime/i.test(active)){if(!offer||!offer.preview)update(DEFAULT_OFFER);return}
  const code=text.match(/Code\s+([\w-]+)\s+is applied/i)?.[1]||'';
  const accounts=Number(text.match(/you get\s+(\d+)\s+accounts/i)?.[1]||1);
  const o={size:100000,list:Number(listPrice[1].replace(/,/g,'')),price:Number(match[1].replace(/,/g,'')),bonuses:accounts-1,code,expires:new Date(Date.now()+300000).toISOString()};
@@ -415,7 +417,7 @@ function readCard(){
 }
 host.addEventListener('fyt:offer',e=>{manual=true;update(e.detail?{...e.detail,preview:false}:null)});
 if(here){
- update(null);let attached,refresh;
+ update(DEFAULT_OFFER);let attached,refresh;
  const obs=new MutationObserver(()=>{clearTimeout(refresh);refresh=setTimeout(readCard,180)});
  const connect=()=>{if(!host.isConnected){obs.disconnect();clearInterval(poll);return}
  if(page()!==attached){obs.disconnect();attached=page();if(attached)obs.observe(attached,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-pressed']})}readCard()};
@@ -429,7 +431,7 @@ if(here){
  };
 }else{
  // Standalone local preview only. Keep a clearly dated example, never infer live availability.
- update(location.protocol==='file:'?{size:100000,list:449,price:224.5,bonuses:2,code:'XMAS',preview:true}:null);
+ update(DEFAULT_OFFER);
 }
 syncPrices();
 let lastRead=Date.now();
