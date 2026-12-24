@@ -9,6 +9,7 @@ import imgPlatform5Logo from "@/assets/live-site/platform-logos/platform-5.png";
 import { FAQ_ITEMS, FOOTER_COLUMNS, FOOTER_LINKS, HERO_CONTENT } from "@/app/data/liveSiteContent";
 import { openFytChat } from "@/app/fytChat";
 import { pauseHeavyScenesForNav } from "@/app/three/scenePause";
+import { RivalTable } from "./RivalTable";
 import {
   COMPARISON_ROWS,
   FooterLegalText,
@@ -192,73 +193,7 @@ export function Comparison() {
       </div>
 
       <Reveal delay={0.1} className="mt-[44px] lg:mt-[60px]">
-        <div className="relative overflow-hidden rounded-[26px] bg-white" style={{ border: `1px solid ${C.borderLight}`, boxShadow: "0 50px 100px -60px rgba(30,64,175,0.5)" }}>
-          <table className="w-full table-fixed border-collapse" aria-label="FYT compared with other prop firms">
-            <colgroup>
-              <col className="w-[27%] lg:w-[28%]" />
-              <col className="w-[38%] lg:w-[38%]" />
-              <col className="w-[35%] lg:w-[34%]" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th scope="col" className="px-[10px] py-[18px] text-left text-[10px] font-semibold uppercase tracking-[0.14em] sm:px-[20px] lg:px-[32px] lg:py-[24px] lg:text-[12px]" style={{ color: "#8b93a7" }}>
-                  Criteria
-                </th>
-                <th scope="col" className="relative px-[10px] py-[18px] text-left sm:px-[20px] lg:px-[28px] lg:py-[24px]" style={{ background: "linear-gradient(180deg, #2563eb, #1d4ed8)" }}>
-                  <span className="flex items-center gap-[10px]">
-                    <span className="hidden size-[30px] items-center justify-center rounded-[9px] bg-[#0b1330] sm:flex">
-                      <img src={imgFytMark} alt="" className="h-[18px] w-auto" loading="lazy" decoding="async" />
-                    </span>
-                    <span className="text-[12px] font-semibold text-white sm:text-[15px] lg:text-[17px]">Funding Your Trades</span>
-                  </span>
-                </th>
-                <th scope="col" className="px-[10px] py-[18px] text-left text-[12px] font-semibold sm:px-[20px] sm:text-[15px] lg:px-[28px] lg:py-[24px] lg:text-[17px]" style={{ color: "#6b7280" }}>
-                  Others
-                </th>
-              </tr>
-            </thead>
-            <motion.tbody variants={staggerParent(0.045)} initial={reduce ? false : "hidden"} whileInView="show" viewport={{ once: true, amount: 0.15 }}>
-              {COMPARISON_ROWS.map((row, i) => (
-                <motion.tr
-                  key={row.criteria}
-                  variants={{ hidden: { opacity: 0, x: -14 }, show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: EASE } } }}
-                  className="group"
-                >
-                  <th
-                    scope="row"
-                    className="break-words hyphens-auto px-[10px] py-[13px] text-left align-middle text-[11px] font-medium leading-[1.35] sm:px-[20px] sm:text-[14px] lg:px-[32px] lg:py-[17px] lg:text-[15px]"
-                    style={{ color: C.textLight, borderTop: `1px solid ${C.borderLight}` }}
-                  >
-                    {row.criteria}
-                  </th>
-                  <td
-                    className="px-[10px] py-[13px] align-middle sm:px-[20px] lg:px-[28px] lg:py-[17px]"
-                    style={{ background: i % 2 ? "rgba(37,99,235,0.07)" : "rgba(37,99,235,0.045)", borderTop: "1px solid rgba(37,99,235,0.1)" }}
-                  >
-                    <span className="flex items-center gap-[8px] sm:gap-[12px]">
-                      <span className="hidden sm:flex">
-                        <CheckDot on />
-                      </span>
-                      <span className="break-words text-[11px] font-semibold leading-[1.35] sm:text-[14px] lg:text-[15px]" style={{ color: "#0b1d4d" }}>
-                        {row.fyt}
-                      </span>
-                    </span>
-                  </td>
-                  <td className="px-[10px] py-[13px] align-middle sm:px-[20px] lg:px-[28px] lg:py-[17px]" style={{ borderTop: `1px solid ${C.borderLight}` }}>
-                    <span className="flex items-center gap-[8px] sm:gap-[12px]">
-                      <span className="hidden sm:flex">
-                        <CheckDot on={false} />
-                      </span>
-                      <span className="break-words text-[11px] leading-[1.35] sm:text-[14px] lg:text-[15px]" style={{ color: "#6b7280" }}>
-                        {row.others}
-                      </span>
-                    </span>
-                  </td>
-                </motion.tr>
-              ))}
-            </motion.tbody>
-          </table>
-        </div>
+        <RivalTable />
       </Reveal>
 
       <Reveal delay={0.1} className="mt-[32px] flex flex-col items-center justify-center gap-[14px] sm:flex-row sm:gap-[20px]">
