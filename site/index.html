@@ -934,5 +934,22 @@ if(dc)dc.style.bottom=off+'px';var h=host();if(h)h.style.bottom=off+'px';}
 var t=0;addEventListener('scroll',function(){if(!t)t=setTimeout(function(){t=0;lift();},120);},{passive:true});addEventListener('resize',lift);
 if(st&&'MutationObserver' in window)new MutationObserver(lift).observe(st,{attributes:true});
 var n=0,iv=setInterval(function(){lift();if(++n>20)clearInterval(iv);},500);lift();
+})();</script><script>(function(){
+// Live payouts for the hero line, the moving ticker and the "Check the chain" ledger. The built-in rows stay if the feed can't be reached.
+var esc=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var money=function(a){var n=Number(a);return isFinite(n)?'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'$'+a};
+var day=function(d){var x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+var shortN=function(n,c){var p=String(n||'FYT trader').trim().split(/\s+/);return p[0]+(p[1]?' '+p[1][0]+'.':'')+(c?', '+c:'')};
+function nm(x){var n=x.traderName||'FYT trader';return '<span class="fpa-lname" data-name-full="'+esc(n)+'" data-name-short="'+esc(shortN(n,x.country))+'">'+esc(n)+'</span>'}
+function tx(x){var u=x.explorerUrl||'';if(!/^https:\/\//.test(u))return '';var h=u.split('/').pop()||'';var l=h.length>12?h.slice(0,6)+'…'+h.slice(-4):h;return '<a href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="View transaction '+esc(l)+'">'+esc(l)+'</a>'}
+function render(d){
+  var rows=d.map(function(x){return '<div class="fpa-lr fpa-in is-in" style="opacity:1;transform:none"><div class="fpa-nm">'+nm(x)+'</div><div class="fpa-am">'+esc(money(x.amount))+'</div><div class="fpa-c">'+esc(x.country||'')+'</div><div class="fpa-dt fpa-c">'+esc(day(x.createdAt))+'</div><div class="fpa-ch">BSC_MAINNET</div><div class="fpa-tx">'+tx(x)+'</div></div>'}).join('');
+  [].forEach.call(document.querySelectorAll('[data-live="rewards-ledger"]'),function(L){[].forEach.call(L.querySelectorAll('.fpa-lr:not(.fpa-h)'),function(r){r.remove()});L.insertAdjacentHTML('beforeend',rows)});
+  var ticks=d.map(function(x){return '<span class="fpa-tick"><span class="fpa-dot"></span>'+nm(x)+'<span class="fpa-am">'+esc(money(x.amount))+'</span><span>'+esc(x.country||'')+'</span><span>'+esc(day(x.createdAt))+'</span></span>'}).join('');
+  [].forEach.call(document.querySelectorAll('.fpa-ticker-track'),function(t){t.innerHTML=ticks+ticks});
+  var f=d[0];[].forEach.call(document.querySelectorAll('.fpa-mp[data-live="rewards-ticker"]'),function(m){m.innerHTML='<span class="fpa-dot"></span><span>'+nm(f)+' · '+esc(money(f.amount))+' · '+esc(day(f.createdAt))+'</span>'});
+}
+var c=new AbortController();setTimeout(function(){c.abort()},7000);
+fetch('https://rewards.fundingyourtrades.com/api/v1/public/featured-payouts?limit=12&page=1&sort=latest',{signal:c.signal}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var d=(j&&j.data||[]).filter(function(x){return x&&x.amount});if(d.length>=3)render(d)}).catch(function(){});
 })();</script></body>
 </html>
