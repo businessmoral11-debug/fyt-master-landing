@@ -161,7 +161,7 @@ export function XmasPricing() {
             );
           })()}
         </div>
-        <p className="xp-foot">Code {CM_CODE} is applied at checkout. Only 150 spots left, then 40% off.</p>
+        <p className="xp-foot">Code {CM_CODE} is applied at checkout. Only 100 spots left, then 40% off.</p>
       </div>
     </section>
   );
