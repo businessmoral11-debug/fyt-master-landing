@@ -753,53 +753,30 @@
   #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu{min-width:25px;padding:0 3px}
   #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu b{font-size:11px}
 }
-/* thin on scroll: a designed slim band with only what matters */
-#fyt-xmas-bar{transition:height .25s ease}
-#fyt-xmas-bar .fyt-xmas-slim{display:none}
-#fyt-xmas-bar.fyt-xmas-thin{height:46px!important;min-height:0!important;background:linear-gradient(90deg,#0b0d12 0%,#15120a 50%,#0b0d12 100%)!important;box-shadow:inset 0 -1px 0 rgba(233,196,106,.55),0 10px 30px -18px rgba(233,196,106,.6)!important}
-#fyt-xmas-bar.fyt-xmas-thin > *:not(.fyt-xmas-slim){display:none!important}
-#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{position:relative;z-index:9;display:flex;align-items:center;justify-content:center;gap:16px;height:46px;padding:0 14px;white-space:nowrap;overflow:hidden}
-#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sl{position:absolute;left:0;right:0;top:0;height:3px;opacity:.9;background:radial-gradient(circle,#ffd86b 0 1.4px,transparent 1.8px) 0 0/22px 3px repeat-x,radial-gradient(circle,#ff7a6b 0 1.4px,transparent 1.8px) 11px 0/22px 3px repeat-x;animation:fyt-xmas-twk 1.6s steps(2) infinite}
-@keyframes fyt-xmas-twk{50%{opacity:.45}}
-#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-gi{width:22px;height:22px;flex:0 0 auto;filter:drop-shadow(0 0 6px rgba(233,196,106,.55))}
-#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-o{font:700 17px/1 'FYT Unbounded',system-ui,sans-serif;letter-spacing:.01em;background:linear-gradient(180deg,#FFF3C4,#E9C46A 55%,#B8892A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-o small{font-size:11px;margin-left:3px}
-#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-dm{width:6px;height:6px;transform:rotate(45deg);background:#E9C46A;opacity:.85;flex:0 0 auto}
-#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-h{font:700 15px/1 'FYT Unbounded',system-ui,sans-serif;color:#fff;letter-spacing:.01em}
-#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-h i{font-style:normal;color:#F3D58A}
-#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2{font:400 12px/1 Inter,system-ui,sans-serif;color:#b9bfcc;margin-left:-8px}
-#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sp2{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:99px;background:linear-gradient(180deg,rgba(255,92,72,.22),rgba(255,92,72,.08));box-shadow:inset 0 0 0 1px rgba(255,120,100,.55);font:700 11px/1 'FYT Unbounded',system-ui,sans-serif;color:#FFB4A6;letter-spacing:.04em;text-transform:uppercase}
-#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sp2 b{color:#fff}
-#fyt-xmas-bar .fyt-xmas-slim a{position:relative;overflow:hidden;height:30px;display:inline-flex;align-items:center;gap:6px;padding:0 16px;border-radius:99px;background:linear-gradient(180deg,#FFF1BF,#E9C46A)!important;color:#1a1405!important;font:700 12px/1 'FYT Unbounded',system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px -8px rgba(233,196,106,.9)}
-#fyt-xmas-bar .fyt-xmas-slim a::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);animation:fyt-xmas-swp 3.2s ease-in-out infinite}
-@keyframes fyt-xmas-swp{60%,100%{left:130%}}
-@media (prefers-reduced-motion:reduce){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sl,#fyt-xmas-bar .fyt-xmas-slim a::after{animation:none}}
-@media (max-width:640px){#fyt-xmas-bar.fyt-xmas-thin,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{height:42px}#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{gap:9px;padding:0 10px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-o{font-size:14px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-h{font-size:12.5px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-gi{width:18px;height:18px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sp2{display:none}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2{font-size:11px;margin-left:-5px}#fyt-xmas-bar .fyt-xmas-slim a{height:28px;padding:0 12px;font-size:11px}}
-@media (max-width:400px){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-dm{display:none}#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{gap:7px}}
-@media (max-width:360px){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-gi{display:none}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2{font-size:10px}}
-#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cs{display:none}
-@media (max-width:640px){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cl2{display:none}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cs{display:inline}}
-#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2{font-family:Inter,system-ui,sans-serif!important;font-weight:400!important;letter-spacing:0}
-/* right side rotates: Claim button <-> code + countdown (desktop full bar) */
-#fyt-xmas-bar .fyt-xmas-act{display:grid!important;align-items:center;justify-items:center}
-#fyt-xmas-bar .fyt-xmas-act>*{grid-area:1/1;transition:opacity .45s ease,transform .45s ease}
-#fyt-xmas-bar .fyt-xmas-rotA{display:flex;align-items:center;gap:12px}
-#fyt-xmas-bar .fyt-xmas-act .fyt-xmas-rotA{opacity:0;transform:translateY(6px);pointer-events:none}
-#fyt-xmas-bar .fyt-xmas-act.fyt-xmas-alt .fyt-xmas-rotA{opacity:1;transform:none;pointer-events:auto}
-#fyt-xmas-bar .fyt-xmas-act.fyt-xmas-alt .fyt-xmas-ctaw{opacity:0;transform:translateY(-6px);pointer-events:none}
-#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-scd{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:8px;background:rgba(255,92,72,.18);border:1px solid rgba(255,92,72,.45);font:700 14px/1 'FYT Unbounded',system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-scd small{font:600 10px/1 Inter,system-ui,sans-serif;color:#ffb3a7;letter-spacing:.06em;text-transform:uppercase;margin-right:3px}
-@media (prefers-reduced-motion:reduce){#fyt-xmas-bar .fyt-xmas-act>*{transition:none}}
-@media (max-width:640px){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-scd{height:24px;font-size:12px;padding:0 7px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-scd small{display:none}}
 
-#fyt-xmas-bar .fyt-xmas-inst{align-self:flex-end;margin:0 0 4px -8px;font:500 13px/1 Inter,system-ui,sans-serif;color:#C9CFDB;letter-spacing:.02em}
-@media (max-width:1100px){#fyt-xmas-bar .fyt-xmas-inst{font-size:11px;margin-left:-6px}}
-@media (max-width:760px){#fyt-xmas-bar .fyt-xmas-inst{display:none}}
-@media (max-width:640px){
- #fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim .fyt-xmas-gi,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim .fyt-xmas-in2,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim .fyt-xmas-dm{display:none}
- #fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{gap:7px;padding:0 8px}
- #fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-o{font-size:14px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-h{font-size:12px}
- #fyt-xmas-bar .fyt-xmas-slim a{height:26px;padding:0 11px;font-size:12px}
+/* ===== FYT: center = big offer only; right side rotates Claim -> code -> countdown ===== */
+#fyt-xmas-bar .fyt-xmas-eb{display:none!important}
+#fyt-xmas-bar .fyt-xmas-dsk{padding-top:14px!important}
+#fyt-xmas-bar .fyt-xmas-inst{align-self:flex-end;margin:0 0 5px -8px;font:500 14px/1 Inter,system-ui,sans-serif;color:#C9CFDB;letter-spacing:.02em}
+@media (max-width:1100px){#fyt-xmas-bar .fyt-xmas-inst{font-size:12px;margin-left:-6px}}
+#fyt-xmas-bar .fyt-xmas-slot{position:relative;display:grid;align-items:center;justify-items:center;min-width:200px}
+#fyt-xmas-bar .fyt-xmas-slot>*{grid-area:1/1;transition:opacity .45s ease,transform .45s ease;opacity:0;transform:translateY(7px);pointer-events:none}
+#fyt-xmas-bar .fyt-xmas-slot[data-s="0"]>.fyt-xmas-ctaw,#fyt-xmas-bar .fyt-xmas-slot[data-s="1"]>.fyt-xmas-code,#fyt-xmas-bar .fyt-xmas-slot[data-s="1"]>.fyt-xmas-mc,#fyt-xmas-bar .fyt-xmas-slot[data-s="2"]>.fyt-xmas-cd{opacity:1;transform:none;pointer-events:auto}
+#fyt-xmas-bar .fyt-xmas-mob .fyt-xmas-rot{display:none!important}
+#fyt-xmas-bar .fyt-xmas-mob .fyt-xmas-slot{min-width:0}
+@media (prefers-reduced-motion:reduce){#fyt-xmas-bar .fyt-xmas-slot>*{transition:none}}
+/* ===== thin on scroll: same Christmas theme, just slimmer ===== */
+#fyt-xmas-bar{transition:height .28s ease}
+#fyt-xmas-bar.fyt-xmas-thin{height:52px!important}
+#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-santa,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-tree,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-gift,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-snowcap{display:none!important}
+#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-dsk{padding-top:8px!important;padding-bottom:0!important}
+#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-hero{transform:scale(.66);transform-origin:center;margin:0 -40px}
+#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-dsk .fyt-xmas-slot{transform:scale(.8);transform-origin:center}
+@media (max-width:760px){
+ #fyt-xmas-bar .fyt-xmas-inst{display:none}
+ #fyt-xmas-bar.fyt-xmas-thin{height:44px!important}
+ #fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-mob{padding-top:6px!important}
+ #fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-mob .fyt-xmas-slot{transform:scale(.86)}
 }
 </style>
 
@@ -1082,29 +1059,25 @@
 
   startRot(); fit();
 
-  /* desktop: rotate the right side between the Claim button and the code + countdown */
-  (function(){
-    var act=bar.querySelector('.fyt-xmas-dsk .fyt-xmas-act'), code=$('code'), cd=$('cd');
-    if(!act||!code||!cd) return;
-    var g=document.createElement('div'); g.className='fyt-xmas-rotA'; act.insertBefore(g, act.firstChild); g.appendChild(code); g.appendChild(cd);
-    var alt=false;
-    setInterval(function(){ if(document.hidden||bar.classList.contains('fyt-xmas-thin')) return; alt=!alt; act.classList.toggle('fyt-xmas-alt',alt); }, alt?4000:4500);
-  })();
-
-  /* thin on scroll: 60% OFF + Buy 1 Get 3 instantly, countdown, Claim */
-  var slim=document.createElement('div'); slim.className='fyt-xmas-slim';
-  slim.innerHTML='<span class="fyt-xmas-sl"></span><svg class="fyt-xmas-gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2" fill="#E9C46A"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#F6E2A3"/><rect x="10.6" y="7" width="2.8" height="14" fill="#C0392B"/><path d="M12 7C9 2 5 4 7.5 7M12 7c3-5 7-3 4.5 0" stroke="#C0392B" stroke-width="1.8" fill="none"/></svg>'
-    +'<span class="fyt-xmas-o">'+esc(String(CONFIG.discount||60))+'%<small>OFF</small></span><span class="fyt-xmas-dm"></span>'
-    +'<span class="fyt-xmas-h">BUY 1, GET <i>3</i></span><span class="fyt-xmas-in2">instantly</span>'
-    +'<span class="fyt-xmas-scd" role="timer" aria-label="Offer countdown"><small>Ends in</small><span class="fyt-xmas-sct">24:00:00</span></span>'
-    +'<a href="'+esc(CONFIG.ctaUrl)+'"><span class="fyt-xmas-cl2">Claim '+esc(String(CONFIG.discount||60))+'% Off</span><span class="fyt-xmas-cs">Claim</span> &rarr;</a>';
-  bar.appendChild(slim);
-  var sct=slim.querySelector('.fyt-xmas-sct'), sEnd=Date.parse(CONFIG.endDate); if(isNaN(sEnd)) sEnd=Date.now()+86400000;
-  function p2(n){return (n<10?'0':'')+n}
-  function sTick(){ var d=Math.max(0,Math.floor((sEnd-Date.now())/1000)); sct.textContent=p2(Math.floor(d/3600))+':'+p2(Math.floor(d%3600/60))+':'+p2(d%60); }
-  sTick(); setInterval(sTick,1000);
+  /* right side: one slot that rotates Claim -> code -> countdown (thin bar: Claim -> countdown) */
+  function makeSlot(cta, code, cd){
+    if(!cta||!cd) return null;
+    var w=cta.closest('.fyt-xmas-ctaw')||cta, slot=document.createElement('div');
+    slot.className='fyt-xmas-slot'; slot.setAttribute('data-s','0');
+    w.parentNode.insertBefore(slot,w); slot.appendChild(w); if(code) slot.appendChild(code); slot.appendChild(cd);
+    return slot;
+  }
+  var slots=[makeSlot($('cta'),$('code'),$('cd')), makeSlot($('ctam'),$('mcode'),$('cdm'))].filter(Boolean);
+  var step=0;
+  setInterval(function(){
+    if(document.hidden) return;
+    var thinNow=bar.classList.contains('fyt-xmas-thin');
+    var order=thinNow?[0,2]:[0,1,2];
+    step=(step+1)%order.length;
+    slots.forEach(function(sl){ sl.setAttribute('data-s', String(order[step])); });
+  }, 3500);
   var thin=false;
-  function onScroll(){ var y=window.pageYOffset||0; var t=thin?y>20:y>70; if(t!==thin){ thin=t; bar.classList.toggle('fyt-xmas-thin',t); } }
+  function onScroll(){ var y=window.pageYOffset||0; var t=thin?y>20:y>70; if(t!==thin){ thin=t; bar.classList.toggle('fyt-xmas-thin',t); step=0; slots.forEach(function(sl){ sl.setAttribute('data-s','0'); }); } }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
 })();
 </script>
