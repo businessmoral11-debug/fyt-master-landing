@@ -1,7 +1,7 @@
 <!-- ======================================================================
-  FYT CHRISTMAS TOP BAR (fyt-xmas) v5  ·  paste-in snippet  ·  Dec 24, 2026 (IST)
+  FYT CHRISTMAS TOP BAR (fyt-xmas) v4  ·  paste-in snippet  ·  Dec 11, 2026 (IST)
   The approved v2 design (charcoal + champagne gold, tree, 1-to-3 gift, fairy lights, holly,
-  Santa hat, gold CTA), upgraded:
+  Santa hat, flame "250 spots" badge, gold CTA), upgraded:
    - Type: Unbounded Bold (700) throughout.
    - Santa has his own sky lane at the top of the bar, so he never crosses text, the tree, the gift or the hat.
      Gold-foil sleigh, 3 galloping reindeer (jointed legs, wagging tails, jingling bells), Rudolph's glowing nose,
@@ -9,11 +9,7 @@
    - Choreographed 6.4s beat: hat jingles -> gift crouches, jumps, lid flies, confetti, 1 becomes 3 ->
      "GET 3" pops + glint -> CTA arrow nudges + light sweep. Tree lights chase upward, star flares.
   Height: 92px desktop, 70px phones/tablets (the extra 8px/6px is Santa's lane). Published as --fyt-xmas-h.
-  60% OFF · Buy 1, Get 3 · 24-hour countdown · code XMAS. No close button.
-  v5 (Gautam, Dec 24): 60% OFF, spots badge removed, 24-hour countdown (CONFIG.endDate) in its place,
-  softer winter look with gentle falling white snow and white snowdrifts.
-  v6 (Gautam, Dec 24): countdown restyled red, clean and high impact.
-  v7 (Gautam, Dec 24): countdown rebuilt as 3 standalone true-red tiles, no outer wrapper.
+  50% OFF · Buy 1, Get 3 · 250 spots only · code XMAS. No countdown, no end date, no close button.
   HTML + CSS + vanilla JS. No images, no libraries. Every class/id prefixed fyt-xmas-. Animates transform + opacity only.
 ====================================================================== -->
 <style>
@@ -120,7 +116,7 @@
 @keyframes fyt-xmas-popr{0%,32%{transform:translate3d(-26px,0,0) scale(.15);opacity:0}46%{transform:translate3d(0,0,0) scale(1);opacity:1}80%{transform:translate3d(0,0,0) scale(1);opacity:1}90%,100%{transform:translate3d(-26px,0,0) scale(.15);opacity:0}}
 @keyframes fyt-xmas-spk{0%,33%{transform:scale(0) rotate(0);opacity:0}42%{transform:scale(1) rotate(40deg);opacity:1}54%,100%{transform:scale(0) rotate(90deg);opacity:0}}
 
-/* hero: one lockup  [60% OFF]  •  [BUY 1, GET 3]  under the Christmas offer label */
+/* hero: one lockup  [50% OFF]  •  [BUY 1, GET 3]  under the Christmas offer label */
 #fyt-xmas-bar .fyt-xmas-hero{flex:none;display:flex;flex-direction:column;align-items:center;gap:7px}
 #fyt-xmas-bar .fyt-xmas-eb{display:flex;align-items:center;gap:7px;font:700 9.5px/1 var(--disp);letter-spacing:.24em;color:var(--gold2);text-transform:uppercase}
 #fyt-xmas-bar .fyt-xmas-eb svg{width:26px;height:16px;display:block;flex:none}
@@ -146,7 +142,23 @@
 #fyt-xmas-bar .fyt-xmas-copied .fyt-xmas-ok{opacity:1;transform:scale(1)}
 #fyt-xmas-bar .fyt-xmas-code:hover{box-shadow:inset 0 0 0 1px rgba(251,239,200,.95),0 6px 18px rgba(233,196,106,.25)}
 
+/* scarcity badge: "ONLY 250 SPOTS" sits right next to the CTA */
 #fyt-xmas-bar .fyt-xmas-act{flex:none;display:flex;align-items:center;gap:12px}
+#fyt-xmas-bar .fyt-xmas-spw{position:relative;flex:none;display:block}
+#fyt-xmas-bar .fyt-xmas-sp{position:relative;z-index:1;overflow:hidden;display:flex;align-items:center;gap:10px;height:46px;padding:0 20px 0 13px;border-radius:99px;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(214,48,60,.42),rgba(110,12,24,.55));
+  box-shadow:inset 0 0 0 1.5px rgba(255,130,120,.8),inset 0 1px 0 rgba(255,255,255,.22),0 8px 20px rgba(0,0,0,.45),0 0 18px rgba(224,68,80,.28)}
+#fyt-xmas-bar .fyt-xmas-sp::before{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:30%;background:linear-gradient(100deg,transparent,rgba(255,230,190,.55),transparent);
+  transform:translate3d(-160%,0,0) skewX(-20deg);animation:fyt-xmas-shine 5.2s ease-in-out .4s infinite}
+#fyt-xmas-bar .fyt-xmas-sph{position:absolute;inset:-3px;border-radius:99px;border:2px solid rgba(255,120,110,.75);pointer-events:none;animation:fyt-xmas-halo 2.6s ease-out infinite}
+#fyt-xmas-bar .fyt-xmas-fl{flex:none;width:20px;height:25px;transform-origin:50% 100%;animation:fyt-xmas-flick 1.5s ease-in-out infinite;will-change:transform,opacity}
+#fyt-xmas-bar .fyt-xmas-fl svg{display:block;width:100%;height:100%;overflow:visible}
+@keyframes fyt-xmas-flick{0%,100%{transform:scale(1,1);opacity:1}35%{transform:scale(.94,1.07);opacity:.88}65%{transform:scale(1.05,.95);opacity:1}}
+#fyt-xmas-bar .fyt-xmas-spt{display:flex;flex-direction:column;gap:3px}
+#fyt-xmas-bar .fyt-xmas-spo{font:700 8.5px/1 var(--disp);letter-spacing:.24em;color:#FFC9A8;text-transform:uppercase}
+#fyt-xmas-bar .fyt-xmas-spm{display:flex;align-items:baseline;gap:6px;line-height:1}
+#fyt-xmas-bar .fyt-xmas-spn{font:700 24px/1 var(--disp);background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#F1D487}
+#fyt-xmas-bar .fyt-xmas-spl{font:700 12px/1 var(--disp);letter-spacing:.12em;color:#fff;text-transform:uppercase}
 
 /* CTA */
 #fyt-xmas-bar .fyt-xmas-ctaw{position:relative;flex:none;display:block}
@@ -181,6 +193,8 @@
   #fyt-xmas-bar .fyt-xmas-code{height:42px;padding:0 12px 0 14px;gap:8px}
   #fyt-xmas-bar .fyt-xmas-cv{font-size:17px}
   #fyt-xmas-bar .fyt-xmas-cta{height:44px;padding:0 16px;font-size:12px}
+  #fyt-xmas-bar .fyt-xmas-sp{height:44px;padding:0 14px 0 10px;gap:8px}
+  #fyt-xmas-bar .fyt-xmas-spn{font-size:20px}#fyt-xmas-bar .fyt-xmas-spl{font-size:11px}
   #fyt-xmas-bar .fyt-xmas-act{gap:10px}
 }
 
@@ -193,6 +207,7 @@
   #fyt-xmas-bar .fyt-xmas-lead{gap:10px}
   #fyt-xmas-bar .fyt-xmas-code{padding:0 10px 0 12px}
   #fyt-xmas-bar .fyt-xmas-cv{font-size:16px}
+  #fyt-xmas-bar .fyt-xmas-sp{padding:0 12px 0 9px}
   #fyt-xmas-bar .fyt-xmas-cta{padding:0 14px}
   #fyt-xmas-bar .fyt-xmas-act{gap:8px}
 }
@@ -227,6 +242,12 @@
   #fyt-xmas-bar .fyt-xmas-mc .fyt-xmas-hint{font:700 7px/1 var(--disp);color:rgba(255,255,255,.6);letter-spacing:.03em;white-space:nowrap}
   #fyt-xmas-bar .fyt-xmas-mc .fyt-xmas-hat{width:16px;height:15px;left:-12px;top:-2px;transform:rotate(-38deg)}
   #fyt-xmas-bar .fyt-xmas-mc .fyt-xmas-ok{border-radius:8px;font-size:10px}
+  #fyt-xmas-bar .fyt-xmas-s .fyt-xmas-sp{height:25px;padding:0 13px 0 9px;gap:7px}
+  #fyt-xmas-bar .fyt-xmas-s .fyt-xmas-fl{width:12px;height:15px}
+  #fyt-xmas-bar .fyt-xmas-s .fyt-xmas-spt{flex-direction:row;align-items:baseline;gap:6px}
+  #fyt-xmas-bar .fyt-xmas-s .fyt-xmas-spo{font-size:7.5px;letter-spacing:.18em}
+  #fyt-xmas-bar .fyt-xmas-s .fyt-xmas-spn{font-size:15px}
+  #fyt-xmas-bar .fyt-xmas-s .fyt-xmas-spl{font-size:9px}
   #fyt-xmas-bar .fyt-xmas-cta{height:38px;padding:0 14px;font-size:11.5px;gap:6px}
   #fyt-xmas-bar .fyt-xmas-ar{width:12px;height:12px}
   #fyt-xmas-bar .fyt-xmas-ctaw{flex:none;margin-left:auto}
@@ -325,7 +346,7 @@
    1.8s  gift crouches (anticipation) -> jumps -> lid flies off -> confetti + 2 more gifts pop out
    2.8s  "GET 3" pops, the diamond spins, a glint flashes on GET 3
    3.6s  CTA arrow nudges twice, light sweep runs across the CTA, glint on the button
-   5.9s  glint on "60%"
+   5.9s  glint on "50%"
    Tree lights chase bottom -> top every 3.2s and the star flares when the wave arrives.     */
 #fyt-xmas-bar .fyt-xmas-off,#fyt-xmas-bar .fyt-xmas-b3{position:relative}
 
@@ -392,6 +413,18 @@
 @keyframes fyt-xmas-pom{0%,9%{transform:translate3d(0,0,0) scale(1)}12%{transform:translate3d(1.6px,-.6px,0) scale(1.12,.9)}15%{transform:translate3d(-1.3px,.4px,0) scale(.92,1.08)}
   18%{transform:translate3d(1px,-.3px,0) scale(1)}21%{transform:translate3d(-.5px,0,0)}25%,100%{transform:translate3d(0,0,0) scale(1)}}
 
+/* --- flame: organic flicker, warm glow, rising embers --- */
+#fyt-xmas-bar .fyt-xmas-fl{position:relative;animation:fyt-xmas-flick2 1.2s ease-in-out infinite}
+@keyframes fyt-xmas-flick2{0%,100%{transform:scale(1,1) skewX(0);opacity:1}20%{transform:scale(.95,1.08) skewX(-3deg);opacity:.9}40%{transform:scale(1.04,.96) skewX(2deg);opacity:1}
+  60%{transform:scale(.97,1.05) skewX(-1.5deg);opacity:.92}80%{transform:scale(1.03,.98) skewX(2deg);opacity:1}}
+#fyt-xmas-bar .fyt-xmas-fl::before{content:"";position:absolute;left:-45%;right:-45%;top:-5%;bottom:-25%;z-index:-1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,138,69,.55),rgba(255,138,69,0));animation:fyt-xmas-fglow 1.6s ease-in-out infinite}
+@keyframes fyt-xmas-fglow{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+#fyt-xmas-bar .fyt-xmas-emb{position:absolute;left:45%;top:12%;display:block;width:2.5px;height:2.5px;border-radius:50%;background:#FFD36B;box-shadow:0 0 4px #FF7A45;pointer-events:none;
+  opacity:0;--ex:-3px;animation:fyt-xmas-emb 1.8s ease-out infinite}
+#fyt-xmas-bar .fyt-xmas-emb2{left:28%;--ex:-6px;animation-delay:-.6s}
+#fyt-xmas-bar .fyt-xmas-emb3{left:64%;--ex:4px;animation-delay:-1.2s}
+@keyframes fyt-xmas-emb{0%{opacity:0;transform:translate3d(0,4px,0) scale(1)}15%{opacity:1}100%{opacity:0;transform:translate3d(var(--ex),-14px,0) scale(.35)}}
 
 /* --- CTA: arrow nudges and light sweep on the beat (hover still works) --- */
 #fyt-xmas-bar .fyt-xmas-ar use{transform-box:fill-box;animation:fyt-xmas-nudge 6.4s ease-in-out infinite}
@@ -416,11 +449,11 @@
 @keyframes fyt-xmas-halom{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.08,1.12);opacity:0}}
 
 /* --- reduced motion / paused tab: everything above stops (v2 rules already freeze all loops) --- */
-#fyt-xmas-bar.fyt-xmas-reduce .fyt-xmas-glint,#fyt-xmas-bar.fyt-xmas-reduce .fyt-xmas-cf,#fyt-xmas-bar.fyt-xmas-reduce .fyt-xmas-ray,#fyt-xmas-bar.fyt-xmas-reduce .fyt-xmas-gfa{opacity:0!important}
+#fyt-xmas-bar.fyt-xmas-reduce .fyt-xmas-glint,#fyt-xmas-bar.fyt-xmas-reduce .fyt-xmas-emb,#fyt-xmas-bar.fyt-xmas-reduce .fyt-xmas-cf,#fyt-xmas-bar.fyt-xmas-reduce .fyt-xmas-ray,#fyt-xmas-bar.fyt-xmas-reduce .fyt-xmas-gfa{opacity:0!important}
 @media (prefers-reduced-motion:reduce){#fyt-xmas-bar *,#fyt-xmas-bar *::before,#fyt-xmas-bar *::after{animation:none!important}#fyt-xmas-bar .fyt-xmas-santa{display:none}}
 
 /* ======================= v4.1 layout & spacing (one scale per screen size) =======================
-   desktop rhythm: [tree+gift] --g1-- [offer] --g1+8 (hat overhang)-- [code] --g2-- [countdown] --g3-- [CTA]
+   desktop rhythm: [tree+gift] --g1-- [offer] --g1+8 (hat overhang)-- [code] --g2-- [spots] --g3-- [CTA]
    chips, badge and CTA share one height per tier                                                   */
 #fyt-xmas-bar .fyt-xmas-dsk{--g1:36px;--g2:28px;--g3:12px;max-width:1320px;padding:34px 24px 2px;gap:0}
 #fyt-xmas-bar .fyt-xmas-dsk>.fyt-xmas-tree{width:46px;height:55px;margin-right:4px}
@@ -434,6 +467,11 @@
 #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-off small{font-size:16px}
 #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-cl{font-size:8.5px}
 #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-cv{font-size:20px}
+#fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-sp{height:44px;padding:0 18px 0 12px;gap:9px}
+#fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-fl{width:19px;height:24px}
+#fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-spo{font-size:8.5px}
+#fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-spn{font-size:22px}
+#fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-spl{font-size:11.5px}
 #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-cta{height:44px;padding:0 22px;font-size:13.5px;gap:8px}
 @media (max-width:1339px) and (min-width:1181px){
   #fyt-xmas-bar .fyt-xmas-dsk{--g1:28px;--g2:22px;--g3:10px;padding-left:20px;padding-right:20px}
@@ -446,6 +484,11 @@
   #fyt-xmas-bar .fyt-xmas-dsk>.fyt-xmas-code{height:42px;padding:0 13px;gap:8px}
   #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-cl{font-size:8px}
   #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-cv{font-size:18px}
+  #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-sp{height:42px;padding:0 16px 0 11px;gap:8px}
+  #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-fl{width:18px;height:22px}
+  #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-spo{font-size:8px}
+  #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-spn{font-size:20px}
+  #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-spl{font-size:11px}
   #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-cta{height:42px;padding:0 19px;font-size:13px}
 }
 @media (max-width:1180px) and (min-width:901px){
@@ -459,6 +502,11 @@
   #fyt-xmas-bar .fyt-xmas-dsk>.fyt-xmas-code{height:42px;padding:0 12px;gap:8px}
   #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-cl{font-size:8px}
   #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-cv{font-size:17px}
+  #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-sp{height:42px;padding:0 14px 0 10px;gap:8px}
+  #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-fl{width:17px;height:21px}
+  #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-spo{font-size:8px}
+  #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-spn{font-size:19px}
+  #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-spl{font-size:10.5px}
   #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-cta{height:42px;padding:0 17px;font-size:12.5px}
 }
 @media (max-width:1000px) and (min-width:901px){
@@ -471,9 +519,14 @@
   #fyt-xmas-bar .fyt-xmas-dsk>.fyt-xmas-code{height:38px;padding:0 10px;gap:7px}
   #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-cl{font-size:7.5px}
   #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-cv{font-size:15px}
+  #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-sp{height:38px;padding:0 12px 0 9px;gap:7px}
+  #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-fl{width:15px;height:19px}
+  #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-spo{font-size:7.5px}
+  #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-spn{font-size:17px}
+  #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-spl{font-size:9.5px}
   #fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-cta{height:38px;padding:0 14px;font-size:11.5px}
 }
-/* phones & tablets: [tree] --- [offer / code + countdown, centred] --- [CTA] */
+/* phones & tablets: [tree] --- [offer / rotating code-spots, centred] --- [CTA] */
 @media (max-width:900px){
   #fyt-xmas-bar .fyt-xmas-mob{gap:0;padding:18px 12px 0}
   #fyt-xmas-bar .fyt-xmas-mob>.fyt-xmas-tree{width:32px;height:38px;margin-right:10px}
@@ -482,6 +535,7 @@
   #fyt-xmas-bar .fyt-xmas-moffer{height:19px}
   #fyt-xmas-bar .fyt-xmas-rot{height:22px}
   #fyt-xmas-bar .fyt-xmas-mc{height:22px}
+  #fyt-xmas-bar .fyt-xmas-s .fyt-xmas-sp{height:22px}
   #fyt-xmas-bar .fyt-xmas-mc .fyt-xmas-hat{top:-4px}
   #fyt-xmas-bar .fyt-xmas-moffer{gap:6px}
   #fyt-xmas-bar .fyt-xmas-moffer .fyt-xmas-off,#fyt-xmas-bar .fyt-xmas-moffer .fyt-xmas-b3{font-size:15px;gap:4px}
@@ -521,287 +575,47 @@
 }
 #fyt-xmas-bar,#fyt-xmas-bar *{font-family:'FYT Unbounded',Unbounded,'Arial Black',Arial,sans-serif!important;font-synthesis:none}
 
-/* ======================= v5 (Dec 24, 2026): 60% OFF, 24-hour countdown instead of the spots badge, softer snowy look ======================= */
 
-/* ---------- softer winter atmosphere: cooler charcoal, gentler glows, frosty top light ---------- */
-#fyt-xmas-bar{background:#0E1117;box-shadow:0 10px 30px rgba(0,0,0,.45),0 1px 0 rgba(214,230,255,.28)}
-#fyt-xmas-bar .fyt-xmas-bg{background:linear-gradient(180deg,#1B2130 0%,#10141C 55%,#0A0D13 100%)}
-#fyt-xmas-bar .fyt-xmas-g1{background:radial-gradient(closest-side,rgba(233,196,106,.30),rgba(233,196,106,.08) 55%,transparent)}
-#fyt-xmas-bar .fyt-xmas-g2{background:radial-gradient(closest-side,rgba(120,170,250,.26),rgba(120,170,250,.07) 58%,transparent)}
-#fyt-xmas-bar .fyt-xmas-vig{background:linear-gradient(90deg,rgba(8,11,18,.40),transparent 18%,transparent 82%,rgba(8,11,18,.40)),linear-gradient(180deg,rgba(226,238,255,.07),transparent 32%,rgba(0,0,0,.22))}
-#fyt-xmas-bar .fyt-xmas-frost{position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:radial-gradient(60% 120% at 50% -20%,rgba(214,232,255,.10),transparent 70%),radial-gradient(40% 90% at 0% 100%,rgba(220,236,255,.07),transparent 70%),radial-gradient(40% 90% at 100% 100%,rgba(220,236,255,.07),transparent 70%)}
-#fyt-xmas-bar .fyt-xmas-grain{opacity:.04}
-
-/* ---------- falling white snow: two layers (far = small/soft, near = larger), drift down with a gentle sway ---------- */
-#fyt-xmas-bar .fyt-xmas-snow{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
-#fyt-xmas-bar .fyt-xmas-sn{position:absolute;top:0;left:var(--x);display:block;width:0;height:0;animation:fyt-xmas-fall var(--t) linear var(--d) infinite;will-change:transform}
-#fyt-xmas-bar .fyt-xmas-sn i{position:absolute;left:0;top:0;display:block;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
-  background:radial-gradient(circle,#fff 0 45%,rgba(255,255,255,.55) 70%,rgba(255,255,255,0) 100%);opacity:var(--o);
-  animation:fyt-xmas-snsaway var(--w) ease-in-out var(--d) infinite alternate;will-change:transform}
-#fyt-xmas-bar .fyt-xmas-sn.fyt-xmas-snf i{filter:none;background:radial-gradient(circle,rgba(255,255,255,.95) 0 30%,rgba(226,238,255,.45) 60%,rgba(226,238,255,0) 100%)}
-@keyframes fyt-xmas-fall{0%{transform:translate3d(0,-8px,0)}100%{transform:translate3d(0,calc(var(--fyt-xmas-h,92px) + 8px),0)}}
-@keyframes fyt-xmas-snsaway{0%{transform:translate3d(calc(var(--a) * -1),0,0)}100%{transform:translate3d(var(--a),0,0)}}
-
-/* ---------- white snow accents: low snowdrifts along the bottom edge and corners, snow line under the fairy lights ---------- */
-#fyt-xmas-bar .fyt-xmas-drift{position:absolute;left:0;right:0;bottom:0;height:16px;z-index:6;pointer-events:none;
-  background:
-    radial-gradient(110px 12px at 0% 105%,rgba(255,255,255,.50),rgba(226,238,255,.22) 55%,transparent 78%),
-    radial-gradient(130px 11px at 100% 105%,rgba(255,255,255,.46),rgba(226,238,255,.20) 55%,transparent 78%),
-    radial-gradient(150px 7px at 22% 108%,rgba(255,255,255,.34),transparent 75%),
-    radial-gradient(170px 7px at 50% 110%,rgba(255,255,255,.28),transparent 75%),
-    radial-gradient(150px 7px at 78% 108%,rgba(255,255,255,.34),transparent 75%),
-    linear-gradient(180deg,transparent 55%,rgba(226,238,255,.16))}
-#fyt-xmas-bar .fyt-xmas-edge{background:linear-gradient(90deg,rgba(226,238,255,.35),rgba(233,196,106,.55) 20%,rgba(233,196,106,.55) 80%,rgba(226,238,255,.35))}
-#fyt-xmas-bar .fyt-xmas-edge i{background:linear-gradient(90deg,transparent,#FFFFFF,transparent)}
-/* soft snow settled on the fairy-light wire (tiny white caps where the wire dips) */
-#fyt-xmas-bar .fyt-xmas-snowcap{position:absolute;left:0;right:0;top:0;height:3px;z-index:6;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(226,238,255,0))}
-
-/* snow at the foot of the Christmas tree */
-#fyt-xmas-bar .fyt-xmas-tree{position:relative}
-#fyt-xmas-bar .fyt-xmas-tree::after{content:"";position:absolute;left:-14%;right:-14%;bottom:-3px;height:7px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(230,240,255,.45) 60%,transparent 100%)}
-
-/* ---------- 24-hour countdown (desktop: where the spots badge sat, next to the CTA) ---------- */
-#fyt-xmas-bar .fyt-xmas-cd{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:44px;padding:0 11px;border-radius:12px;white-space:nowrap;
-  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(214,230,255,.03));
-  box-shadow:inset 0 0 0 1px rgba(233,196,106,.42),inset 0 1px 0 rgba(255,255,255,.18),0 6px 16px rgba(0,0,0,.35)}
-#fyt-xmas-bar .fyt-xmas-cdl{font:700 7.5px/1 var(--disp);letter-spacing:.22em;color:rgba(226,238,255,.85);text-transform:uppercase}
-#fyt-xmas-bar .fyt-xmas-cdt{display:flex;align-items:flex-start;gap:3px}
-#fyt-xmas-bar .fyt-xmas-cdu{display:flex;flex-direction:column;align-items:center;gap:2px}
-#fyt-xmas-bar .fyt-xmas-cdu b{display:flex;align-items:center;justify-content:center;min-width:25px;height:21px;padding:0 3px;border-radius:5px;
-  font:700 13px/1 var(--disp);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;letter-spacing:.02em;color:#fff;
-  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(214,230,255,.06));
-  box-shadow:inset 0 0 0 1px rgba(233,196,106,.55),inset 0 1px 0 rgba(255,255,255,.28)}
-#fyt-xmas-bar .fyt-xmas-cdu small{font:700 6px/1 var(--disp);letter-spacing:.14em;color:rgba(226,238,255,.72);text-transform:uppercase}
-#fyt-xmas-bar .fyt-xmas-cdc{font:700 12px/21px var(--disp);color:rgba(241,212,135,.9);padding:0 1px}
-#fyt-xmas-bar .fyt-xmas-cd.fyt-xmas-cdend .fyt-xmas-cdu b{color:rgba(255,255,255,.6)}
-#fyt-xmas-bar .fyt-xmas-cd.fyt-xmas-cdend .fyt-xmas-cdl{color:rgba(241,212,135,.95)}
-
-@media (max-width:1339px) and (min-width:1181px){
-  #fyt-xmas-bar .fyt-xmas-cd{height:42px;padding:0 10px}
-}
-@media (max-width:1180px) and (min-width:901px){
-  #fyt-xmas-bar .fyt-xmas-cd{height:42px;padding:0 9px}
-  #fyt-xmas-bar .fyt-xmas-cdu b{min-width:23px;height:20px;font-size:12px}
-  #fyt-xmas-bar .fyt-xmas-cdc{line-height:20px}
-}
-@media (max-width:1000px) and (min-width:901px){
-  #fyt-xmas-bar .fyt-xmas-cd{height:38px;padding:0 7px;gap:3px}
-  #fyt-xmas-bar .fyt-xmas-cdl{font-size:6.5px}
-  #fyt-xmas-bar .fyt-xmas-cdu b{min-width:21px;height:18px;font-size:11px}
-  #fyt-xmas-bar .fyt-xmas-cdc{line-height:18px;font-size:11px}
-}
-
-/* ---------- phones & tablets: bottom row holds the code chip and the countdown side by side (offer stays fixed above) ---------- */
-@media (max-width:900px){
-  #fyt-xmas-bar .fyt-xmas-mrow{display:flex;align-items:center;justify-content:center;gap:8px;height:100%}
-  #fyt-xmas-bar .fyt-xmas-rot{overflow:visible}
-  #fyt-xmas-bar .fyt-xmas-cd{flex-direction:row;gap:5px;height:22px;padding:0 6px;border-radius:8px}
-  #fyt-xmas-bar .fyt-xmas-cdl{font-size:6px;letter-spacing:.12em}
-  #fyt-xmas-bar .fyt-xmas-cdt{align-items:center;gap:2px}
-  #fyt-xmas-bar .fyt-xmas-cdu{flex-direction:row}
-  #fyt-xmas-bar .fyt-xmas-cdu b{min-width:18px;height:16px;padding:0 2px;border-radius:4px;font-size:10px}
-  #fyt-xmas-bar .fyt-xmas-cdu small{display:none}
-  #fyt-xmas-bar .fyt-xmas-cdc{line-height:16px;font-size:10px}
-  #fyt-xmas-bar .fyt-xmas-drift{height:10px;background:
-    radial-gradient(70px 9px at 0% 110%,rgba(255,255,255,.46),rgba(226,238,255,.20) 55%,transparent 78%),
-    radial-gradient(80px 9px at 100% 110%,rgba(255,255,255,.42),rgba(226,238,255,.18) 55%,transparent 78%),
-    radial-gradient(90px 5px at 35% 112%,rgba(255,255,255,.22),transparent 75%),
-    radial-gradient(90px 5px at 68% 112%,rgba(255,255,255,.22),transparent 75%),
-    linear-gradient(180deg,transparent 65%,rgba(226,238,255,.12))}
-  /* phones/tablets: show the micro-labels under the digits (bar is 70px, room under the bottom row) */
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdt{align-items:flex-start}
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu{flex-direction:column;gap:1.5px}
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu small{display:block;font-size:5px;letter-spacing:.1em}
-  #fyt-xmas-bar .fyt-xmas-tree::after{height:5px;bottom:-2px}
-}
-@media (min-width:560px) and (max-width:900px){
-  #fyt-xmas-bar .fyt-xmas-mrow{gap:12px}
-  #fyt-xmas-bar .fyt-xmas-cd{height:24px;padding:0 8px;gap:7px}
-  #fyt-xmas-bar .fyt-xmas-cdl{font-size:7px}
-  #fyt-xmas-bar .fyt-xmas-cdu b{min-width:21px;height:18px;font-size:11.5px}
-  #fyt-xmas-bar .fyt-xmas-cdc{line-height:18px;font-size:11px}
-}
-@media (max-width:389px){
-  #fyt-xmas-bar .fyt-xmas-mrow{gap:6px}
-  #fyt-xmas-bar .fyt-xmas-cd{padding:0 5px;gap:4px}
-}
-@media (max-width:359px){
-  #fyt-xmas-bar .fyt-xmas-cdl{display:none}
-}
-
-/* ---------- reduced motion: snow rests as a still, scattered layer; drifts stay ---------- */
-#fyt-xmas-bar.fyt-xmas-reduce .fyt-xmas-sn{animation:none!important;transform:translate3d(0,var(--y),0)}
-#fyt-xmas-bar.fyt-xmas-reduce .fyt-xmas-sn i{animation:none!important}
-@media (prefers-reduced-motion:reduce){
-  #fyt-xmas-bar .fyt-xmas-sn{transform:translate3d(0,var(--y),0)}
-}
-
-/* ---------- v5 mobile fit: the code chip + countdown share the bottom row ---------- */
-@media (max-width:900px){
-  #fyt-xmas-bar .fyt-xmas-mrow{width:100%}
-  #fyt-xmas-bar .fyt-xmas-mob>.fyt-xmas-ctaw{flex:none}
-}
-@media (max-width:559px){
-  /* phones: compact chip (hat + XMAS + copy icon); the countdown drops its "Ends in" label */
-  #fyt-xmas-bar .fyt-xmas-mc .fyt-xmas-hint,#fyt-xmas-bar .fyt-xmas-mc .fyt-xmas-cl{display:none}
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdl{display:none}
-  #fyt-xmas-bar .fyt-xmas-mc{padding:0 9px 0 11px;gap:6px}
-  #fyt-xmas-bar .fyt-xmas-mrow{gap:6px}
-  #fyt-xmas-bar .fyt-xmas-mob{padding-left:8px;padding-right:8px}
-  #fyt-xmas-bar .fyt-xmas-mob>.fyt-xmas-tree{margin-right:6px}
-  #fyt-xmas-bar .fyt-xmas-mob>.fyt-xmas-ctaw{margin-left:8px}
-}
-@media (max-width:359px){
-  #fyt-xmas-bar .fyt-xmas-mob .fyt-xmas-cta{padding:0 10px}
-}
-@media (max-width:559px){
-  /* phones hide "Ends in", but the ended label must still show */
-  #fyt-xmas-bar .fyt-xmas-cd.fyt-xmas-cdend .fyt-xmas-cdl{display:block;font-size:5.5px;letter-spacing:.06em}
-}
-@media (max-width:339px){
-  /* very small phones: keep the code chip and the ended countdown inside the bar */
-  #fyt-xmas-bar .fyt-xmas-cd.fyt-xmas-cdend{gap:3px;padding:0 4px}
-  #fyt-xmas-bar .fyt-xmas-cd.fyt-xmas-cdend .fyt-xmas-cdl{font-size:5px;letter-spacing:.02em}
-  #fyt-xmas-bar .fyt-xmas-mc{padding:0 7px 0 9px}
-  #fyt-xmas-bar .fyt-xmas-mrow{gap:4px}
-}
-@media (max-width:559px){
-  /* ended on phones: label sits above the 00:00:00 digits so the countdown keeps its live width */
-  #fyt-xmas-bar .fyt-xmas-cd.fyt-xmas-cdend{flex-direction:column;gap:1px;padding:2px 6px 1px}
-  #fyt-xmas-bar .fyt-xmas-cd.fyt-xmas-cdend .fyt-xmas-cdl{font-size:5px;letter-spacing:.1em}
-}
-@media (min-width:560px) and (max-width:719px){
-  /* small tablets: drop the "Tap to copy" hint so the code chip, countdown and CTA never touch */
-  #fyt-xmas-bar .fyt-xmas-mc .fyt-xmas-hint{display:none}
-  #fyt-xmas-bar .fyt-xmas-mrow{gap:10px}
-}
-
-/* ======================= v6 (Dec 24, 2026): red countdown, clean and high impact (Gautam: "timer should be red and look clean high impactful") ======================= */
-#fyt-xmas-bar .fyt-xmas-cd{
-  background:linear-gradient(180deg,#F43F5E 0%,#E11D48 38%,#BE123C 72%,#9F1239 100%);
-  box-shadow:inset 0 0 0 1.5px rgba(255,150,165,.95),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -2px 5px rgba(80,0,20,.35),
-    0 0 0 1px rgba(120,8,30,.55),0 6px 18px rgba(0,0,0,.45),0 0 18px rgba(225,29,72,.42)}
-#fyt-xmas-bar .fyt-xmas-cdl{color:#fff;letter-spacing:.24em;opacity:.96}
-#fyt-xmas-bar .fyt-xmas-cdu b{color:#fff;
-  background:linear-gradient(180deg,rgba(60,4,16,.55),rgba(40,2,10,.72));
-  box-shadow:inset 0 0 0 1px rgba(255,170,182,.55),inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(60,0,12,.35)}
-#fyt-xmas-bar .fyt-xmas-cdu small{color:rgba(255,235,238,.92)}
-#fyt-xmas-bar .fyt-xmas-cdc{color:#fff;opacity:.95}
-/* ended: still red, calmer, digits stay legible */
-#fyt-xmas-bar .fyt-xmas-cd.fyt-xmas-cdend{
-  background:linear-gradient(180deg,#BE123C 0%,#9F1239 55%,#7F0F2E 100%);
-  box-shadow:inset 0 0 0 1.5px rgba(255,150,165,.7),inset 0 1px 0 rgba(255,255,255,.22),0 0 0 1px rgba(120,8,30,.5),0 6px 16px rgba(0,0,0,.4),0 0 10px rgba(190,18,60,.25)}
-#fyt-xmas-bar .fyt-xmas-cd.fyt-xmas-cdend .fyt-xmas-cdu b{color:rgba(255,255,255,.82)}
-#fyt-xmas-bar .fyt-xmas-cd.fyt-xmas-cdend .fyt-xmas-cdl{color:#fff}
-
-/* ======================= v7 (Dec 24, 2026): sleek true-red countdown tiles, no outer wrapper (Gautam: "timer look ugly") ======================= */
-/* the countdown wrapper is now invisible: no pill, no background, no border, no padding */
-#fyt-xmas-bar .fyt-xmas-cd,
-#fyt-xmas-bar .fyt-xmas-cd.fyt-xmas-cdend{position:relative;background:none;box-shadow:none;border-radius:0;padding:0;flex-direction:row;align-items:center;gap:0;height:auto}
-/* "Ends in" / "Offer ended" stay for screen readers only (aria-label carries them too) */
-#fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdl,
-#fyt-xmas-bar .fyt-xmas-cd.fyt-xmas-cdend .fyt-xmas-cdl{position:absolute!important;width:1px!important;height:1px!important;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;display:block}
-#fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdt{display:flex;align-items:center;gap:4px}
-/* each unit = one standalone true-red tile */
-#fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  width:38px;height:42px;border-radius:9px;
-  background:linear-gradient(180deg,#E11D1D 0%,#B91C1C 58%,#8F1111 100%);
-  box-shadow:inset 0 0 0 1px rgba(255,160,160,.35),inset 0 1px 0 rgba(255,255,255,.25),0 4px 14px rgba(220,38,38,.42),0 1px 2px rgba(0,0,0,.35)}
-#fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu b{display:block;min-width:0;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;
-  font:700 16px/1 var(--disp);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;letter-spacing:.01em;color:#fff;text-shadow:0 1px 1px rgba(60,0,0,.35)}
-#fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu small{display:block;font:700 7.5px/1 var(--disp);letter-spacing:.08em;color:rgba(255,255,255,.84);text-transform:uppercase}
-#fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdc{align-self:center;padding:0 1px;font:700 15px/1 var(--disp);color:rgba(255,214,214,.9);line-height:1}
-/* ended: same 3 tiles, dimmed to dark crimson, no layout shift */
-#fyt-xmas-bar .fyt-xmas-cd.fyt-xmas-cdend .fyt-xmas-cdu{
-  background:linear-gradient(180deg,#8F1717 0%,#6E1010 60%,#520B0B 100%);
-  box-shadow:inset 0 0 0 1px rgba(255,150,150,.22),inset 0 1px 0 rgba(255,255,255,.12),0 3px 10px rgba(120,20,20,.28)}
-#fyt-xmas-bar .fyt-xmas-cd.fyt-xmas-cdend .fyt-xmas-cdu b{color:rgba(255,255,255,.78)}
-#fyt-xmas-bar .fyt-xmas-cd.fyt-xmas-cdend .fyt-xmas-cdu small{color:rgba(255,255,255,.62)}
-#fyt-xmas-bar .fyt-xmas-cd.fyt-xmas-cdend .fyt-xmas-cdc{color:rgba(255,190,190,.6)}
-
-@media (max-width:1180px) and (min-width:901px){
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu{width:36px}
-}
-@media (max-width:1000px) and (min-width:901px){
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu{width:33px;height:40px;border-radius:8px;gap:3px}
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu b{font-size:14px}
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu small{font-size:6.5px}
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdt{gap:3px}
-}
-
-/* phones & tablets: 3 compact red tiles the same height as the XMAS chip (22px), digits only, crisp colons */
-@media (max-width:900px){
-  #fyt-xmas-bar .fyt-xmas-cd,
-  #fyt-xmas-bar .fyt-xmas-cd.fyt-xmas-cdend{height:auto;padding:0;gap:0;flex-direction:row}
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdt{align-items:center;gap:2px}
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu{flex-direction:row;gap:0;width:auto;min-width:27px;height:22px;padding:0 4px;border-radius:6px;
-    box-shadow:inset 0 0 0 1px rgba(255,160,160,.35),inset 0 1px 0 rgba(255,255,255,.25),0 3px 9px rgba(220,38,38,.40)}
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu b{font-size:11.5px;letter-spacing:0}
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu small{display:none}
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdc{font-size:11px;line-height:1;padding:0 1px}
-}
-@media (min-width:560px) and (max-width:900px){
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdt{gap:3px}
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu{min-width:30px;height:24px;padding:0 5px;border-radius:7px}
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu b{font-size:12.5px}
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdc{font-size:12px}
-}
-@media (max-width:339px){
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu{min-width:25px;padding:0 3px}
-  #fyt-xmas-bar .fyt-xmas-cd .fyt-xmas-cdu b{font-size:11px}
-}
-
-/* ===== FYT: center = big offer only; right side rotates Claim -> code -> countdown ===== */
-#fyt-xmas-bar .fyt-xmas-eb{display:none!important}
-#fyt-xmas-bar .fyt-xmas-dsk{padding-top:14px!important}
-#fyt-xmas-bar .fyt-xmas-inst{align-self:flex-end;margin:0 0 5px -8px;font:500 14px/1 Inter,system-ui,sans-serif;color:#C9CFDB;letter-spacing:.02em}
-@media (max-width:1100px){#fyt-xmas-bar .fyt-xmas-inst{font-size:12px;margin-left:-6px}}
-#fyt-xmas-bar .fyt-xmas-slot{position:relative;display:grid;align-items:center;justify-items:center;min-width:200px}
-#fyt-xmas-bar .fyt-xmas-slot>*{grid-area:1/1;transition:opacity .45s ease,transform .45s ease;opacity:0;transform:translateY(7px);pointer-events:none}
-#fyt-xmas-bar .fyt-xmas-slot[data-s="0"]>.fyt-xmas-ctaw,#fyt-xmas-bar .fyt-xmas-slot[data-s="1"]>.fyt-xmas-code,#fyt-xmas-bar .fyt-xmas-slot[data-s="1"]>.fyt-xmas-mc,#fyt-xmas-bar .fyt-xmas-slot[data-s="2"]>.fyt-xmas-cd{opacity:1;transform:none;pointer-events:auto}
-#fyt-xmas-bar .fyt-xmas-mob .fyt-xmas-rot{display:none!important}
-#fyt-xmas-bar .fyt-xmas-mob .fyt-xmas-slot{min-width:0}
-@media (prefers-reduced-motion:reduce){#fyt-xmas-bar .fyt-xmas-slot>*{transition:none}}
-/* ===== thin on scroll: same Christmas theme, just slimmer ===== */
-#fyt-xmas-bar{transition:height .28s ease}
-#fyt-xmas-bar.fyt-xmas-thin{height:52px!important}
-#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-santa,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-gift,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-snowcap{display:none!important}
-#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-dsk{padding-top:8px!important;padding-bottom:0!important}
-#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-hero{transform:scale(.72);transform-origin:center;margin:0 -40px}
-#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-dsk .fyt-xmas-slot{transform:scale(.9);transform-origin:center}
-@media (max-width:760px){
- #fyt-xmas-bar .fyt-xmas-inst{display:none}
- #fyt-xmas-bar.fyt-xmas-thin{height:44px!important}
- #fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-mob{padding-top:6px!important}
- #fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-mob .fyt-xmas-slot{transform:scale(.86)}
-}
-
-/* bigger offer text and countdown on the full bar */
-#fyt-xmas-bar .fyt-xmas-lead{zoom:1.16}
-#fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-cd{zoom:1.15}
-#fyt-xmas-bar .fyt-xmas-mob{gap:8px}
-#fyt-xmas-bar .fyt-xmas-mob .fyt-xmas-mcol{min-width:0;flex:1 1 auto}
-#fyt-xmas-bar .fyt-xmas-mob .fyt-xmas-slot{flex:none}
-/* thin bar keeps a small Christmas tree in front of the offer */
-#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-dsk>.fyt-xmas-tree{display:block!important;width:26px!important;height:32px!important;flex:none;margin-right:-6px}
-#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-dsk>.fyt-xmas-tree svg{width:100%;height:100%}
-#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-dsk{gap:14px!important}
-@media (max-width:760px){
- #fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-mob>.fyt-xmas-tree{display:block!important;width:22px!important;height:28px!important;flex:none}
- #fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-mob>.fyt-xmas-tree svg{width:100%;height:100%}
-}
-
-#fyt-xmas-bar .fyt-xmas-was{align-self:center;margin-right:-4px;font:700 20px/1 'FYT Unbounded',system-ui,sans-serif;color:#9aa0ad;text-decoration:line-through;text-decoration-color:#ff5c48;text-decoration-thickness:3px;opacity:.9}
-#fyt-xmas-bar .fyt-xmas-mob .fyt-xmas-was{font-size:12px;text-decoration-thickness:2px;margin-right:3px}
-@media (max-width:1100px){#fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-was{font-size:16px}}
-@media (max-width:480px){#fyt-xmas-moffer{zoom:.86}}
-@media (max-width:370px){#fyt-xmas-moffer{zoom:.78}}
+/* bigger headline: 50% OFF + BUY 1, GET 3 */
+#fyt-xmas-bar .fyt-xmas-off,#fyt-xmas-bar .fyt-xmas-b3{font-size:37px}
+#fyt-xmas-bar .fyt-xmas-off small{font-size:20px}
+@media (max-width:1339px){#fyt-xmas-bar .fyt-xmas-off,#fyt-xmas-bar .fyt-xmas-b3{font-size:33px}#fyt-xmas-bar .fyt-xmas-off small{font-size:18px}}
+@media (max-width:1180px){#fyt-xmas-bar .fyt-xmas-off,#fyt-xmas-bar .fyt-xmas-b3{font-size:29px}#fyt-xmas-bar .fyt-xmas-off small{font-size:16px}}
+@media (max-width:1000px){#fyt-xmas-bar .fyt-xmas-off,#fyt-xmas-bar .fyt-xmas-b3{font-size:26px}#fyt-xmas-bar .fyt-xmas-off small{font-size:14px}}
+@media (max-width:900px){#fyt-xmas-bar .fyt-xmas-moffer .fyt-xmas-off,#fyt-xmas-bar .fyt-xmas-moffer .fyt-xmas-b3{font-size:23px}#fyt-xmas-bar .fyt-xmas-moffer .fyt-xmas-off small{font-size:13px}}
+@media (max-width:559px){#fyt-xmas-bar .fyt-xmas-moffer .fyt-xmas-off,#fyt-xmas-bar .fyt-xmas-moffer .fyt-xmas-b3{font-size:18.5px;gap:4px}#fyt-xmas-bar .fyt-xmas-moffer .fyt-xmas-off small{font-size:11px}}
+@media (max-width:389px){#fyt-xmas-bar .fyt-xmas-moffer .fyt-xmas-off,#fyt-xmas-bar .fyt-xmas-moffer .fyt-xmas-b3{font-size:16px}#fyt-xmas-bar .fyt-xmas-moffer .fyt-xmas-off small{font-size:10px}}
+@media (max-width:339px){#fyt-xmas-bar .fyt-xmas-moffer .fyt-xmas-off,#fyt-xmas-bar .fyt-xmas-moffer .fyt-xmas-b3{font-size:15px}}
+/* thin on scroll: a designed slim band with only what matters */
+#fyt-xmas-bar{transition:height .25s ease}
+#fyt-xmas-bar .fyt-xmas-slim{display:none}
+#fyt-xmas-bar.fyt-xmas-thin{height:46px!important;min-height:0!important;background:linear-gradient(90deg,#0b0d12 0%,#15120a 50%,#0b0d12 100%)!important;box-shadow:inset 0 -1px 0 rgba(233,196,106,.55),0 10px 30px -18px rgba(233,196,106,.6)!important}
+#fyt-xmas-bar.fyt-xmas-thin > *:not(.fyt-xmas-slim){display:none!important}
+#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{position:relative;z-index:9;display:flex;align-items:center;justify-content:center;gap:16px;height:46px;padding:0 14px;white-space:nowrap;overflow:hidden}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sl{position:absolute;left:0;right:0;top:0;height:3px;opacity:.9;background:radial-gradient(circle,#ffd86b 0 1.4px,transparent 1.8px) 0 0/22px 3px repeat-x,radial-gradient(circle,#ff7a6b 0 1.4px,transparent 1.8px) 11px 0/22px 3px repeat-x;animation:fyt-xmas-twk 1.6s steps(2) infinite}
+@keyframes fyt-xmas-twk{50%{opacity:.45}}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-gi{width:22px;height:22px;flex:0 0 auto;filter:drop-shadow(0 0 6px rgba(233,196,106,.55))}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-o{font:700 17px/1 'FYT Unbounded',system-ui,sans-serif;letter-spacing:.01em;background:linear-gradient(180deg,#FFF3C4,#E9C46A 55%,#B8892A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-o small{font-size:11px;margin-left:3px}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-dm{width:6px;height:6px;transform:rotate(45deg);background:#E9C46A;opacity:.85;flex:0 0 auto}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-h{font:700 15px/1 'FYT Unbounded',system-ui,sans-serif;color:#fff;letter-spacing:.01em}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-h i{font-style:normal;color:#F3D58A}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2{font:400 12px/1 Inter,system-ui,sans-serif;color:#b9bfcc;margin-left:-8px}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sp2{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:99px;background:linear-gradient(180deg,rgba(255,92,72,.22),rgba(255,92,72,.08));box-shadow:inset 0 0 0 1px rgba(255,120,100,.55);font:700 11px/1 'FYT Unbounded',system-ui,sans-serif;color:#FFB4A6;letter-spacing:.04em;text-transform:uppercase}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sp2 b{color:#fff}
+#fyt-xmas-bar .fyt-xmas-slim a{position:relative;overflow:hidden;height:30px;display:inline-flex;align-items:center;gap:6px;padding:0 16px;border-radius:99px;background:linear-gradient(180deg,#FFF1BF,#E9C46A)!important;color:#1a1405!important;font:700 12px/1 'FYT Unbounded',system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px -8px rgba(233,196,106,.9)}
+#fyt-xmas-bar .fyt-xmas-slim a::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);animation:fyt-xmas-swp 3.2s ease-in-out infinite}
+@keyframes fyt-xmas-swp{60%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sl,#fyt-xmas-bar .fyt-xmas-slim a::after{animation:none}}
+@media (max-width:640px){#fyt-xmas-bar.fyt-xmas-thin,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{height:42px}#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{gap:9px;padding:0 10px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-o{font-size:14px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-h{font-size:12.5px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-gi{width:18px;height:18px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sp2{display:none}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2{font-size:11px;margin-left:-5px}#fyt-xmas-bar .fyt-xmas-slim a{height:28px;padding:0 12px;font-size:11px}}
+@media (max-width:400px){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-dm{display:none}#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{gap:7px}}
+@media (max-width:360px){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-gi{display:none}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2{font-size:10px}}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cs{display:none}
+@media (max-width:640px){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cl2{display:none}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cs{display:inline}}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2{font-family:Inter,system-ui,sans-serif!important;font-weight:400!important;letter-spacing:0}
 </style>
 
-<div id="fyt-xmas-bar" role="region" aria-label="Christmas offer: 60% off, buy 1 get 3, code XMAS">
+<div id="fyt-xmas-bar" role="region" aria-label="Christmas offer: 50% off, buy 1 get 3, code XMAS">
   <svg class="fyt-xmas-defs" aria-hidden="true" focusable="false"><defs>
     <linearGradient id="fyt-xmas-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".45" stop-color="#E9C46A"/><stop offset="1" stop-color="#B8862F"/></linearGradient>
     <linearGradient id="fyt-xmas-blu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6DB1FF"/><stop offset="1" stop-color="#1F5FB8"/></linearGradient>
@@ -811,6 +625,7 @@
     <radialGradient id="fyt-xmas-ball-b" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#BFE0FF"/><stop offset=".5" stop-color="#3F95F9"/><stop offset="1" stop-color="#143F86"/></radialGradient>
     <radialGradient id="fyt-xmas-ball-r" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF9AA2"/><stop offset=".5" stop-color="#B3202A"/><stop offset="1" stop-color="#5C0C14"/></radialGradient>
     <symbol id="fyt-xmas-holly" viewBox="0 0 30 18"><path d="M14 10C12 6 8 3 2 4c1 1.6 1 3 .4 4.4 1.7 0 2.6.9 2.8 2.1 1.6-.5 3 0 3.5 1.4C11 11.6 12.8 10.6 14 10Z" fill="#2A8A5C"/><path d="M16 10c2-4 6-7 12-6-1 1.6-1 3-.4 4.4-1.7 0-2.6.9-2.8 2.1-1.6-.5-3 0-3.5 1.4C19 11.6 17.2 10.6 16 10Z" fill="#1F6B4A"/><circle cx="13.2" cy="12" r="2.3" fill="#D6303C"/><circle cx="17" cy="12.4" r="2.3" fill="#B3202A"/><circle cx="15" cy="14.6" r="2.3" fill="#E04450"/><circle cx="12.5" cy="11.3" r=".7" fill="#fff" opacity=".7"/></symbol>
+    <symbol id="fyt-xmas-flame" viewBox="0 0 24 30"><defs><linearGradient id="fyt-xmas-flg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD36B"/><stop offset=".5" stop-color="#FF7A45"/><stop offset="1" stop-color="#E02F3C"/></linearGradient></defs><path d="M12 1c1 7 8.500 10 8.500 18a8.500 8.500 0 0 1-17 0c0-4.200 2-6.500 4.200-8.600.1 3.200 1.500 4.800 3.200 4.800C10.800 12.500 10 6.500 12 1Z" fill="url(#fyt-xmas-flg)"/><path d="M12.200 16c1.200 2.800 4 3.800 4 7a4.200 4.200 0 0 1-8.400 0c0-1.800 1.100-2.700 2-3.600.2 1.100.8 1.700 1.400 1.700-.4-1.900-.3-3.800 1-5.100Z" fill="#FFF3C4"/></symbol>
     <symbol id="fyt-xmas-hatsym" viewBox="0 0 26 24"><path d="M3 18C3.5 9 9 3.5 17 3.5c-1.2 4.2.8 9.6 6 14.5Z" fill="url(#fyt-xmas-redg)"/><rect x="1.5" y="16" width="23" height="6" rx="3" fill="#F4F1EA"/><circle cx="18.2" cy="3.6" r="3" fill="#F4F1EA"/></symbol>
     <symbol id="fyt-xmas-copyi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></g></symbol>
     <symbol id="fyt-xmas-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -823,12 +638,9 @@
   <div class="fyt-xmas-glow fyt-xmas-g1" aria-hidden="true"></div>
   <div class="fyt-xmas-glow fyt-xmas-g2" aria-hidden="true"></div>
   <div class="fyt-xmas-vig" aria-hidden="true"></div>
-  <div class="fyt-xmas-frost" aria-hidden="true"></div>
   <div class="fyt-xmas-stars" id="fyt-xmas-stars" aria-hidden="true"></div>
   <div class="fyt-xmas-grain" aria-hidden="true"></div>
-  <div class="fyt-xmas-snowcap" aria-hidden="true"></div>
   <div class="fyt-xmas-lights" id="fyt-xmas-lights" aria-hidden="true"></div>
-  <div class="fyt-xmas-snow" id="fyt-xmas-snow" aria-hidden="true"></div>
   <!-- Santa: gold-foil sleigh, 3 galloping reindeer (Rudolph leads), waving Santa, flapping hat, stardust trail, 3 gifts (Buy 1, Get 3) -->
   <div class="fyt-xmas-santa" aria-hidden="true"><div class="fyt-xmas-santa-m"><svg viewBox="0 0 240 64" preserveAspectRatio="xMidYMid meet" focusable="false"><path d="M30 46.5 Q14 44 -26 48.6 Q14 50.6 30 50.5 Z" fill="url(#fyt-xmas-cm)"/><path d="M30 48.4 Q10 46.8 -10 48.4" fill="none" stroke="#FFF4D2" stroke-width=".7" stroke-linecap="round" opacity=".6"/><g transform="translate(30 48.5)" fill="#FFE7A8"><path class="fyt-xmas-tp " style="--d:0s;--y:-8px" d="M0 -2.8 L.7 -.7 L2.8 0 L.7 .7 L0 2.8 L-.7 .7 L-2.8 0 L-.7 -.7Z"/><path class="fyt-xmas-tp fyt-xmas-tpb" style="--d:-.27s;--y:6px" d="M0 -2.8 L.7 -.7 L2.8 0 L.7 .7 L0 2.8 L-.7 .7 L-2.8 0 L-.7 -.7Z"/><path class="fyt-xmas-tp " style="--d:-.53s;--y:-3px" d="M0 -2.8 L.7 -.7 L2.8 0 L.7 .7 L0 2.8 L-.7 .7 L-2.8 0 L-.7 -.7Z"/><path class="fyt-xmas-tp fyt-xmas-tpb" style="--d:-.8s;--y:9px" d="M0 -2.8 L.7 -.7 L2.8 0 L.7 .7 L0 2.8 L-.7 .7 L-2.8 0 L-.7 -.7Z"/><path class="fyt-xmas-tp " style="--d:-1.07s;--y:-10px" d="M0 -2.8 L.7 -.7 L2.8 0 L.7 .7 L0 2.8 L-.7 .7 L-2.8 0 L-.7 -.7Z"/><path class="fyt-xmas-tp fyt-xmas-tpb" style="--d:-1.33s;--y:3px" d="M0 -2.8 L.7 -.7 L2.8 0 L.7 .7 L0 2.8 L-.7 .7 L-2.8 0 L-.7 -.7Z"/></g><path class="fyt-xmas-rein" d="M88 32.4 Q99 37 110 35 L216 35" fill="none" stroke="#F6D27E" stroke-width=".85" stroke-linecap="round" opacity=".85"/><g transform="translate(104 8)"><g class="fyt-xmas-deer" style="--d:0s"><g transform="translate(13 30.5)"><g class="fyt-xmas-lg fyt-xmas-lb fyt-xmas-far"><path d="M0 0 L1.3 5.8 L-.4 10.8" fill="none" stroke="url(#fyt-xmas-auf)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1.6 11 H1" stroke="#7C5418" stroke-width="1.8" stroke-linecap="round"/></g></g><g transform="translate(27 30.5)"><g class="fyt-xmas-lg fyt-xmas-lf fyt-xmas-far"><path d="M0 0 L1.3 5.8 L-.4 10.8" fill="none" stroke="url(#fyt-xmas-auf)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1.6 11 H1" stroke="#7C5418" stroke-width="1.8" stroke-linecap="round"/></g></g><path class="fyt-xmas-tail" d="M6.6 24.6 Q2.6 22.6 2.4 25.8 Q4.4 27.8 7 27Z" fill="#FFF8E8"/><path d="M6 28 Q6 21.2 15 21 L23.5 21.2 L31.2 13.6 Q34.6 10.4 38.4 11.6 Q42.4 12.8 43.4 15.4 Q43.2 17.8 40 17.9 L35.6 18 L31.4 27 Q30 34.4 21 34.6 L14 34.6 Q6 34.4 6 28Z" fill="url(#fyt-xmas-au)"/><path d="M33.8 11.8 L32.2 7 L29.4 4.8 M32.2 7 L33 3.6 M35.8 11.4 L37.8 6.6 L36.9 3 M37.8 6.6 L41.2 5.3" fill="none" stroke="url(#fyt-xmas-au)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.4 12.8 L29 10.4 L31.6 14.6Z" fill="#B98232"/><circle cx="37.2" cy="13.9" r=".8" fill="#3A260A"/><path d="M24.6 21.6 Q28.8 27.4 25.6 34" fill="none" stroke="#FFF8E8" stroke-width="1.5" stroke-linecap="round" opacity=".95"/><circle cx="26.6" cy="33.4" r="1.25" fill="#FFF8E8"/><circle class="fyt-xmas-bell" cx="26.7" cy="25.8" r="1.15" fill="#FFF8E8"/><circle class="fyt-xmas-bell fyt-xmas-bell2" cx="27" cy="29.5" r="1.15" fill="#FFF8E8"/><path d="M9 26.5 Q16 23.4 23 25.2" fill="none" stroke="#FFF4D2" stroke-width=".8" opacity=".55" stroke-linecap="round"/><g transform="translate(11 31)"><g class="fyt-xmas-lg fyt-xmas-lb"><path d="M0 0 L1.3 5.8 L-.4 10.8" fill="none" stroke="url(#fyt-xmas-au)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1.6 11 H1" stroke="#B98232" stroke-width="1.8" stroke-linecap="round"/></g></g><g transform="translate(25 31)"><g class="fyt-xmas-lg fyt-xmas-lf"><path d="M0 0 L1.3 5.8 L-.4 10.8" fill="none" stroke="url(#fyt-xmas-au)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1.6 11 H1" stroke="#B98232" stroke-width="1.8" stroke-linecap="round"/></g></g></g></g><g transform="translate(146 8)"><g class="fyt-xmas-deer" style="--d:-0.16s"><g transform="translate(13 30.5)"><g class="fyt-xmas-lg fyt-xmas-lb fyt-xmas-far"><path d="M0 0 L1.3 5.8 L-.4 10.8" fill="none" stroke="url(#fyt-xmas-auf)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1.6 11 H1" stroke="#7C5418" stroke-width="1.8" stroke-linecap="round"/></g></g><g transform="translate(27 30.5)"><g class="fyt-xmas-lg fyt-xmas-lf fyt-xmas-far"><path d="M0 0 L1.3 5.8 L-.4 10.8" fill="none" stroke="url(#fyt-xmas-auf)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1.6 11 H1" stroke="#7C5418" stroke-width="1.8" stroke-linecap="round"/></g></g><path class="fyt-xmas-tail" d="M6.6 24.6 Q2.6 22.6 2.4 25.8 Q4.4 27.8 7 27Z" fill="#FFF8E8"/><path d="M6 28 Q6 21.2 15 21 L23.5 21.2 L31.2 13.6 Q34.6 10.4 38.4 11.6 Q42.4 12.8 43.4 15.4 Q43.2 17.8 40 17.9 L35.6 18 L31.4 27 Q30 34.4 21 34.6 L14 34.6 Q6 34.4 6 28Z" fill="url(#fyt-xmas-au)"/><path d="M33.8 11.8 L32.2 7 L29.4 4.8 M32.2 7 L33 3.6 M35.8 11.4 L37.8 6.6 L36.9 3 M37.8 6.6 L41.2 5.3" fill="none" stroke="url(#fyt-xmas-au)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.4 12.8 L29 10.4 L31.6 14.6Z" fill="#B98232"/><circle cx="37.2" cy="13.9" r=".8" fill="#3A260A"/><path d="M24.6 21.6 Q28.8 27.4 25.6 34" fill="none" stroke="#FFF8E8" stroke-width="1.5" stroke-linecap="round" opacity=".95"/><circle cx="26.6" cy="33.4" r="1.25" fill="#FFF8E8"/><circle class="fyt-xmas-bell" cx="26.7" cy="25.8" r="1.15" fill="#FFF8E8"/><circle class="fyt-xmas-bell fyt-xmas-bell2" cx="27" cy="29.5" r="1.15" fill="#FFF8E8"/><path d="M9 26.5 Q16 23.4 23 25.2" fill="none" stroke="#FFF4D2" stroke-width=".8" opacity=".55" stroke-linecap="round"/><g transform="translate(11 31)"><g class="fyt-xmas-lg fyt-xmas-lb"><path d="M0 0 L1.3 5.8 L-.4 10.8" fill="none" stroke="url(#fyt-xmas-au)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1.6 11 H1" stroke="#B98232" stroke-width="1.8" stroke-linecap="round"/></g></g><g transform="translate(25 31)"><g class="fyt-xmas-lg fyt-xmas-lf"><path d="M0 0 L1.3 5.8 L-.4 10.8" fill="none" stroke="url(#fyt-xmas-au)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1.6 11 H1" stroke="#B98232" stroke-width="1.8" stroke-linecap="round"/></g></g></g></g><g transform="translate(188 8)"><g class="fyt-xmas-deer" style="--d:-0.32s"><g transform="translate(13 30.5)"><g class="fyt-xmas-lg fyt-xmas-lb fyt-xmas-far"><path d="M0 0 L1.3 5.8 L-.4 10.8" fill="none" stroke="url(#fyt-xmas-auf)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1.6 11 H1" stroke="#7C5418" stroke-width="1.8" stroke-linecap="round"/></g></g><g transform="translate(27 30.5)"><g class="fyt-xmas-lg fyt-xmas-lf fyt-xmas-far"><path d="M0 0 L1.3 5.8 L-.4 10.8" fill="none" stroke="url(#fyt-xmas-auf)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1.6 11 H1" stroke="#7C5418" stroke-width="1.8" stroke-linecap="round"/></g></g><path class="fyt-xmas-tail" d="M6.6 24.6 Q2.6 22.6 2.4 25.8 Q4.4 27.8 7 27Z" fill="#FFF8E8"/><path d="M6 28 Q6 21.2 15 21 L23.5 21.2 L31.2 13.6 Q34.6 10.4 38.4 11.6 Q42.4 12.8 43.4 15.4 Q43.2 17.8 40 17.9 L35.6 18 L31.4 27 Q30 34.4 21 34.6 L14 34.6 Q6 34.4 6 28Z" fill="url(#fyt-xmas-au)"/><path d="M33.8 11.8 L32.2 7 L29.4 4.8 M32.2 7 L33 3.6 M35.8 11.4 L37.8 6.6 L36.9 3 M37.8 6.6 L41.2 5.3" fill="none" stroke="url(#fyt-xmas-au)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.4 12.8 L29 10.4 L31.6 14.6Z" fill="#B98232"/><circle cx="37.2" cy="13.9" r=".8" fill="#3A260A"/><path d="M24.6 21.6 Q28.8 27.4 25.6 34" fill="none" stroke="#FFF8E8" stroke-width="1.5" stroke-linecap="round" opacity=".95"/><circle cx="26.6" cy="33.4" r="1.25" fill="#FFF8E8"/><circle class="fyt-xmas-bell" cx="26.7" cy="25.8" r="1.15" fill="#FFF8E8"/><circle class="fyt-xmas-bell fyt-xmas-bell2" cx="27" cy="29.5" r="1.15" fill="#FFF8E8"/><path d="M9 26.5 Q16 23.4 23 25.2" fill="none" stroke="#FFF4D2" stroke-width=".8" opacity=".55" stroke-linecap="round"/><circle class="fyt-xmas-nzg" cx="43.1" cy="15.6" r="6" fill="url(#fyt-xmas-nz)"/><circle cx="43.1" cy="15.6" r="1.9" fill="#FF4040"/><circle cx="42.6" cy="15" r=".55" fill="#fff" opacity=".85"/><g transform="translate(11 31)"><g class="fyt-xmas-lg fyt-xmas-lb"><path d="M0 0 L1.3 5.8 L-.4 10.8" fill="none" stroke="url(#fyt-xmas-au)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1.6 11 H1" stroke="#B98232" stroke-width="1.8" stroke-linecap="round"/></g></g><g transform="translate(25 31)"><g class="fyt-xmas-lg fyt-xmas-lf"><path d="M0 0 L1.3 5.8 L-.4 10.8" fill="none" stroke="url(#fyt-xmas-au)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1.6 11 H1" stroke="#B98232" stroke-width="1.8" stroke-linecap="round"/></g></g></g></g><g class="fyt-xmas-sleigh"><rect x="38" y="23" width="13.5" height="16" rx="1.6" fill="url(#fyt-xmas-au)"/><rect x="43.9" y="23" width="1.8" height="16" fill="#FFF8E8" opacity=".9"/><rect x="40.6" y="13.8" width="10" height="9.6" rx="1.3" fill="url(#fyt-xmas-au)"/><rect x="44.8" y="13.8" width="1.6" height="9.6" fill="#FFF8E8" opacity=".9"/><path d="M45.6 13.8 C42.4 9.8 40 12.6 45.6 13.8 C48.8 9.8 51.2 12.6 45.6 13.8Z" fill="#FFF8E8"/><rect x="51.6" y="27" width="8.6" height="12" rx="1.3" fill="url(#fyt-xmas-au)"/><rect x="55.1" y="27" width="1.5" height="12" fill="#FFF8E8" opacity=".9"/><g transform="translate(64 27.6)"><g class="fyt-xmas-wave"><path d="M0 0 Q-5 -4 -8 -10.4" fill="none" stroke="url(#fyt-xmas-au)" stroke-width="3.6" stroke-linecap="round"/><circle cx="-8.6" cy="-11.8" r="2.4" fill="#FFF8E8"/></g></g><path d="M59.4 40 Q58.8 26 64.4 23.4 Q70.4 20.8 75.8 23.4 Q81.4 26 80.8 40 Z" fill="url(#fyt-xmas-au)"/><path d="M70.6 24.4 V40" stroke="#FFF8E8" stroke-width="1.9" opacity=".95"/><circle cx="70.9" cy="17.4" r="5.1" fill="url(#fyt-xmas-au)"/><path d="M65.1 17.6 Q64.7 25.6 70.9 27.8 Q77.5 25.6 76.8 17.6 Q74.9 20.8 70.9 20.8 Q67.1 20.8 65.1 17.6Z" fill="#FFF8E8"/><circle cx="73.4" cy="15.7" r=".75" fill="#3A260A"/><path d="M64.9 14.2 Q65.9 7.4 71.5 7 Q76.1 7 77.1 13.6 Z" fill="url(#fyt-xmas-au)"/><g class="fyt-xmas-tip"><path d="M66.9 11.8 Q63.3 8.6 60.3 10.6 L59.1 9.4 Q62.7 5.8 67.9 9Z" fill="url(#fyt-xmas-au)"/><circle cx="58.9" cy="10.2" r="2.2" fill="#FFF8E8"/></g><rect x="64" y="12.6" width="14" height="3.5" rx="1.75" fill="#FFF8E8"/><path d="M33 24 Q31 20.5 34.8 20.6 Q38.8 21 38.8 26 L38.6 38.5 L87 38.5 Q92.5 38.5 95.2 33 Q96.8 30 99.6 30.6 Q100.8 31 100.4 33.6 Q99 43.5 91.5 48.5 Q88.4 50.5 83.5 50.5 L46 50.5 Q35.6 50.5 34 41 Z" fill="url(#fyt-xmas-au)"/><path d="M51 45 q3.5 -3.4 7 0 q3.5 3.4 7 0 q3.5 -3.4 7 0 q3.5 3.4 7 0" fill="none" stroke="#9C6A1E" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M40.5 41.4 H88" stroke="#FFF8E8" stroke-width=".9" opacity=".55" stroke-linecap="round"/><path d="M46 50.5 L44.6 55.4 M80 50.5 L81.4 55.4" stroke="url(#fyt-xmas-au)" stroke-width="1.6"/><path d="M26 52.4 Q25.2 55.6 29.4 55.6 L92 55.6 Q101.4 55.6 101.8 48.4 Q101.9 44.4 98.2 45.2" fill="none" stroke="url(#fyt-xmas-au)" stroke-width="2.1" stroke-linecap="round"/><path d="M75.9 27.2 Q81.3 31 85.7 31.6" fill="none" stroke="url(#fyt-xmas-au)" stroke-width="3.6" stroke-linecap="round"/><circle cx="86.7" cy="31.8" r="2.3" fill="#FFF8E8"/></g></svg></div></div>
 
@@ -844,10 +656,9 @@
       <div class="fyt-xmas-hero">
         <div class="fyt-xmas-eb"><svg viewBox="0 0 30 18"><use href="#fyt-xmas-holly"/></svg><span id="fyt-xmas-ebt">Christmas offer</span></div>
         <div class="fyt-xmas-lead">
-          <s class="fyt-xmas-was">50%</s><span class="fyt-xmas-off"><b id="fyt-xmas-offn">60%</b><small id="fyt-xmas-offw">OFF</small><i class="fyt-xmas-glint fyt-xmas-gl50" aria-hidden="true"></i></span>
+          <span class="fyt-xmas-off"><b id="fyt-xmas-offn">50%</b><small id="fyt-xmas-offw">OFF</small><i class="fyt-xmas-glint fyt-xmas-gl50" aria-hidden="true"></i></span>
           <span class="fyt-xmas-sep" aria-hidden="true"><i></i></span>
           <span class="fyt-xmas-b3"><span class="fyt-xmas-b1" id="fyt-xmas-b1">Buy 1,</span><span class="fyt-xmas-g3" id="fyt-xmas-g3w">Get 3</span><i class="fyt-xmas-glint" aria-hidden="true"></i></span>
-          <span class="fyt-xmas-inst">instantly</span>
         </div>
       </div>
       <button type="button" class="fyt-xmas-code" id="fyt-xmas-code">
@@ -857,8 +668,8 @@
         <span class="fyt-xmas-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#fyt-xmas-chk"/></svg><span id="fyt-xmas-ok">Copied</span></span><span class="fyt-xmas-bst" aria-hidden="true"><i style="--x:-34px;--y:-16px"></i><i style="--x:-14px;--y:-26px"></i><i style="--x:12px;--y:-26px"></i><i style="--x:34px;--y:-14px"></i><i style="--x:30px;--y:16px"></i><i style="--x:-30px;--y:16px"></i></span>
       </button>
       <div class="fyt-xmas-act">
-      <span class="fyt-xmas-cd" id="fyt-xmas-cd" role="timer" aria-label="Offer countdown"><span class="fyt-xmas-cdl">Ends in</span><span class="fyt-xmas-cdt"><span class="fyt-xmas-cdu"><b data-u="h">24</b><small data-l="h">Hrs</small></span><span class="fyt-xmas-cdc" aria-hidden="true">:</span><span class="fyt-xmas-cdu"><b data-u="m">00</b><small data-l="m">Min</small></span><span class="fyt-xmas-cdc" aria-hidden="true">:</span><span class="fyt-xmas-cdu"><b data-u="s">00</b><small data-l="s">Sec</small></span></span></span>
-      <span class="fyt-xmas-ctaw"><a class="fyt-xmas-cta" id="fyt-xmas-cta" href="https://fundingyourtrades.com/#challenge"><span id="fyt-xmas-ctat">Claim 60% Off</span><svg class="fyt-xmas-ar" viewBox="0 0 24 24" aria-hidden="true"><use href="#fyt-xmas-arrow"/></svg></a><span class="fyt-xmas-halo" aria-hidden="true"></span><i class="fyt-xmas-glint fyt-xmas-glcta" aria-hidden="true"></i></span>
+      <span class="fyt-xmas-spw" id="fyt-xmas-spw"><span class="fyt-xmas-sp" id="fyt-xmas-sp"><span class="fyt-xmas-fl" aria-hidden="true"><svg viewBox="0 0 24 30"><use href="#fyt-xmas-flame"/></svg><i class="fyt-xmas-emb"></i><i class="fyt-xmas-emb fyt-xmas-emb2"></i><i class="fyt-xmas-emb fyt-xmas-emb3"></i></span><span class="fyt-xmas-spt"><span class="fyt-xmas-spo" id="fyt-xmas-spo">Only</span><span class="fyt-xmas-spm"><span class="fyt-xmas-spn" id="fyt-xmas-spn">250</span><span class="fyt-xmas-spl" id="fyt-xmas-spl">spots</span></span></span></span><span class="fyt-xmas-sph" aria-hidden="true"></span></span>
+      <span class="fyt-xmas-ctaw"><a class="fyt-xmas-cta" id="fyt-xmas-cta" href="https://fundingyourtrades.com/#challenge"><span id="fyt-xmas-ctat">Claim 50% Off</span><svg class="fyt-xmas-ar" viewBox="0 0 24 24" aria-hidden="true"><use href="#fyt-xmas-arrow"/></svg></a><span class="fyt-xmas-halo" aria-hidden="true"></span><i class="fyt-xmas-glint fyt-xmas-glcta" aria-hidden="true"></i></span>
       </div>
     </div>
 
@@ -873,7 +684,6 @@
       <span class="fyt-xmas-ctaw"><a class="fyt-xmas-cta" id="fyt-xmas-ctam" href="https://fundingyourtrades.com/#challenge"><span id="fyt-xmas-ctatm"><span class="fyt-xmas-ctafull">Claim Offer</span><span class="fyt-xmas-ctabrief">Claim</span></span><svg class="fyt-xmas-ar" viewBox="0 0 24 24" aria-hidden="true"><use href="#fyt-xmas-arrow"/></svg></a><span class="fyt-xmas-halo" aria-hidden="true"></span><i class="fyt-xmas-glint fyt-xmas-glcta" aria-hidden="true"></i></span>
     </div>
   </div>
-  <div class="fyt-xmas-drift" aria-hidden="true"></div>
   <div class="fyt-xmas-edge" aria-hidden="true"><i></i></div>
   <div class="fyt-xmas-sr" id="fyt-xmas-sr" aria-live="polite"></div>
 </div>
@@ -885,29 +695,27 @@
   /* ============================ CONFIG: edit here ============================ */
   var CONFIG = {
     couponCode: 'XMAS',
-    /* 24-hour countdown. endDate is an ISO-8601 time WITH the +05:30 (IST) offset.
-       To change it, edit the quoted value, e.g. '2026-12-26T23:59:00+05:30'. Keep the +05:30. */
-    endDate:    '2026-12-26T12:00:00+05:30',
     ctaUrl:     'https://fundingyourtrades.com/#challenge',
+    rotateMs:   3000,      // phones: ms per rotating message
     stickyMode: 'fixed',   // 'fixed' | 'sticky' | 'none'
     ctaNewTab:  false,
     santa:      true,      // gold-foil Santa flight (auto-hidden for reduced motion)
     copy: {
       eyebrow:     'Christmas offer',     // [BRIAN TO CONFIRM]
-      offNum:      '60%',
+      offNum:      '50%',
       offWord:     'OFF',
       heroA:       'Buy 1,',
       heroB:       'Get 3',
+      spotsPre:    'Only',                // [BRIAN TO CONFIRM]
+      spotsNum:    '100',
+      spotsWord:   'spots left',
       codeLabel:   'Code',
       copied:      'Copied',
-      cdLabel:     'Ends in',             // small label on the countdown
-      cdEnded:     'Offer ended',         // label shown once the countdown reaches 00:00:00
-      cdUnits:     ['Hrs','Min','Sec'],   // micro-labels under the desktop digits
       copyHint:    'Tap to copy',         // [BRIAN TO CONFIRM]
-      cta:         'Claim 60% Off',       // [BRIAN TO CONFIRM]
+      cta:         'Claim 50% Off',       // [BRIAN TO CONFIRM]
       ctaShort:    'Claim Offer',         // [BRIAN TO CONFIRM]
       ctaMini:     'Claim',
-      srLine:      'Christmas offer: 60 percent off, buy 1 get 3, with code XMAS.'
+      srLine:      'Christmas offer: 50 percent off, buy 1 get 3, only 100 spots left, with code XMAS.'
     }
   };
   /* Optional override without editing this file: set window.FYT_XMAS_CONFIG = {...} before this snippet. */
@@ -928,7 +736,7 @@
   if (CONFIG.stickyMode==='fixed') bar.classList.add('fyt-xmas-fixed');
   else if (CONFIG.stickyMode==='sticky') bar.classList.add('fyt-xmas-sticky');
 
-  /* ---- decorations: fairy lights, starfield and falling snow (generated, deterministic) ---- */
+  /* ---- decorations: fairy lights + sparse snow (generated, deterministic) ---- */
   (function(){
     var L=$('lights'), cols=['#F1D487','#3F95F9','#FFF3C4','#E9C46A','#A8E8FF','#F1D487'], html='', n, i, k, t;
     var swags=8, d='M0 1';
@@ -951,19 +759,6 @@
       sh+='<i style="left:'+sx.toFixed(2)+'%;top:'+sy.toFixed(1)+'%;--s:'+ss.toFixed(1)+'px;--o:'+so.toFixed(2)+';--t:'+st.toFixed(1)+'s;--d:'+sd.toFixed(1)+'s'+(j%4===0?';background:#FFE9B0':'')+'"></i>';
     }
     if (S) S.innerHTML=sh;
-    /* gentle falling white snow: far layer (small, faint, slow) + near layer (larger, brighter) */
-    var W=$('snow'), wh='';
-    if (W){
-      var mob=window.innerWidth<=900, total=mob?22:46;
-      for (j=0;j<total;j++){
-        var far=j%3!==0;
-        var fx=rnd()*100, fs=far?1.6+rnd()*1.4:3+rnd()*2.2, fo=far?.28+rnd()*.25:.5+rnd()*.3;
-        var ft=(far?9:6.5)+rnd()*(far?6:4.5), fd=-(rnd()*ft), fa=3+rnd()*7, fw=2.2+rnd()*2.4, fy=rnd()*100;
-        wh+='<span class="fyt-xmas-sn'+(far?' fyt-xmas-snf':'')+'" style="--x:'+fx.toFixed(2)+'%;--t:'+ft.toFixed(1)+'s;--d:'+fd.toFixed(1)+'s;--y:'+fy.toFixed(0)+'%">'+
-            '<i style="--s:'+fs.toFixed(1)+'px;--o:'+fo.toFixed(2)+';--a:'+fa.toFixed(1)+'px;--w:'+fw.toFixed(1)+'s"></i></span>';
-      }
-      W.innerHTML=wh;
-    }
   })();
 
   /* ---- copy into the markup ---- */
@@ -974,6 +769,7 @@
   $('offn').textContent=T.offNum; $('offw').textContent=T.offWord;
   $('b1').textContent=T.heroA;
   $('g3w').textContent=T.heroB;
+  $('spo').textContent=T.spotsPre; $('spn').textContent=T.spotsNum; $('spl').textContent=T.spotsWord;
   $('cl').textContent=T.codeLabel; $('cv').textContent=CONFIG.couponCode; $('ok').textContent=T.copied;
   $('ctat').textContent=T.cta;
   var cfull=document.querySelector('#fyt-xmas-ctatm .fyt-xmas-ctafull'), cbrief=document.querySelector('#fyt-xmas-ctatm .fyt-xmas-ctabrief');
@@ -987,19 +783,37 @@
   /* ---- phones: vertical rotator (text slides up to the next message) + reduced-motion static line ---- */
   var rot=$('rot');
   var sep='<span class="fyt-xmas-sep" aria-hidden="true"><i></i></span>';
-  $('moffer').innerHTML='<s class="fyt-xmas-was">50%</s><span class="fyt-xmas-off"><b>'+esc(T.offNum)+'</b><small>'+esc(T.offWord)+'</small></span>'+sep+
+  $('moffer').innerHTML='<span class="fyt-xmas-off"><b>'+esc(T.offNum)+'</b><small>'+esc(T.offWord)+'</small></span>'+sep+
     '<span class="fyt-xmas-b3"><span class="fyt-xmas-b1">'+esc(T.heroA)+'</span><span class="fyt-xmas-g3">'+esc(T.heroB)+'</span><i class="fyt-xmas-glint" aria-hidden="true"></i></span>';
   var codeM=function(id){ return '<button type="button" class="fyt-xmas-mc" id="'+id+'" aria-label="Copy coupon code '+esc(CONFIG.couponCode)+'">'+hat+'<span class="fyt-xmas-cl">'+esc(T.codeLabel)+'</span><span class="fyt-xmas-cv">'+esc(CONFIG.couponCode)+'</span>'+ico+'<span class="fyt-xmas-hint">'+esc(T.copyHint)+'</span><span class="fyt-xmas-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#fyt-xmas-chk"/></svg><span>'+esc(T.copied)+'</span></span><span class="fyt-xmas-bst" aria-hidden="true"><i style="--x:-34px;--y:-16px"></i><i style="--x:-14px;--y:-26px"></i><i style="--x:12px;--y:-26px"></i><i style="--x:34px;--y:-14px"></i><i style="--x:30px;--y:16px"></i><i style="--x:-30px;--y:16px"></i></span></button>'; };
-  /* phones/tablets: the SECONDARY line shows the code chip and the countdown side by side. The offer above it is fixed. */
-  var cdM=function(id){ return '<span class="fyt-xmas-cd" id="'+id+'" role="timer" aria-label="Offer countdown">'+
-    '<span class="fyt-xmas-cdl">'+esc(T.cdLabel)+'</span><span class="fyt-xmas-cdt">'+
-    '<span class="fyt-xmas-cdu"><b data-u="h">24</b><small data-l="h">Hrs</small></span><span class="fyt-xmas-cdc" aria-hidden="true">:</span>'+
-    '<span class="fyt-xmas-cdu"><b data-u="m">00</b><small data-l="m">Min</small></span><span class="fyt-xmas-cdc" aria-hidden="true">:</span>'+
-    '<span class="fyt-xmas-cdu"><b data-u="s">00</b><small data-l="s">Sec</small></span></span></span>'; };
-  rot.innerHTML='<div class="fyt-xmas-mrow">'+codeM('fyt-xmas-mcode')+cdM('fyt-xmas-cdm')+'</div>';
+  var spotsM='<span class="fyt-xmas-spw"><span class="fyt-xmas-sp"><span class="fyt-xmas-fl" aria-hidden="true"><svg viewBox="0 0 24 30"><use href="#fyt-xmas-flame"/></svg><i class="fyt-xmas-emb"></i><i class="fyt-xmas-emb fyt-xmas-emb2"></i><i class="fyt-xmas-emb fyt-xmas-emb3"></i></span><span class="fyt-xmas-spt"><span class="fyt-xmas-spo">'+esc(T.spotsPre)+'</span><span class="fyt-xmas-spm"><span class="fyt-xmas-spn">'+esc(T.spotsNum)+'</span><span class="fyt-xmas-spl">'+esc(T.spotsWord)+'</span></span></span></span></span>';
+  /* phones: only the SECONDARY line rotates (code <-> spots). The offer above it is fixed. */
+  rot.innerHTML=
+    '<div class="fyt-xmas-s" data-k="code">'+codeM('fyt-xmas-mcode')+'</div>'+
+    '<div class="fyt-xmas-s" data-k="spots">'+spotsM+'</div>'+
+    '<div class="fyt-xmas-static" id="fyt-xmas-static">'+codeM('fyt-xmas-scode')+'</div>';
 
-  function stopRot(){}
-  function startRot(){}
+  var slots=[].slice.call(rot.querySelectorAll('.fyt-xmas-s'));
+  var rotIdx=0, rotTimer=0, rotHold=false, copyHold=false;
+  function jumpTo(i){ for (var n=0;n<slots.length;n++){ slots[n].classList.remove('fyt-xmas-on','fyt-xmas-out','fyt-xmas-nt'); if(n===i) slots[n].classList.add('fyt-xmas-on'); } rotIdx=i; }
+  jumpTo(0);
+  function canRotate(){ return !reduce && !rotHold && !copyHold && !document.hidden; }
+  function rotate(){
+    if (!canRotate()) return;
+    var next=(rotIdx+1)%slots.length, outEl=slots[rotIdx], inEl=slots[next];
+    inEl.classList.remove('fyt-xmas-on','fyt-xmas-out'); inEl.classList.add('fyt-xmas-nt');
+    void inEl.offsetWidth;
+    inEl.classList.remove('fyt-xmas-nt');
+    outEl.classList.remove('fyt-xmas-on'); outEl.classList.add('fyt-xmas-out');
+    inEl.classList.add('fyt-xmas-on');
+    rotIdx=next;
+  }
+  function stopRot(){ if (rotTimer){ clearInterval(rotTimer); rotTimer=0; } }
+  function startRot(){ stopRot(); if (reduce) return; rotTimer=setInterval(rotate, CONFIG.rotateMs||3000); }
+  rot.addEventListener('mouseenter',function(){rotHold=true;}); rot.addEventListener('mouseleave',function(){rotHold=false;});
+  rot.addEventListener('focusin',function(){rotHold=true;}); rot.addEventListener('focusout',function(){rotHold=false;});
+  rot.addEventListener('touchstart',function(){rotHold=true;},{passive:true});
+  rot.addEventListener('touchend',function(){ setTimeout(function(){rotHold=false;},1200); },{passive:true});
 
   /* ---- click to copy ---- */
   var copyT=0;
@@ -1028,37 +842,6 @@
     if (btn){ e.preventDefault(); copyCode(); }
   });
 
-  /* ---- 24-hour countdown ---- */
-  var endMs=Date.parse(CONFIG.endDate);
-  if (isNaN(endMs)) endMs=Date.now()+24*3600*1000;   // bad endDate: fall back to 24h from page load
-  var cds=[].slice.call(bar.querySelectorAll('.fyt-xmas-cd'));
-  var cdTimer=0, cdEnded=false;
-  function pad(n){ return (n<10?'0':'')+n; }
-  function renderCd(){
-    var left=Math.max(0, endMs-Date.now());
-    var t=Math.ceil(left/1000);
-    var h=Math.floor(t/3600), m=Math.floor((t%3600)/60), sec=t%60;
-    var vals={h:pad(h), m:pad(m), s:pad(sec)};
-    var ended=left<=0;
-    cds.forEach(function(cd){
-      ['h','m','s'].forEach(function(u){
-        var b=cd.querySelector('[data-u="'+u+'"]'); if (b && b.textContent!==vals[u]) b.textContent=vals[u];
-      });
-      var lab=cd.querySelector('.fyt-xmas-cdl');
-      var want=ended ? T.cdEnded : T.cdLabel;
-      if (lab && lab.textContent!==want) lab.textContent=want;
-      cd.classList.toggle('fyt-xmas-cdend', ended);
-      cd.setAttribute('aria-label', ended ? T.cdEnded : (T.cdLabel+' '+h+' hours '+m+' minutes '+sec+' seconds'));
-    });
-    if (ended && !cdEnded){ cdEnded=true; if (cdTimer){ clearInterval(cdTimer); cdTimer=0; } }
-  }
-  bar.querySelectorAll('.fyt-xmas-cdu small[data-l]').forEach(function(el){
-    var i={h:0,m:1,s:2}[el.getAttribute('data-l')]; if (T.cdUnits && T.cdUnits[i]) el.textContent=T.cdUnits[i];
-  });
-  renderCd();
-  if (!cdEnded) cdTimer=setInterval(renderCd, 250);
-  document.addEventListener('visibilitychange',function(){ if (!document.hidden) renderCd(); });
-
   /* ---- sticky height / body padding ---- */
   var basePad=parseFloat(getComputedStyle(body).paddingTop)||0;
   function fit(){
@@ -1078,29 +861,12 @@
     else { bar.classList.remove('fyt-xmas-paused'); startRot(); }
   });
 
-  startRot(); fit();
-
-  /* right side: one slot that rotates Claim -> code -> countdown (thin bar: Claim -> countdown) */
-  function makeSlot(cta, code, cd){
-    if(!cta||!cd) return null;
-    var w=cta.closest('.fyt-xmas-ctaw')||cta, slot=document.createElement('div');
-    slot.className='fyt-xmas-slot'; slot.setAttribute('data-s','2');
-    w.parentNode.insertBefore(slot,w); slot.appendChild(w); if(code) slot.appendChild(code); slot.appendChild(cd);
-    return slot;
-  }
-  var slots=[makeSlot($('cta'),$('code'),$('cd')), makeSlot($('ctam'),$('mcode'),$('cdm'))].filter(Boolean);
-  /* order: countdown (7s) -> Claim (3.5s) -> countdown (7s) -> code (3.5s), repeat. Thin bar: countdown (7s) -> Claim (3.5s). */
-  var FULL=[[2,7000],[0,3500],[2,7000],[1,3500]], THIN=[[2,7000],[0,3500]], step=0, timer=null;
-  function show(st){ slots.forEach(function(sl){ sl.setAttribute('data-s', String(st)); }); }
-  function run(){
-    var seq=bar.classList.contains('fyt-xmas-thin')?THIN:FULL;
-    if(step>=seq.length) step=0;
-    show(seq[step][0]);
-    timer=setTimeout(function(){ step=(step+1)%seq.length; run(); }, document.hidden?1000:seq[step][1]);
-  }
-  run();
+  var slim=document.createElement('div'); slim.className='fyt-xmas-slim';
+  slim.innerHTML='<span class="fyt-xmas-sl"></span><svg class="fyt-xmas-gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2" fill="#E9C46A"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#F6E2A3"/><rect x="10.6" y="7" width="2.8" height="14" fill="#C0392B"/><path d="M12 7C9 2 5 4 7.5 7M12 7c3-5 7-3 4.5 0" stroke="#C0392B" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="fyt-xmas-o">'+esc(T.offNum)+'<small>OFF</small></span><span class="fyt-xmas-dm"></span><span class="fyt-xmas-h">BUY 1, GET <i>3</i></span><span class="fyt-xmas-in2">instantly</span><span class="fyt-xmas-sp2">Only <b>'+esc(T.spotsNum)+'</b> '+esc(T.spotsWord)+'</span><a href="'+esc(CONFIG.ctaUrl)+'"><span class="fyt-xmas-cl2">'+esc(T.cta)+'</span><span class="fyt-xmas-cs">'+esc(T.ctaMini)+'</span> &rarr;</a>';
+  bar.appendChild(slim);
   var thin=false;
-  function onScroll(){ var y=window.pageYOffset||0; var t=thin?y>20:y>70; if(t!==thin){ thin=t; bar.classList.toggle('fyt-xmas-thin',t); clearTimeout(timer); step=0; run(); } }
+  function onScroll(){ var y=window.pageYOffset||0; var t=thin?y>20:y>70; if(t!==thin){ thin=t; bar.classList.toggle('fyt-xmas-thin',t); } }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  startRot(); fit();
 })();
 </script>
