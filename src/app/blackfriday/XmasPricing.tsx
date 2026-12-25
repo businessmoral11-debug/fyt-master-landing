@@ -112,7 +112,8 @@ function rules(step: StepId, plan: PlanId, e: PricingEntry): { key: B[]; rest: B
 /** Christmas pricing table (test), in the same style as the FYT 7 landing page table. */
 export function XmasPricing() {
   const [step, setStep] = useState<StepId>("2-Step");
-  const [size, setSize] = useState(100000);
+  // During the 24-hour 60% flash: 200K 2-Step Pro pre-selected, then back to 100K.
+  const [size, setSize] = useState(() => (Date.now() < Date.parse(CM_FLASH.end) ? 200000 : 100000));
   const [platform, setPlatform] = useState<PlatformId>("match-trader");
   const [plan, setPlan] = useState<PlanId>("prime");
   const [open, setOpen] = useState(false);

@@ -174,6 +174,8 @@ export function mixMode(): boolean {
   try {
     const q = new URLSearchParams(window.location.search).get("mix");
     if (q === "1" || q === "0") return (mixMemo = q === "1");
+    // 24-hour random mode for the 60% Christmas flash: every visit gets a fresh random mix (ends 26 Dec 2026 1:10 PM Durg time).
+    if (Date.now() < Date.parse("2026-12-26T13:10:00+05:30")) return (mixMemo = true);
     if (Date.now() >= new Date(MIX_UNTIL).getTime()) return false;
     let n = Number(window.localStorage.getItem("fyt_visit_n")) || 0;
     if (!window.sessionStorage.getItem("fyt_visit_counted")) {
