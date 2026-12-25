@@ -5,9 +5,11 @@ import { BF_CODE } from "@/app/data/blackfriday";
 import { FLASH_OFF, useFlash } from "@/app/data/flash";
 import barHtml from "./topbar.html?raw";
 import flashHtml from "./flashbar.html?raw";
-import cmHtml from "./xmasbar.html?raw";
+import cmHtml50 from "./xmasbar.html?raw";
+import cmHtml60 from "./xmasbar60.html?raw";
 import bogoHtml from "./bogobar.html?raw";
-import { CM_CODE, CM_END, CM_ON } from "@/app/data/cybermonday";
+import { CM_CODE, CM_END, CM_ON, CM_FLASH_ON } from "@/app/data/cybermonday";
+const cmHtml = CM_FLASH_ON ? cmHtml60 : cmHtml50;
 
 /** Top bar: the 24-hour flash bar while this visitor's flash runs, the Black Friday bar otherwise. */
 export function BlackFridayBar(props: { compact?: boolean }) {
