@@ -768,15 +768,30 @@
 /* ===== thin on scroll: same Christmas theme, just slimmer ===== */
 #fyt-xmas-bar{transition:height .28s ease}
 #fyt-xmas-bar.fyt-xmas-thin{height:52px!important}
-#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-santa,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-tree,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-gift,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-snowcap{display:none!important}
+#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-santa,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-gift,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-snowcap{display:none!important}
 #fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-dsk{padding-top:8px!important;padding-bottom:0!important}
-#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-hero{transform:scale(.66);transform-origin:center;margin:0 -40px}
-#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-dsk .fyt-xmas-slot{transform:scale(.8);transform-origin:center}
+#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-hero{transform:scale(.72);transform-origin:center;margin:0 -40px}
+#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-dsk .fyt-xmas-slot{transform:scale(.9);transform-origin:center}
 @media (max-width:760px){
  #fyt-xmas-bar .fyt-xmas-inst{display:none}
  #fyt-xmas-bar.fyt-xmas-thin{height:44px!important}
  #fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-mob{padding-top:6px!important}
  #fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-mob .fyt-xmas-slot{transform:scale(.86)}
+}
+
+/* bigger offer text and countdown on the full bar */
+#fyt-xmas-bar .fyt-xmas-lead{zoom:1.16}
+#fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-cd{zoom:1.15}
+#fyt-xmas-bar .fyt-xmas-mob{gap:8px}
+#fyt-xmas-bar .fyt-xmas-mob .fyt-xmas-mcol{min-width:0;flex:1 1 auto}
+#fyt-xmas-bar .fyt-xmas-mob .fyt-xmas-slot{flex:none}
+/* thin bar keeps a small Christmas tree in front of the offer */
+#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-dsk>.fyt-xmas-tree{display:block!important;width:26px!important;height:32px!important;flex:none;margin-right:-6px}
+#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-dsk>.fyt-xmas-tree svg{width:100%;height:100%}
+#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-dsk{gap:14px!important}
+@media (max-width:760px){
+ #fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-mob>.fyt-xmas-tree{display:block!important;width:22px!important;height:28px!important;flex:none}
+ #fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-mob>.fyt-xmas-tree svg{width:100%;height:100%}
 }
 </style>
 
