@@ -793,6 +793,12 @@
  #fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-mob>.fyt-xmas-tree{display:block!important;width:22px!important;height:28px!important;flex:none}
  #fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-mob>.fyt-xmas-tree svg{width:100%;height:100%}
 }
+
+#fyt-xmas-bar .fyt-xmas-was{align-self:center;margin-right:-4px;font:700 20px/1 'FYT Unbounded',system-ui,sans-serif;color:#9aa0ad;text-decoration:line-through;text-decoration-color:#ff5c48;text-decoration-thickness:3px;opacity:.9}
+#fyt-xmas-bar .fyt-xmas-mob .fyt-xmas-was{font-size:12px;text-decoration-thickness:2px;margin-right:3px}
+@media (max-width:1100px){#fyt-xmas-bar .fyt-xmas-dsk .fyt-xmas-was{font-size:16px}}
+@media (max-width:480px){#fyt-xmas-moffer{zoom:.86}}
+@media (max-width:370px){#fyt-xmas-moffer{zoom:.78}}
 </style>
 
 <div id="fyt-xmas-bar" role="region" aria-label="Christmas offer: 60% off, buy 1 get 3, code XMAS">
@@ -838,7 +844,7 @@
       <div class="fyt-xmas-hero">
         <div class="fyt-xmas-eb"><svg viewBox="0 0 30 18"><use href="#fyt-xmas-holly"/></svg><span id="fyt-xmas-ebt">Christmas offer</span></div>
         <div class="fyt-xmas-lead">
-          <span class="fyt-xmas-off"><b id="fyt-xmas-offn">60%</b><small id="fyt-xmas-offw">OFF</small><i class="fyt-xmas-glint fyt-xmas-gl50" aria-hidden="true"></i></span>
+          <s class="fyt-xmas-was">50%</s><span class="fyt-xmas-off"><b id="fyt-xmas-offn">60%</b><small id="fyt-xmas-offw">OFF</small><i class="fyt-xmas-glint fyt-xmas-gl50" aria-hidden="true"></i></span>
           <span class="fyt-xmas-sep" aria-hidden="true"><i></i></span>
           <span class="fyt-xmas-b3"><span class="fyt-xmas-b1" id="fyt-xmas-b1">Buy 1,</span><span class="fyt-xmas-g3" id="fyt-xmas-g3w">Get 3</span><i class="fyt-xmas-glint" aria-hidden="true"></i></span>
           <span class="fyt-xmas-inst">instantly</span>
@@ -981,7 +987,7 @@
   /* ---- phones: vertical rotator (text slides up to the next message) + reduced-motion static line ---- */
   var rot=$('rot');
   var sep='<span class="fyt-xmas-sep" aria-hidden="true"><i></i></span>';
-  $('moffer').innerHTML='<span class="fyt-xmas-off"><b>'+esc(T.offNum)+'</b><small>'+esc(T.offWord)+'</small></span>'+sep+
+  $('moffer').innerHTML='<s class="fyt-xmas-was">50%</s><span class="fyt-xmas-off"><b>'+esc(T.offNum)+'</b><small>'+esc(T.offWord)+'</small></span>'+sep+
     '<span class="fyt-xmas-b3"><span class="fyt-xmas-b1">'+esc(T.heroA)+'</span><span class="fyt-xmas-g3">'+esc(T.heroB)+'</span><i class="fyt-xmas-glint" aria-hidden="true"></i></span>';
   var codeM=function(id){ return '<button type="button" class="fyt-xmas-mc" id="'+id+'" aria-label="Copy coupon code '+esc(CONFIG.couponCode)+'">'+hat+'<span class="fyt-xmas-cl">'+esc(T.codeLabel)+'</span><span class="fyt-xmas-cv">'+esc(CONFIG.couponCode)+'</span>'+ico+'<span class="fyt-xmas-hint">'+esc(T.copyHint)+'</span><span class="fyt-xmas-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#fyt-xmas-chk"/></svg><span>'+esc(T.copied)+'</span></span><span class="fyt-xmas-bst" aria-hidden="true"><i style="--x:-34px;--y:-16px"></i><i style="--x:-14px;--y:-26px"></i><i style="--x:12px;--y:-26px"></i><i style="--x:34px;--y:-14px"></i><i style="--x:30px;--y:16px"></i><i style="--x:-30px;--y:16px"></i></span></button>'; };
   /* phones/tablets: the SECONDARY line shows the code chip and the countdown side by side. The offer above it is fixed. */

@@ -14,6 +14,8 @@ import { useEffect, useState } from "react";
 export const CM_MODE: "off" | "preview" | "live" = "live";
 export const CM_CODE = "XMAS";
 export const CM_OFF = 60;
+/** 24-hour flash sale: old discount shown struck through, and when the countdown ends. Set end to the real time before launch. */
+export const CM_FLASH = { prevOff: 50, end: "2026-12-26T12:00:00+05:30" };
 /** Live 30 Nov 2026 12:00 PM IST. Extended on demand by 72 hours: now until 4 Dec 2026 1:00 PM IST (2:30 AM New York). */
 export const CM_START = "2026-11-30T12:00:00+05:30";
 export const CM_END = "2027-01-01T00:00:00+05:30";
