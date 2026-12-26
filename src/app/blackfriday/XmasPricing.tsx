@@ -63,6 +63,11 @@ const CSS = `
 .xp-rib{display:flex;justify-content:center;margin-bottom:14px}
 .xp-rib span{display:inline-flex;flex-wrap:wrap;justify-content:center;text-align:center;align-items:center;gap:6px 10px;padding:7px 8px 7px 14px;border-radius:999px;background:linear-gradient(90deg,#fff7e0,#fff);border:1px solid #F2D58A;font-size:13px;color:#5a4300;box-shadow:0 10px 24px -16px rgba(200,150,30,.8)}
 .xp-rib b{font-weight:700;color:#7a5200}
+.xp-spots{display:flex;justify-content:center;align-items:center;gap:8px;width:max-content;margin:0 auto 10px;padding:6px 14px;border-radius:999px;background:#fdecea;color:#b42318;font-size:14px;font-weight:600;letter-spacing:.01em}
+.xp-spots b{font-weight:800}
+.xp-spots i{width:8px;height:8px;border-radius:50%;background:#d23b2b;box-shadow:0 0 0 0 rgba(210,59,43,.5);animation:xpPulse 1.6s infinite}
+@keyframes xpPulse{0%{box-shadow:0 0 0 0 rgba(210,59,43,.5)}70%{box-shadow:0 0 0 8px rgba(210,59,43,0)}100%{box-shadow:0 0 0 0 rgba(210,59,43,0)}}
+
 .xp-flash span{gap:6px 9px}
 .xp-was50{color:#9a8a6a;font-weight:600;text-decoration-thickness:2px;text-decoration-color:#d23b2b}
 .xp-24{font-style:normal;font-weight:600;font-size:12px;color:#b42318;background:#fdecea;border-radius:999px;padding:3px 9px}
@@ -133,7 +138,10 @@ export function XmasPricing() {
         {left.live ? (
           <div className="xp-rib xp-flash"><span>&#127876; <s className="xp-was50">{CM_FLASH.prevOff}%</s> <b>{CM_OFF}% off</b> + <b>Buy 1, Get 3</b> <i className="xp-24">24 hours only</i><span className="xp-cd" role="timer" aria-label="Offer countdown"><em>{left.h}</em>:<em>{left.m}</em>:<em>{left.s}</em></span><button type="button" onClick={copy}>{copied ? "COPIED" : CM_CODE}</button></span></div>
         ) : (
+          <>
+          <div className="xp-spots" role="status"><i aria-hidden="true" /><span>Only <b>100 spots</b> left</span></div>
           <div className="xp-rib"><span>&#127876; Christmas: <b>{CM_OFF}% off</b> + <b>Buy 1, Get 3</b> + <b>6% instant cashback</b><button type="button" onClick={copy}>{copied ? "COPIED" : CM_CODE}</button></span></div>
+          </>
         )}
         <h2>Pick your size.</h2>
         <div className="xp-mode" role="group" aria-label="Model">
