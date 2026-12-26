@@ -1,4 +1,4 @@
-import { CM_ON } from "@/app/data/cybermonday";
+import { CM_ON, CM_OFF } from "@/app/data/cybermonday";
 import { BOGO_ON } from "@/app/data/bogo";
 
 export type StepId = "1-Step" | "2-Step" | "Instant";
@@ -38,7 +38,7 @@ interface Row {
 type PlatformTable = Record<PlatformId, Record<number, PricingEntry>>;
 
 /** Display sale price: 50% off the list price (BLACKFRIDAY). */
-export const SALE_DISCOUNT_FRACTION = BOGO_ON ? 0.35 : CM_ON ? 0.5 : 0.5;
+export const SALE_DISCOUNT_FRACTION = BOGO_ON ? 0.35 : CM_ON ? CM_OFF / 100 : 0.5;
 
 /** Black Friday list-price rise, added on top of the base prices in the rows below. */
 export function priceBump(size: number): number {
