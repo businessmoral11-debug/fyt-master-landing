@@ -73,9 +73,9 @@ describe("FAQ_ITEMS", () => {
 describe("KEY_METRICS", () => {
   it("matches verified live copy", () => {
     expect(KEY_METRICS).toEqual([
-      { value: "$4.2M+", label: "In Rewards" },
-      { value: "30,200+", label: "FYT Traders" },
-      { value: "115+", label: "Countries" },
+      { value: "$6.1M+", label: "In Rewards" },
+      { value: "46,800+", label: "FYT Traders" },
+      { value: "118+", label: "Countries" },
     ]);
   });
 });
@@ -110,7 +110,7 @@ describe("PAYOUT_STATISTICS", () => {
     expect(PAYOUT_STATISTICS).toEqual([
       { value: "Up to 100% Split", label: "Paid up to 100% reward splits" },
       { value: "105 Minutes", label: "Average Reward Speed" },
-      { value: "$4.2M+", label: "Reward Paid Out" },
+      { value: "$6.1M+", label: "Reward Paid Out" },
     ]);
   });
 });

@@ -988,7 +988,7 @@ function TrustStripContent() {
     <>
       <p className="font-['Inter:Regular',sans-serif] font-normal text-[13px] leading-[1.4] text-[#a6acbe] text-center">
         Trusted by{" "}
-        <span className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-[#60a5fa]">30,200+</span>{" "}
+        <span className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-[#60a5fa]">46,800+</span>{" "}
         traders worldwide
       </p>
       <div className="flex items-center" aria-hidden="true">
@@ -1017,7 +1017,7 @@ function TrustStripContent() {
           ))}
         </div>
         <span className="ml-[8px] shrink-0 whitespace-nowrap rounded-full bg-[rgba(255,255,255,0.08)] px-[10px] py-[3px] font-['Inter:Medium',sans-serif] font-medium text-[11px] text-[#e8ebf2]">
-          +115
+          +118
         </span>
       </div>
     </>
