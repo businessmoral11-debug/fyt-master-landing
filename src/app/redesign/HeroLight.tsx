@@ -1,5 +1,5 @@
 /* White "centre showcase" hero, live from 29 Dec 2026. */
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { HeroLightbox, PlayIcon, VIDEO_COUNTRY, useHeroDeck } from "./HeroVideoProof";
 import { countryPlain } from "@/app/data/visitorGeo";
 import "./heroLight.css";
@@ -10,8 +10,18 @@ function payoutLine(name: string) {
   return PAYOUT[name] ? <em>{PAYOUT[name]} payout</em> : <em>Funded trader</em>;
 }
 
-export default function HeroLight({ top, ctas, review, award }: { top?: ReactNode; ctas: ReactNode; review?: ReactNode; award: string }) {
+export default function HeroLight({ top, hidden, ctas, review, award }: { top?: ReactNode; hidden: ReactNode; ctas: ReactNode; review?: ReactNode; award: string }) {
   const d = useHeroDeck();
+  // Pause the "Hidden" burn loop while the headline is off screen.
+  const h1Ref = useRef<HTMLHeadingElement>(null);
+  const [onScreen, setOnScreen] = useState(true);
+  useEffect(() => {
+    const el = h1Ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const code = VIDEO_COUNTRY[d.current.name];
   const side = (step: number, cls: string) => {
     const at = (d.pos + step + d.n) % d.n;
@@ -27,8 +37,8 @@ export default function HeroLight({ top, ctas, review, award }: { top?: ReactNod
     <div className="hl">
       {top}
       {review}
-      <h1>
-        Trade Without <span className="hl-strike" /> Rules.
+      <h1 ref={h1Ref} className={onScreen ? undefined : "hero-anims-paused"}>
+        Trade Without <br className="hl-m" />{hidden} Rules.
         <b>Get Rewards in <br className="hl-m" />24 Hours.</b>
       </h1>
       <div className="hl-cta">{ctas}</div>

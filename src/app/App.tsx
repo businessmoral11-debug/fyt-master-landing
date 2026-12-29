@@ -1714,7 +1714,7 @@ export default function App() {
         <PromoSlot />
         <Nav />
       </SiteHeader>
-      <HeroLight award={imgAwardBadge} ctas={<HeroCtaRow />} review={<div className="hl-review"><HeroTopTrustindex /></div>} />
+      <HeroLight hidden={<HiddenWord delayIndex={2} />} award={imgAwardBadge} ctas={<HeroCtaRow />} review={<div className="hl-review"><HeroTopTrustindex /></div>} />
       <BelowFoldErrorBoundary>
         <Suspense fallback={null}>
           <BelowFold />
