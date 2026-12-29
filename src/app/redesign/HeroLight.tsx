@@ -26,10 +26,7 @@ export default function HeroLight({ top, ctas, review, award }: { top?: ReactNod
   return (
     <div className="hl">
       {top}
-      <div className="hl-award">
-        <img src={award} alt="" />
-        <div><small>OFFICIALLY AWARDED</small>Fastest Growing Prop Trading Firm 2026</div>
-      </div>
+      {review}
       <h1>
         Trade Without <span className="hl-strike" /> Rules.
         <b>Get Rewards in <br className="hl-m" />24 Hours.</b>
@@ -59,7 +56,10 @@ export default function HeroLight({ top, ctas, review, award }: { top?: ReactNod
         <div><b>$6.1M+</b><small>Rewards</small></div>
         <div><b>118+</b><small>Countries</small></div>
       </div>
-      {review}
+      <div className="hl-award">
+        <img src={award} alt="" />
+        <div><small>OFFICIALLY AWARDED</small>Fastest Growing Prop Trading Firm 2026</div>
+      </div>
       <HeroLightbox video={d.open} onClose={d.closeVideo} />
     </div>
   );

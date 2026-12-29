@@ -35,6 +35,7 @@ import { loadFytChat } from "@/app/fytChat";
 import { pauseHeavyScenesForNav } from "@/app/three/scenePause";
 import HeroVideoAlt from "@/app/redesign/HeroVideoAlt";
 import HeroLight from "@/app/redesign/HeroLight";
+import imgLogoBlue from "@/assets/images/logo-blue.png";
 import { DesktopTopDisclaimer, MobileBottomDisclaimer } from "@/app/TradingDisclaimer";
 const loadGlobe = () => import("@/app/globe");
 const loadRecentVerifiedRewards = () => import("@/app/recentVerifiedRewards");
@@ -296,7 +297,7 @@ function Brand() {
       />
       <div className="h-[40px] relative shrink-0 w-[42px]">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img alt="" className="absolute h-full left-[-0.43%] max-w-none top-0 w-[100.87%]" src={imgImg10782} />
+          <img alt="" className="absolute h-full left-[-0.43%] max-w-none top-0 w-[100.87%]" src={imgLogoBlue} />
         </div>
       </div>
       <Wordmark />
@@ -1708,7 +1709,6 @@ export default function App() {
   return (
     <div className="bg-[#070810] content-stretch flex flex-col items-start relative w-full min-h-screen">
       <CursorSpotlight />
-      <SnowLayer />
       <SiteHeader>
         <DesktopTopDisclaimer />
         <PromoSlot />
