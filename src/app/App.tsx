@@ -35,7 +35,7 @@ import { loadFytChat } from "@/app/fytChat";
 import { pauseHeavyScenesForNav } from "@/app/three/scenePause";
 import HeroVideoAlt from "@/app/redesign/HeroVideoAlt";
 import HeroLight from "@/app/redesign/HeroLight";
-import imgLogoBlue from "@/assets/images/logo-blue.png";
+import imgLogoFyt from "@/assets/images/logo-fyt.png";
 import { DesktopTopDisclaimer, MobileBottomDisclaimer } from "@/app/TradingDisclaimer";
 const loadGlobe = () => import("@/app/globe");
 const loadRecentVerifiedRewards = () => import("@/app/recentVerifiedRewards");
@@ -295,9 +295,9 @@ function Brand() {
         className="absolute -inset-3 rounded-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         style={{ background: "radial-gradient(circle, rgba(59,130,246,0.35), transparent 70%)", filter: "blur(12px)" }}
       />
-      <div className="h-[40px] relative shrink-0 w-[42px]">
+      <div className="h-[38px] relative shrink-0 w-[46px] mr-[8px]">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img alt="" className="absolute h-full left-[-0.43%] max-w-none top-0 w-[100.87%]" src={imgLogoBlue} />
+          <img alt="" className="absolute inset-0 size-full object-contain" src={imgLogoFyt} />
         </div>
       </div>
       <Wordmark />
@@ -386,110 +386,97 @@ function HamburgerButton({ onClick }: { onClick: () => void }) {
   );
 }
 
-const MOBILE_NAV_ITEM_CLASS =
-  "w-full py-[13px] text-[17px] leading-[1.3] tracking-normal text-center text-white font-['Inter:Medium',sans-serif] font-medium no-underline transition-colors duration-200 active:text-[#93c5fd]";
+const MenuChevron = ({ className = "" }: { className?: string }) => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className={className}>
+    <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
 
-const MOBILE_NAV_SUBITEM_CLASS =
-  "w-full py-[11px] text-[15px] leading-[1.3] tracking-normal text-center text-[#c4c9d8] font-['Inter:Medium',sans-serif] font-medium no-underline transition-colors duration-200 active:text-[#93c5fd]";
-
+/** Phone menu: a white panel that starts under the promo bar and covers the chat / Discord buttons. */
 function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const reduceMotion = useReducedMotion();
   const [affiliateOpen, setAffiliateOpen] = useState(false);
 
   useEffect(() => {
-    if (!open) setAffiliateOpen(false);
-  }, [open]);
+    if (!open) { setAffiliateOpen(false); return; }
+    const root = document.documentElement;
+    const before = root.style.overflow;
+    root.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    // Tapping Claim on the promo bar, or widening to desktop, must not leave the page locked.
+    const onBar = (e: MouseEvent) => { if ((e.target as Element | null)?.closest?.("#fyt-xmas-bar a")) onClose(); };
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => { if (wide.matches) onClose(); };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("click", onBar, true);
+    wide.addEventListener("change", onWide);
+    return () => {
+      root.style.overflow = before;
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onBar, true);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [open, onClose]);
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          initial={reduceMotion ? false : { opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.3 }}
-          className="lg:hidden fixed inset-0 z-50 bg-[rgba(10,14,24,0.9)] flex flex-col justify-between px-[24px]"
-          style={{
-            backdropFilter: "blur(28px) saturate(180%)",
-            WebkitBackdropFilter: "blur(28px) saturate(180%)",
-            paddingTop: "calc(32px + var(--safe-top))",
-            paddingBottom: "calc(40px + var(--safe-bottom))",
-          }}
+          transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="fyt-menu"
         >
-          <motion.div
-            initial={reduceMotion ? false : { y: -24, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={reduceMotion ? undefined : { y: -16, opacity: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col justify-between h-full"
-          >
-          {/* Header row */}
-          <div className="flex items-center justify-between">
-            <Wordmark />
-            <button
-              onClick={onClose}
-              aria-label="Close menu"
-              className="flex items-center justify-center size-[44px] rounded-full border border-[rgba(255,255,255,0.25)] bg-transparent cursor-pointer transition-colors duration-200 hover:bg-[rgba(255,255,255,0.08)]"
-            >
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M12 4L4 12M4 4L12 12" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+          <div className="fyt-menu-top">
+            <Brand />
+            <button type="button" onClick={onClose} aria-label="Close menu" className="fyt-menu-x">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
             </button>
           </div>
-          {/* Centered links */}
-          <div className="flex flex-col items-center w-full gap-[2px] overflow-y-auto">
+          <nav className="fyt-menu-links" aria-label="Main">
             {NAV_LINKS.items.map((item) =>
               item.type === "dropdown" ? (
-                <div key={item.label} className="flex flex-col items-center w-full">
+                <div key={item.label}>
                   <button
                     type="button"
+                    className="fyt-menu-row"
                     aria-expanded={affiliateOpen}
                     aria-controls="mobile-affiliate-submenu"
                     onClick={() => setAffiliateOpen((v) => !v)}
-                    className={`${MOBILE_NAV_ITEM_CLASS} flex items-center justify-center gap-[8px] bg-transparent border-0 cursor-pointer`}
                   >
-                    <span>{item.label}</span>
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      aria-hidden="true"
-                      className="transition-transform duration-200"
-                      style={{ transform: affiliateOpen ? "rotate(180deg)" : "rotate(0deg)" }}
-                    >
-                      <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    {item.label}
+                    <MenuChevron className={affiliateOpen ? "is-open" : "is-down"} />
                   </button>
                   {affiliateOpen && (
-                    <div id="mobile-affiliate-submenu" className="flex flex-col items-center w-full pb-[4px]">
+                    <div id="mobile-affiliate-submenu" className="fyt-menu-sub">
                       {item.items.map((sub) => (
-                        <a key={sub.label} href={sub.href} className={MOBILE_NAV_SUBITEM_CLASS}>
-                          {sub.label}
-                        </a>
+                        <a key={sub.label} href={sub.href} onClick={onClose}>{sub.label}</a>
                       ))}
                     </div>
                   )}
                 </div>
               ) : (
-                <a key={item.label} href={item.href} className={MOBILE_NAV_ITEM_CLASS}>
+                <a key={item.label} href={item.href} onClick={onClose} className="fyt-menu-row">
                   {item.label}
+                  <MenuChevron />
                 </a>
               ),
             )}
+          </nav>
+          <div className="fyt-menu-cta">
+            <a href={NAV_LINKS.buyHere.href} onClick={onClose} className="is-buy">{NAV_LINKS.buyHere.label}</a>
+            <a href={NAV_LINKS.login.href} className="is-login">{NAV_LINKS.login.label}</a>
           </div>
-          {/* Bottom actions */}
-          <div className="flex flex-col items-center gap-[20px]">
-            <a href={NAV_LINKS.login.href} className="text-[17px] leading-[1.3] tracking-normal text-white font-['Inter:Medium',sans-serif] font-medium no-underline transition-colors duration-200 active:text-[#93c5fd]">{NAV_LINKS.login.label}</a>
-            <a href={NAV_LINKS.buyHere.href} onClick={onClose} className="bg-[#3b82f6] w-full rounded-[8px] py-[16px] flex items-center justify-center no-underline transition-transform duration-200 active:scale-[0.98]">
-              <p className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-[16px] text-white">{NAV_LINKS.buyHere.label}</p>
-            </a>
-            <div className="h-[4px] w-[134px] rounded-full bg-[rgba(255,255,255,0.3)]" />
-          </div>
-          </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
 
@@ -498,6 +485,7 @@ const HeaderModeContext = createContext<MobileHeaderMode>({ compact: false, navH
 
 function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
   const scrolled = useScrollShrink(40);
   const { compact, navHidden } = useContext(HeaderModeContext);
   const tucked = navHidden && !menuOpen;
@@ -536,7 +524,7 @@ function Nav() {
           </div>
         </div>
       </div>
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <MobileMenu open={menuOpen} onClose={closeMenu} />
     </div>
   );
 }

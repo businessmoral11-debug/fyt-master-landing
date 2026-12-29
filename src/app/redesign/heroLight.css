@@ -69,3 +69,22 @@ html body #fyt-xmas-bar .fyt-xmas-dsk{padding-top:0;padding-bottom:0}
 }
 #noyona_mobile_bottom_disclaimer,#noyona_mobile_bottom_disclaimer *{color:#51607c!important}
 #noyona_mobile_bottom_disclaimer{background:rgba(255,255,255,.97)!important;border-top:1px solid #dfe7f6;box-shadow:0 -10px 26px -20px #1e3a8a!important;font-size:9.5px!important;line-height:1.4!important;padding-top:8px!important;padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}
+
+/* Phone menu */
+.fyt-menu{position:fixed;left:0;right:0;bottom:0;top:var(--fyt-xmas-h,0px);z-index:2147483647;background:#fff;color:#0a1533;display:flex;flex-direction:column;padding:0 20px calc(20px + env(safe-area-inset-bottom,0px));font-family:FYTInter,Inter,system-ui,sans-serif;overscroll-behavior:contain}
+.fyt-menu-top{display:flex;align-items:center;justify-content:space-between;height:72px;flex:none}
+.fyt-menu-top p{color:#0a1533!important;font-family:inherit!important}
+.fyt-menu button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.fyt-menu .fyt-menu-x{width:44px;height:44px;border-radius:50%;background:#eef4ff;display:grid;place-items:center;padding:0}
+.fyt-menu-links{flex:1;min-height:0;overflow-y:auto;border-top:1px solid #e6ecf7;padding-top:6px}
+.fyt-menu .fyt-menu-row{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:60px;padding:0 2px;font-size:19px;font-weight:450;letter-spacing:-.01em;color:#0a1533;text-decoration:none;text-align:left;border-bottom:1px solid #eef2fa}
+.fyt-menu-row svg{color:#1f5fe8;transition:transform .2s}.fyt-menu-row .is-down{transform:rotate(90deg)}.fyt-menu-row .is-open{transform:rotate(-90deg)}
+.fyt-menu-sub{background:#f4f7fd;border-radius:14px;margin:8px 0;padding:4px 16px}
+.fyt-menu-sub a{display:flex;align-items:center;min-height:46px;font-size:16px;color:#3d4a68;text-decoration:none}
+.fyt-menu-cta{flex:none;display:grid;gap:10px;padding-top:16px}
+.fyt-menu-cta a{display:flex;align-items:center;justify-content:center;height:54px;border-radius:99px;font-size:16px;font-weight:550;text-decoration:none}
+.fyt-menu-cta .is-buy{background:linear-gradient(180deg,#3f83ff,#1a55e0);color:#fff}
+.fyt-menu-cta .is-login{color:#0a1533;box-shadow:inset 0 0 0 1px #d5def0}
+@media(min-width:1024px){.fyt-menu{display:none}}
+.fyt-nav-glass button[aria-label="Open menu"]{margin-right:-8px;gap:6px}
+.fyt-nav-glass button[aria-label="Open menu"] span{width:26px}
