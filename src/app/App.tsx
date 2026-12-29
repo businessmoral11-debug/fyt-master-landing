@@ -34,6 +34,7 @@ import { countryFlagUrl } from "@/app/api/rewardsApi";
 import { loadFytChat } from "@/app/fytChat";
 import { pauseHeavyScenesForNav } from "@/app/three/scenePause";
 import HeroVideoAlt from "@/app/redesign/HeroVideoAlt";
+import HeroLight from "@/app/redesign/HeroLight";
 import { DesktopTopDisclaimer, MobileBottomDisclaimer } from "@/app/TradingDisclaimer";
 const loadGlobe = () => import("@/app/globe");
 const loadRecentVerifiedRewards = () => import("@/app/recentVerifiedRewards");
@@ -1713,8 +1714,7 @@ export default function App() {
         <PromoSlot />
         <Nav />
       </SiteHeader>
-      <Hero />
-      <TrustStripDesktop />
+      <HeroLight award={imgAwardBadge} ctas={<HeroCtaRow />} review={<div className="hl-review"><HeroTopTrustindex /></div>} />
       <BelowFoldErrorBoundary>
         <Suspense fallback={null}>
           <BelowFold />
