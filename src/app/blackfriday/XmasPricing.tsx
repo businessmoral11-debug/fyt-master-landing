@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { STEP_PLANS, STEP_SIZES, PLATFORM_OPTIONS, getEntry, checkoutUrl, refundLine, planFlag, type StepId, type PlanId, type PlatformId, type PricingEntry } from "@/app/data/pricing";
-import { CM_CODE, CM_END, CM_OFF, CM_FLASH, cmGetFor } from "@/app/data/cybermonday";
+import { CM_CODE, CM_COUNTDOWN_TO, CM_OFF, CM_FLASH, cmGetFor } from "@/app/data/cybermonday";
 
 function useLeft(end: string) {
   const endMs = Date.parse(end);
@@ -124,7 +124,7 @@ export function XmasPricing() {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const left = useLeft(CM_FLASH.end);
-  const sale = useLeft(CM_END);
+  const sale = useLeft(CM_COUNTDOWN_TO);
   const copy = () => { try { void navigator.clipboard.writeText(CM_CODE); } catch { /* ignore */ } setCopied(true); window.setTimeout(() => setCopied(false), 1500); };
   const sizes = STEP_SIZES[step];
   const sz = sizes.includes(size) ? size : sizes[sizes.length > 3 ? 3 : 0];
@@ -140,7 +140,7 @@ export function XmasPricing() {
           <div className="xp-rib xp-flash"><span>&#127876; <s className="xp-was50">{CM_FLASH.prevOff}%</s> <b>{CM_OFF}% off</b> + <b>Buy 1, Get 3</b> <i className="xp-24">24 hours only</i><span className="xp-cd" role="timer" aria-label="Offer countdown"><em>{left.h}</em>:<em>{left.m}</em>:<em>{left.s}</em></span><button type="button" onClick={copy}>{copied ? "COPIED" : CM_CODE}</button></span></div>
         ) : (
           <>
-          <div className="xp-spots" role="timer" aria-label="Offer countdown"><i aria-hidden="true" /><span>Offer ends in <b>{sale.h}h {sale.m}m {sale.s}s</b></span></div>
+          {sale.live && <div className="xp-spots" role="timer" aria-label="Offer countdown"><i aria-hidden="true" /><span>Offer ends in <b>{sale.h}h {sale.m}m {sale.s}s</b></span></div>}
           <div className="xp-rib"><span>&#127876; Christmas: <b>{CM_OFF}% off</b> + <b>Buy 1, Get 3</b> + <b>6% instant cashback</b><button type="button" onClick={copy}>{copied ? "COPIED" : CM_CODE}</button></span></div>
           </>
         )}
@@ -191,7 +191,7 @@ export function XmasPricing() {
             );
           })()}
         </div>
-        <p className="xp-foot">Code {CM_CODE} is applied at checkout. Offer ends when the countdown reaches zero.</p>
+        <p className="xp-foot">Code {CM_CODE} is applied at checkout.</p>
       </div>
     </section>
   );

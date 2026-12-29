@@ -611,10 +611,11 @@
 @media (max-width:400px){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-dm{display:none}#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{gap:7px}}
 @media (max-width:360px){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-gi{display:none}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2{font-size:10px}}
 #fyt-xmas-bar .fyt-xmas-cdn{font-variant-numeric:tabular-nums}
+#fyt-xmas-bar.fyt-xmas-cdoff .fyt-xmas-spw,#fyt-xmas-bar.fyt-xmas-cdoff .fyt-xmas-slim .fyt-xmas-sp2,html body #fyt-xmas-bar.fyt-xmas-cdoff .fyt-xmas-slim .fyt-xmas-cdm{display:none!important}
 #fyt-xmas-bar .fyt-xmas-sp .fyt-xmas-cdn{display:inline-block;min-width:6.3ch;text-align:left;font-size:20px}
 #fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cdm{display:none}
 @media (max-width:900px){#fyt-xmas-bar .fyt-xmas-s .fyt-xmas-cdn{font-size:14px;min-width:6ch}#fyt-xmas-bar .fyt-xmas-s .fyt-xmas-spl{display:none}#fyt-xmas-bar .fyt-xmas-s .fyt-xmas-spo{letter-spacing:.08em}}
-@media (max-width:640px){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2{display:none!important}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cdm{display:inline-block;min-width:6ch;font:700 11px/1 'FYT Unbounded',system-ui,sans-serif;color:#FFB4A6}}
+@media (max-width:640px){#fyt-xmas-bar:not(.fyt-xmas-cdoff) .fyt-xmas-slim .fyt-xmas-in2{display:none!important}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cdm{display:inline-block;min-width:6ch;font:700 11px/1 'FYT Unbounded',system-ui,sans-serif;color:#FFB4A6}}
 #fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cs{display:none}
 @media (max-width:640px){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cl2{display:none}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cs{display:inline}}
 #fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2{font-family:Inter,system-ui,sans-serif!important;font-weight:400!important;letter-spacing:0}
@@ -705,7 +706,7 @@
     stickyMode: 'fixed',   // 'fixed' | 'sticky' | 'none'
     ctaNewTab:  false,
     santa:      true,      // gold-foil Santa flight (auto-hidden for reduced motion)
-    endDate:    '2027-01-01T11:00:00+05:30', // XMAS ends 1 Jan 2027, 11:00 AM Durg time (never write a time zone on the bar)
+    endDate:    '2027-01-01T11:00:00+05:30', // timer only: at zero the timer disappears, the offer and code stay (never write a time zone on the bar)
     copy: {
       eyebrow:     'Christmas offer',     // [BRIAN TO CONFIRM]
       offNum:      '50%',
@@ -805,7 +806,7 @@
   jumpTo(0);
   function canRotate(){ return !reduce && !rotHold && !copyHold && !document.hidden; }
   function rotate(){
-    if (!canRotate()) return;
+    if (!canRotate() || slots.length<2) return;
     var next=(rotIdx+1)%slots.length, outEl=slots[rotIdx], inEl=slots[next];
     inEl.classList.remove('fyt-xmas-on','fyt-xmas-out'); inEl.classList.add('fyt-xmas-nt');
     void inEl.offsetWidth;
@@ -873,12 +874,12 @@
   var thin=false;
   function onScroll(){ var y=window.pageYOffset||0; var t=thin?y>20:y>70; if(t!==thin){ thin=t; bar.classList.toggle('fyt-xmas-thin',t); } }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
-  /* ---- countdown in hours: hours:minutes:seconds until CONFIG.endDate, then the bar hides itself ---- */
+  /* ---- countdown in hours: hours:minutes:seconds until CONFIG.endDate, then only the timer goes away ---- */
   var cdEnd=Date.parse(CONFIG.endDate), cdN=[].slice.call(bar.querySelectorAll('.fyt-xmas-cdn')), cdT=0;
   function p2(n){ return (n<10?'0':'')+n; }
   function tick(){
     var d=Math.floor((cdEnd-Date.now())/1000);
-    if (!(d>0)){ clearInterval(cdT); stopRot(); bar.style.display='none'; fit(); return; }
+    if (!(d>0)){ clearInterval(cdT); bar.classList.add('fyt-xmas-cdoff'); slots=slots.slice(0,1); jumpTo(0); fit(); return; }
     var t=p2(Math.floor(d/3600))+':'+p2(Math.floor(d%3600/60))+':'+p2(d%60);
     for (var i=0;i<cdN.length;i++) cdN[i].textContent=t;
   }
