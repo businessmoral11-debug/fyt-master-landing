@@ -1,4 +1,4 @@
-/* TEST BRANCH ONLY: white "centre showcase" hero (draft C). */
+/* White "centre showcase" hero, live from 29 Dec 2026. */
 import type { ReactNode } from "react";
 import { HeroLightbox, PlayIcon, VIDEO_COUNTRY, useHeroDeck } from "./HeroVideoProof";
 import { countryPlain } from "@/app/data/visitorGeo";
@@ -56,10 +56,10 @@ export default function HeroLight({ top, ctas, review, award }: { top?: ReactNod
         <div><b>$6.1M+</b><small>Rewards</small></div>
         <div><b>118+</b><small>Countries</small></div>
       </div>
-      <div className="hl-award">
+      <a className="hl-award" href="https://brandsreviewmagazine.com/award-list-2026/" target="_blank" rel="noopener noreferrer">
         <img src={award} alt="" />
         <div><small>OFFICIALLY AWARDED</small>Fastest Growing Prop Trading Firm 2026</div>
-      </div>
+      </a>
       <HeroLightbox video={d.open} onClose={d.closeVideo} />
     </div>
   );

@@ -1200,7 +1200,7 @@ describe("BelowFold error boundary: a chunk-load failure must not blank Nav/Hero
     expect(appStart).toBeGreaterThan(-1);
     const appBody = app.slice(appStart);
     const navIdx = appBody.indexOf("<Nav />");
-    const heroIdx = appBody.indexOf("<Hero />");
+    const heroIdx = appBody.indexOf("<HeroLight ");
     const boundaryOpenIdx = appBody.indexOf("<BelowFoldErrorBoundary>");
     const suspenseIdx = appBody.indexOf("<Suspense fallback={null}>");
     const belowFoldIdx = appBody.indexOf("<BelowFold />");
