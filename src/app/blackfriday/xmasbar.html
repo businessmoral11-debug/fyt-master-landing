@@ -9,7 +9,7 @@
    - Choreographed 6.4s beat: hat jingles -> gift crouches, jumps, lid flies, confetti, 1 becomes 3 ->
      "GET 3" pops + glint -> CTA arrow nudges + light sweep. Tree lights chase upward, star flares.
   Height: 92px desktop, 70px phones/tablets (the extra 8px/6px is Santa's lane). Published as --fyt-xmas-h.
-  50% OFF · Buy 1, Get 3 · 250 spots only · code XMAS. No countdown, no end date, no close button.
+  50% OFF · Buy 1, Get 3 · countdown in hours · code XMAS. No close button.
   HTML + CSS + vanilla JS. No images, no libraries. Every class/id prefixed fyt-xmas-. Animates transform + opacity only.
 ====================================================================== -->
 <style>
@@ -610,6 +610,11 @@
 @media (max-width:640px){#fyt-xmas-bar.fyt-xmas-thin,#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{height:42px}#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{gap:9px;padding:0 10px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-o{font-size:14px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-h{font-size:12.5px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-gi{width:18px;height:18px}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-sp2{display:none}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2{font-size:11px;margin-left:-5px}#fyt-xmas-bar .fyt-xmas-slim a{height:28px;padding:0 12px;font-size:11px}}
 @media (max-width:400px){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-dm{display:none}#fyt-xmas-bar.fyt-xmas-thin .fyt-xmas-slim{gap:7px}}
 @media (max-width:360px){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-gi{display:none}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2{font-size:10px}}
+#fyt-xmas-bar .fyt-xmas-cdn{font-variant-numeric:tabular-nums}
+#fyt-xmas-bar .fyt-xmas-sp .fyt-xmas-cdn{display:inline-block;min-width:6.3ch;text-align:left;font-size:20px}
+#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cdm{display:none}
+@media (max-width:900px){#fyt-xmas-bar .fyt-xmas-s .fyt-xmas-cdn{font-size:14px;min-width:6ch}#fyt-xmas-bar .fyt-xmas-s .fyt-xmas-spl{display:none}#fyt-xmas-bar .fyt-xmas-s .fyt-xmas-spo{letter-spacing:.08em}}
+@media (max-width:640px){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2{display:none!important}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cdm{display:inline-block;min-width:6ch;font:700 11px/1 'FYT Unbounded',system-ui,sans-serif;color:#FFB4A6}}
 #fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cs{display:none}
 @media (max-width:640px){#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cl2{display:none}#fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-cs{display:inline}}
 #fyt-xmas-bar .fyt-xmas-slim .fyt-xmas-in2{font-family:Inter,system-ui,sans-serif!important;font-weight:400!important;letter-spacing:0}
@@ -668,7 +673,7 @@
         <span class="fyt-xmas-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#fyt-xmas-chk"/></svg><span id="fyt-xmas-ok">Copied</span></span><span class="fyt-xmas-bst" aria-hidden="true"><i style="--x:-34px;--y:-16px"></i><i style="--x:-14px;--y:-26px"></i><i style="--x:12px;--y:-26px"></i><i style="--x:34px;--y:-14px"></i><i style="--x:30px;--y:16px"></i><i style="--x:-30px;--y:16px"></i></span>
       </button>
       <div class="fyt-xmas-act">
-      <span class="fyt-xmas-spw" id="fyt-xmas-spw"><span class="fyt-xmas-sp" id="fyt-xmas-sp"><span class="fyt-xmas-fl" aria-hidden="true"><svg viewBox="0 0 24 30"><use href="#fyt-xmas-flame"/></svg><i class="fyt-xmas-emb"></i><i class="fyt-xmas-emb fyt-xmas-emb2"></i><i class="fyt-xmas-emb fyt-xmas-emb3"></i></span><span class="fyt-xmas-spt"><span class="fyt-xmas-spo" id="fyt-xmas-spo">Only</span><span class="fyt-xmas-spm"><span class="fyt-xmas-spn" id="fyt-xmas-spn">250</span><span class="fyt-xmas-spl" id="fyt-xmas-spl">spots</span></span></span></span><span class="fyt-xmas-sph" aria-hidden="true"></span></span>
+      <span class="fyt-xmas-spw" id="fyt-xmas-spw"><span class="fyt-xmas-sp" id="fyt-xmas-sp"><span class="fyt-xmas-fl" aria-hidden="true"><svg viewBox="0 0 24 30"><use href="#fyt-xmas-flame"/></svg><i class="fyt-xmas-emb"></i><i class="fyt-xmas-emb fyt-xmas-emb2"></i><i class="fyt-xmas-emb fyt-xmas-emb3"></i></span><span class="fyt-xmas-spt"><span class="fyt-xmas-spo" id="fyt-xmas-spo">Offer ends in</span><span class="fyt-xmas-spm"><span class="fyt-xmas-spn fyt-xmas-cdn" id="fyt-xmas-spn">00:00:00</span><span class="fyt-xmas-spl" id="fyt-xmas-spl">hrs</span></span></span></span><span class="fyt-xmas-sph" aria-hidden="true"></span></span>
       <span class="fyt-xmas-ctaw"><a class="fyt-xmas-cta" id="fyt-xmas-cta" href="https://fundingyourtrades.com/#challenge"><span id="fyt-xmas-ctat">Claim 50% Off</span><svg class="fyt-xmas-ar" viewBox="0 0 24 24" aria-hidden="true"><use href="#fyt-xmas-arrow"/></svg></a><span class="fyt-xmas-halo" aria-hidden="true"></span><i class="fyt-xmas-glint fyt-xmas-glcta" aria-hidden="true"></i></span>
       </div>
     </div>
@@ -700,22 +705,23 @@
     stickyMode: 'fixed',   // 'fixed' | 'sticky' | 'none'
     ctaNewTab:  false,
     santa:      true,      // gold-foil Santa flight (auto-hidden for reduced motion)
+    endDate:    '2027-01-01T11:00:00+05:30', // XMAS ends 1 Jan 2027, 11:00 AM Durg time (never write a time zone on the bar)
     copy: {
       eyebrow:     'Christmas offer',     // [BRIAN TO CONFIRM]
       offNum:      '50%',
       offWord:     'OFF',
       heroA:       'Buy 1,',
       heroB:       'Get 3',
-      spotsPre:    'Only',                // [BRIAN TO CONFIRM]
-      spotsNum:    '100',
-      spotsWord:   'spots left',
+      spotsPre:    'Offer ends in',
+      spotsNum:    '00:00:00',            // filled by the countdown (hours:minutes:seconds)
+      spotsWord:   'hrs',
       codeLabel:   'Code',
       copied:      'Copied',
       copyHint:    'Tap to copy',         // [BRIAN TO CONFIRM]
       cta:         'Claim 50% Off',       // [BRIAN TO CONFIRM]
       ctaShort:    'Claim Offer',         // [BRIAN TO CONFIRM]
       ctaMini:     'Claim',
-      srLine:      'Christmas offer: 50 percent off, buy 1 get 3, only 100 spots left, with code XMAS.'
+      srLine:      'Christmas offer: 50 percent off, buy 1 get 3, with code XMAS. Limited time.'
     }
   };
   /* Optional override without editing this file: set window.FYT_XMAS_CONFIG = {...} before this snippet. */
@@ -786,7 +792,7 @@
   $('moffer').innerHTML='<span class="fyt-xmas-off"><b>'+esc(T.offNum)+'</b><small>'+esc(T.offWord)+'</small></span>'+sep+
     '<span class="fyt-xmas-b3"><span class="fyt-xmas-b1">'+esc(T.heroA)+'</span><span class="fyt-xmas-g3">'+esc(T.heroB)+'</span><i class="fyt-xmas-glint" aria-hidden="true"></i></span>';
   var codeM=function(id){ return '<button type="button" class="fyt-xmas-mc" id="'+id+'" aria-label="Copy coupon code '+esc(CONFIG.couponCode)+'">'+hat+'<span class="fyt-xmas-cl">'+esc(T.codeLabel)+'</span><span class="fyt-xmas-cv">'+esc(CONFIG.couponCode)+'</span>'+ico+'<span class="fyt-xmas-hint">'+esc(T.copyHint)+'</span><span class="fyt-xmas-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#fyt-xmas-chk"/></svg><span>'+esc(T.copied)+'</span></span><span class="fyt-xmas-bst" aria-hidden="true"><i style="--x:-34px;--y:-16px"></i><i style="--x:-14px;--y:-26px"></i><i style="--x:12px;--y:-26px"></i><i style="--x:34px;--y:-14px"></i><i style="--x:30px;--y:16px"></i><i style="--x:-30px;--y:16px"></i></span></button>'; };
-  var spotsM='<span class="fyt-xmas-spw"><span class="fyt-xmas-sp"><span class="fyt-xmas-fl" aria-hidden="true"><svg viewBox="0 0 24 30"><use href="#fyt-xmas-flame"/></svg><i class="fyt-xmas-emb"></i><i class="fyt-xmas-emb fyt-xmas-emb2"></i><i class="fyt-xmas-emb fyt-xmas-emb3"></i></span><span class="fyt-xmas-spt"><span class="fyt-xmas-spo">'+esc(T.spotsPre)+'</span><span class="fyt-xmas-spm"><span class="fyt-xmas-spn">'+esc(T.spotsNum)+'</span><span class="fyt-xmas-spl">'+esc(T.spotsWord)+'</span></span></span></span></span>';
+  var spotsM='<span class="fyt-xmas-spw"><span class="fyt-xmas-sp"><span class="fyt-xmas-fl" aria-hidden="true"><svg viewBox="0 0 24 30"><use href="#fyt-xmas-flame"/></svg><i class="fyt-xmas-emb"></i><i class="fyt-xmas-emb fyt-xmas-emb2"></i><i class="fyt-xmas-emb fyt-xmas-emb3"></i></span><span class="fyt-xmas-spt"><span class="fyt-xmas-spo">'+esc(T.spotsPre)+'</span><span class="fyt-xmas-spm"><span class="fyt-xmas-spn fyt-xmas-cdn">'+esc(T.spotsNum)+'</span><span class="fyt-xmas-spl">'+esc(T.spotsWord)+'</span></span></span></span></span>';
   /* phones: only the SECONDARY line rotates (code <-> spots). The offer above it is fixed. */
   rot.innerHTML=
     '<div class="fyt-xmas-s" data-k="code">'+codeM('fyt-xmas-mcode')+'</div>'+
@@ -862,11 +868,20 @@
   });
 
   var slim=document.createElement('div'); slim.className='fyt-xmas-slim';
-  slim.innerHTML='<span class="fyt-xmas-sl"></span><svg class="fyt-xmas-gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2" fill="#E9C46A"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#F6E2A3"/><rect x="10.6" y="7" width="2.8" height="14" fill="#C0392B"/><path d="M12 7C9 2 5 4 7.5 7M12 7c3-5 7-3 4.5 0" stroke="#C0392B" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="fyt-xmas-o">'+esc(T.offNum)+'<small>OFF</small></span><span class="fyt-xmas-dm"></span><span class="fyt-xmas-h">BUY 1, GET <i>3</i></span><span class="fyt-xmas-in2">instantly</span><span class="fyt-xmas-sp2">Only <b>'+esc(T.spotsNum)+'</b> '+esc(T.spotsWord)+'</span><a href="'+esc(CONFIG.ctaUrl)+'"><span class="fyt-xmas-cl2">'+esc(T.cta)+'</span><span class="fyt-xmas-cs">'+esc(T.ctaMini)+'</span> &rarr;</a>';
+  slim.innerHTML='<span class="fyt-xmas-sl"></span><svg class="fyt-xmas-gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2" fill="#E9C46A"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#F6E2A3"/><rect x="10.6" y="7" width="2.8" height="14" fill="#C0392B"/><path d="M12 7C9 2 5 4 7.5 7M12 7c3-5 7-3 4.5 0" stroke="#C0392B" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="fyt-xmas-o">'+esc(T.offNum)+'<small>OFF</small></span><span class="fyt-xmas-dm"></span><span class="fyt-xmas-h">BUY 1, GET <i>3</i></span><span class="fyt-xmas-in2">instantly</span><span class="fyt-xmas-sp2">Ends in <b class="fyt-xmas-cdn">'+esc(T.spotsNum)+'</b></span><span class="fyt-xmas-cdm fyt-xmas-cdn" aria-hidden="true">'+esc(T.spotsNum)+'</span><a href="'+esc(CONFIG.ctaUrl)+'"><span class="fyt-xmas-cl2">'+esc(T.cta)+'</span><span class="fyt-xmas-cs">'+esc(T.ctaMini)+'</span> &rarr;</a>';
   bar.appendChild(slim);
   var thin=false;
   function onScroll(){ var y=window.pageYOffset||0; var t=thin?y>20:y>70; if(t!==thin){ thin=t; bar.classList.toggle('fyt-xmas-thin',t); } }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
-  startRot(); fit();
+  /* ---- countdown in hours: hours:minutes:seconds until CONFIG.endDate, then the bar hides itself ---- */
+  var cdEnd=Date.parse(CONFIG.endDate), cdN=[].slice.call(bar.querySelectorAll('.fyt-xmas-cdn')), cdT=0;
+  function p2(n){ return (n<10?'0':'')+n; }
+  function tick(){
+    var d=Math.floor((cdEnd-Date.now())/1000);
+    if (!(d>0)){ clearInterval(cdT); stopRot(); bar.style.display='none'; fit(); return; }
+    var t=p2(Math.floor(d/3600))+':'+p2(Math.floor(d%3600/60))+':'+p2(d%60);
+    for (var i=0;i<cdN.length;i++) cdN[i].textContent=t;
+  }
+  startRot(); cdT=setInterval(tick,1000); tick(); fit();
 })();
 </script>

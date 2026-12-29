@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { STEP_PLANS, STEP_SIZES, PLATFORM_OPTIONS, getEntry, checkoutUrl, refundLine, planFlag, type StepId, type PlanId, type PlatformId, type PricingEntry } from "@/app/data/pricing";
-import { CM_CODE, CM_OFF, CM_FLASH, cmGetFor } from "@/app/data/cybermonday";
+import { CM_CODE, CM_END, CM_OFF, CM_FLASH, cmGetFor } from "@/app/data/cybermonday";
 
 function useLeft(end: string) {
   const endMs = Date.parse(end);
@@ -64,7 +64,7 @@ const CSS = `
 .xp-rib span{display:inline-flex;flex-wrap:wrap;justify-content:center;text-align:center;align-items:center;gap:6px 10px;padding:7px 8px 7px 14px;border-radius:999px;background:linear-gradient(90deg,#fff7e0,#fff);border:1px solid #F2D58A;font-size:13px;color:#5a4300;box-shadow:0 10px 24px -16px rgba(200,150,30,.8)}
 .xp-rib b{font-weight:700;color:#7a5200}
 .xp-spots{display:flex;justify-content:center;align-items:center;gap:8px;width:max-content;margin:0 auto 10px;padding:6px 14px;border-radius:999px;background:#fdecea;color:#b42318;font-size:14px;font-weight:600;letter-spacing:.01em}
-.xp-spots b{font-weight:800}
+.xp-spots b{font-weight:700;font-variant-numeric:tabular-nums}
 .xp-spots i{width:8px;height:8px;border-radius:50%;background:#d23b2b;box-shadow:0 0 0 0 rgba(210,59,43,.5);animation:xpPulse 1.6s infinite}
 @keyframes xpPulse{0%{box-shadow:0 0 0 0 rgba(210,59,43,.5)}70%{box-shadow:0 0 0 8px rgba(210,59,43,0)}100%{box-shadow:0 0 0 0 rgba(210,59,43,0)}}
 
@@ -124,6 +124,7 @@ export function XmasPricing() {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const left = useLeft(CM_FLASH.end);
+  const sale = useLeft(CM_END);
   const copy = () => { try { void navigator.clipboard.writeText(CM_CODE); } catch { /* ignore */ } setCopied(true); window.setTimeout(() => setCopied(false), 1500); };
   const sizes = STEP_SIZES[step];
   const sz = sizes.includes(size) ? size : sizes[sizes.length > 3 ? 3 : 0];
@@ -139,7 +140,7 @@ export function XmasPricing() {
           <div className="xp-rib xp-flash"><span>&#127876; <s className="xp-was50">{CM_FLASH.prevOff}%</s> <b>{CM_OFF}% off</b> + <b>Buy 1, Get 3</b> <i className="xp-24">24 hours only</i><span className="xp-cd" role="timer" aria-label="Offer countdown"><em>{left.h}</em>:<em>{left.m}</em>:<em>{left.s}</em></span><button type="button" onClick={copy}>{copied ? "COPIED" : CM_CODE}</button></span></div>
         ) : (
           <>
-          <div className="xp-spots" role="status"><i aria-hidden="true" /><span>Only <b>100 spots</b> left</span></div>
+          <div className="xp-spots" role="timer" aria-label="Offer countdown"><i aria-hidden="true" /><span>Offer ends in <b>{sale.h}h {sale.m}m {sale.s}s</b></span></div>
           <div className="xp-rib"><span>&#127876; Christmas: <b>{CM_OFF}% off</b> + <b>Buy 1, Get 3</b> + <b>6% instant cashback</b><button type="button" onClick={copy}>{copied ? "COPIED" : CM_CODE}</button></span></div>
           </>
         )}
@@ -190,7 +191,7 @@ export function XmasPricing() {
             );
           })()}
         </div>
-        <p className="xp-foot">Code {CM_CODE} is applied at checkout. Only 100 spots left, then 40% off.</p>
+        <p className="xp-foot">Code {CM_CODE} is applied at checkout. Offer ends when the countdown reaches zero.</p>
       </div>
     </section>
   );
