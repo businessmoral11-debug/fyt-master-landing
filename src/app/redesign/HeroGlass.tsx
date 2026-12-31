@@ -1,4 +1,4 @@
-/* Glass hero on white with blue and mint light (test, 31 Dec 2026). */
+/* Glass hero on white with blue and mint light, live from 31 Dec 2026. */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { HeroLightbox, PlayIcon, VIDEO_COUNTRY, useHeroDeck } from "./HeroVideoProof";
 import { countryPlain } from "@/app/data/visitorGeo";
