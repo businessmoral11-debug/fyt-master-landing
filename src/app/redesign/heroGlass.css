@@ -1,6 +1,8 @@
 @font-face{font-family:FYTPoppins;src:url('../../assets/poppins-latin-500-normal.woff2') format('woff2');font-weight:400 500;font-display:swap}
 @font-face{font-family:FYTPoppins;src:url('../../assets/poppins-latin-600-normal.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:FYTPoppins;src:url('../../assets/poppins-latin-700-normal.woff2') format('woff2');font-weight:700 800;font-display:swap}
+/* Desktop only (locked by Tushar, 31 Dec 2026). Phones use HeroLight with its own fonts and sizes. */
+@media(min-width:1024px){
 .hg,.hg h1,.hg .hl-cta span,.hg p,.hg span,.fyt-nav-glass p,.fyt-nav-glass a{font-family:FYTPoppins,system-ui,sans-serif!important}
 .hg{position:relative;overflow:hidden;padding:64px 26px 48px;color:#060b1c;background:
   radial-gradient(520px 380px at 14% 78%,rgba(96,150,255,.34),transparent 70%),
@@ -37,27 +39,6 @@
 /* header */
 .fyt-nav-glass a.fyt-nav-login,.fyt-nav-glass div a[href*="login"]{color:#1558ee!important}
 .fyt-nav-glass .cta-shine{border-radius:99px!important}
-.fyt-nav-mini{display:flex;align-items:center;gap:12px;margin-right:14px;white-space:nowrap}
-.fyt-nav-mini a{font-size:13px;font-weight:500;text-decoration:none}.fyt-nav-mini a:first-child{color:#1558ee!important}
-.fyt-nav-mini a:last-child{padding:9px 14px;border-radius:99px;color:#fff!important;background:linear-gradient(180deg,#3f83ff,#1450e6);box-shadow:0 10px 20px -10px #1558ee}
-@media(min-width:1024px){.fyt-nav-mini{display:none}}
-@media(max-width:1023px){
-  .fyt-nav-glass a[aria-label="Funding Your Trades home"] p{display:none}
-  .hg{padding:22px 16px 28px;background:
-    radial-gradient(300px 260px at 8% 52%,rgba(96,150,255,.3),transparent 70%),
-    radial-gradient(340px 300px at 100% 74%,rgba(52,199,140,.42),transparent 70%),
-    linear-gradient(180deg,#fff 34%,#e6f6f4 72%,#c4f0dd)}
-  .hg-grid{grid-template-columns:minmax(0,1fr);gap:22px;max-width:560px;text-align:center}
-  .hg .hl-review{margin-bottom:10px}
-  .hg h1{font-size:clamp(33px,9.4vw,46px);line-height:1.09;margin:0}.hg h1 b{margin-top:4px}
-  .hg .hl-cta{justify-content:center;margin-top:18px}.hg .hl-ok{justify-content:center;margin-top:12px}
-  .hg-card{padding:12px;border-radius:24px}.hg-top{font-size:9.5px;margin-bottom:11px}
-  .hg .hl-vid{border-radius:15px}
-  .hg-who{margin-top:11px;padding:8px 10px 8px 12px;font-size:12.5px;text-align:left}.hg-who em{padding:2px 9px;margin-left:7px}.hg .hl-nav button{width:36px;height:36px}
-  .hg-strip{max-width:560px;margin-top:22px;grid-template-columns:1fr;padding:15px 16px;border-radius:22px}
-  .hg-award{border-left:0;border-top:1px solid rgba(20,60,110,.1);padding:13px 0 0;margin-top:13px;font-size:12.5px;gap:12px}.hg-award img{height:40px}.hg-award small{font-size:9px}
-}
-@media(max-width:374px){.fyt-nav-mini{gap:9px;margin-right:8px}.hg-who em{display:none}.hg-award{font-size:11.5px}}
 .hg .hl-watch{font-size:12px!important;line-height:1}
 .hg-who>span:first-child{white-space:nowrap}
 .fyt-nav-glass a.text-\[\#60a5fa\]{color:#1558ee!important}
@@ -84,3 +65,13 @@
   .hg-strip{margin-top:28px;padding:13px 26px}
 }
 @media(min-width:1024px){html body #fyt-xmas-bar{box-shadow:0 2px 8px -4px rgba(0,0,0,.35)!important}}
+}
+
+/* Phones: the live mobile hero, with the same soft blue and mint light as desktop */
+@media(max-width:1023px){
+  .hl{background:
+    radial-gradient(300px 260px at 4% 46%,rgba(96,150,255,.22),transparent 70%),
+    radial-gradient(340px 300px at 100% 78%,rgba(52,199,140,.3),transparent 70%),
+    linear-gradient(180deg,#fff 34%,#eaf6fa 70%,#d3f3e6)}
+  .hl .hl-nav button{background:#fff}
+}

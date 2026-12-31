@@ -35,6 +35,7 @@ import { loadFytChat } from "@/app/fytChat";
 import { pauseHeavyScenesForNav } from "@/app/three/scenePause";
 import HeroVideoAlt from "@/app/redesign/HeroVideoAlt";
 import HeroGlass from "@/app/redesign/HeroGlass";
+import HeroLight from "@/app/redesign/HeroLight";
 import imgLogoFyt from "@/assets/images/logo-fyt.png";
 import { DesktopTopDisclaimer, MobileBottomDisclaimer } from "@/app/TradingDisclaimer";
 const loadGlobe = () => import("@/app/globe");
@@ -515,10 +516,6 @@ function Nav() {
               <div className="col-start-3 justify-self-end flex items-center">
                 {/* Desktop right cluster */}
                 <div className="hidden lg:flex"><NavRight /></div>
-                <div className="fyt-nav-mini">
-                  <a href={NAV_LINKS.login.href}>{NAV_LINKS.login.label}</a>
-                  <a href={NAV_LINKS.buyHere.href}>{NAV_LINKS.buyHere.label}</a>
-                </div>
                 {/* Mobile: hamburger */}
                 <div className={`origin-right transition-transform duration-300 ease-out ${compact ? "scale-[0.84]" : ""}`}>
                   <HamburgerButton onClick={() => setMenuOpen(true)} />
@@ -1422,6 +1419,24 @@ function HeroTrustindexGate() {
 }
 
 /** Above the headline: desktop Trustindex widget on desktop, mobile widget on phones. */
+/** Desktop: glass hero. Phones and tablets: the lighter centred hero. */
+function HeroGlassOrLight() {
+  const [isDesktop, setIsDesktop] = useState(() => window.matchMedia("(min-width: 1024px)").matches);
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  const shared = {
+    hidden: <HiddenWord delayIndex={2} />,
+    award: imgAwardBadge,
+    ctas: <HeroCtaRow />,
+    review: <div className="hl-review"><HeroTopTrustindex /></div>,
+  };
+  return isDesktop ? <HeroGlass {...shared} trust={<TrustStripContent />} /> : <HeroLight {...shared} />;
+}
+
 function HeroTopTrustindex() {
   const [isDesktop, setIsDesktop] = useState(() => window.matchMedia("(min-width: 1024px)").matches);
   useEffect(() => {
@@ -1706,7 +1721,7 @@ export default function App() {
         <PromoSlot />
         <Nav />
       </SiteHeader>
-      <HeroGlass trust={<TrustStripContent />} hidden={<HiddenWord delayIndex={2} />} award={imgAwardBadge} ctas={<HeroCtaRow />} review={<div className="hl-review"><HeroTopTrustindex /></div>} />
+      <HeroGlassOrLight />
       <BelowFoldErrorBoundary>
         <Suspense fallback={null}>
           <BelowFold />
