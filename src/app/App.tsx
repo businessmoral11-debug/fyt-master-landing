@@ -34,7 +34,7 @@ import { countryFlagUrl } from "@/app/api/rewardsApi";
 import { loadFytChat } from "@/app/fytChat";
 import { pauseHeavyScenesForNav } from "@/app/three/scenePause";
 import HeroVideoAlt from "@/app/redesign/HeroVideoAlt";
-import HeroLight from "@/app/redesign/HeroLight";
+import HeroGlass from "@/app/redesign/HeroGlass";
 import imgLogoFyt from "@/assets/images/logo-fyt.png";
 import { DesktopTopDisclaimer, MobileBottomDisclaimer } from "@/app/TradingDisclaimer";
 const loadGlobe = () => import("@/app/globe");
@@ -515,7 +515,11 @@ function Nav() {
               <div className="col-start-3 justify-self-end flex items-center">
                 {/* Desktop right cluster */}
                 <div className="hidden lg:flex"><NavRight /></div>
-                {/* Mobile: hamburger only — Log in + Start evaluation live in the overlay */}
+                <div className="fyt-nav-mini">
+                  <a href={NAV_LINKS.login.href}>{NAV_LINKS.login.label}</a>
+                  <a href={NAV_LINKS.buyHere.href}>{NAV_LINKS.buyHere.label}</a>
+                </div>
+                {/* Mobile: hamburger */}
                 <div className={`origin-right transition-transform duration-300 ease-out ${compact ? "scale-[0.84]" : ""}`}>
                   <HamburgerButton onClick={() => setMenuOpen(true)} />
                 </div>
@@ -1702,7 +1706,7 @@ export default function App() {
         <PromoSlot />
         <Nav />
       </SiteHeader>
-      <HeroLight hidden={<HiddenWord delayIndex={2} />} award={imgAwardBadge} ctas={<HeroCtaRow />} review={<div className="hl-review"><HeroTopTrustindex /></div>} />
+      <HeroGlass trust={<TrustStripContent />} hidden={<HiddenWord delayIndex={2} />} award={imgAwardBadge} ctas={<HeroCtaRow />} review={<div className="hl-review"><HeroTopTrustindex /></div>} />
       <BelowFoldErrorBoundary>
         <Suspense fallback={null}>
           <BelowFold />
