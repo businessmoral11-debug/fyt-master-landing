@@ -1,5 +1,8 @@
 {
   "rewrites": [
+    { "source": "/contact-test", "destination": "/api/contact" },
+    { "source": "/contact-test/phone", "destination": "/api/contact?frame=390" },
     { "source": "/(.*)", "destination": "/index.html" }
-  ]
+  ],
+  "functions": { "api/contact.js": { "includeFiles": "public/wp-promo/contact-loader.html" } }
 }
