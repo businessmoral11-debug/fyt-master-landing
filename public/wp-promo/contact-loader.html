@@ -1,0 +1,17 @@
+<!-- FYT Contact page loader. Paste into ONE Elementor HTML widget on the WordPress page /contact/ (full width, no padding).
+     The design itself is contact-page.html next to this file. If it cannot load, the support email shows instead. -->
+<style>#fyt-contact-mount{min-height:100vh;background:#060d1f}#fyt-contact-mount .fc-fb{padding:220px 20px 120px;text-align:center;color:#fff;font-size:20px}#fyt-contact-mount .fc-fb a{color:#8fb6ff}</style>
+<div id="fyt-contact-mount"><noscript><p class="fc-fb">Email us at <a href="mailto:support@fundingyourtrades.com">support@fundingyourtrades.com</a></p></noscript></div>
+<script>
+(function(){
+  var m=document.getElementById('fyt-contact-mount');
+  fetch('/wp-content/react-home/wp-promo/contact-page.html?v=1',{credentials:'same-origin'})
+    .then(function(r){if(!r.ok)throw 0;return r.text()})
+    .then(function(h){
+      if(h.indexOf('id="fyt-contact"')<0)throw 0;
+      m.innerHTML=h;m.style.minHeight='0';
+      m.querySelectorAll('script').forEach(function(o){var n=document.createElement('script');n.text=o.text;o.parentNode.replaceChild(n,o)});
+    })
+    .catch(function(){m.innerHTML='<p class="fc-fb">Email us at <a href="mailto:support@fundingyourtrades.com">support@fundingyourtrades.com</a></p>'});
+})();
+</script>
