@@ -23,7 +23,9 @@ export default async function handler(req, res) {
   const loader = readFileSync(join(process.cwd(), "public/wp-promo/contact-loader.html"), "utf8")
     .replace("/wp-content/react-home/", "https://" + req.headers.host + "/");
   html = html.slice(0, at) + loader + html.slice(end);
-  if (q.get("nobar")) html = html.split("\\/wp-promo\\/promo-bar.html").join("\\/wp-promo\\/none.html");
+  // The New Year bar: this branch's copy of main's file, because a test address may not read the live one.
+  html = html.split("\\/wp-content\\/react-home\\/wp-promo\\/promo-bar.html").join("https://" + req.headers.host + (q.get("nobar") ? "/none" : "/wp-promo/promo-bar.html"));
+  if (q.get("why")) { const t = [...html.matchAll(/<script[^>]*>[^]*?<\/script>/gi)].map(x => x[0]).filter(x => /chat\.js|emailsplatform/i.test(x)); res.setHeader("Content-Type", "text/plain"); return res.end(t.map(x => x.slice(0, 1500)).join("\n\n") || "no chat script in the page"); }
   html = html.replace(/<head([^>]*)>/i, '<head$1><base href="https://fundingyourtrades.com/">');
   res.end(html);
 }
