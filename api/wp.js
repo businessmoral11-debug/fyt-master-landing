@@ -17,6 +17,21 @@ export default async function handler(req, res) {
   let html = await r.text();
   const start = html.indexOf("<!-- FYT New Year 2027 top bar."), tail = html.indexOf("else document.addEventListener('DOMContentLoaded',init);", start);
   const end = tail < 0 ? -1 : html.indexOf("</script>", tail) + 9;
+  if (raw === "info") {
+    const noBar = html.slice(0, start) + html.slice(end);
+    const clean = (t) => t.replace(/<svg[\s\S]*?<\/svg>/g, "<svg/>").replace(/<(ul|nav)[\s\S]*?<\/\1>/g, "<$1/>");
+    const out = ["status " + r.status + " len " + html.length + " bar " + start + ":" + end];
+    const h = noBar.search(/<header/i), he = noBar.indexOf("</header>", h);
+    out.push("BEFORE HEADER: " + clean(noBar.slice(Math.max(0, h - 600), h)));
+    out.push("HEADER: " + clean(noBar.slice(h, he)).replace(/<style[\s\S]*?<\/style>/g, "<style/>").replace(/<script[\s\S]*?<\/script>/g, "<script/>").slice(0, 9000));
+    for (const m of noBar.matchAll(/<(aside|section|div)[^>]*(black friday|blackfriday|bf-)[^>]*>/gi)) out.push("BF@" + m.index + " " + m[0]);
+    for (const m of noBar.matchAll(/BLACKFRIDAY/g)) out.push("BFTEXT@" + m.index + " " + clean(noBar.slice(Math.max(0, m.index - 900), m.index + 300)));
+    for (const m of noBar.matchAll(/[^{}<>]{0,200}(sticky|header)[^{}<>]{0,120}\{[^{}]{0,300}\}/gi)) out.push("CSS " + m[0].trim());
+    for (const m of noBar.matchAll(/[^\n]{0,200}(fyt-xmas-h|fyt-ny27-h|fyt-bf-h|sticky_offset|paddingTop)[^\n]{0,200}/g)) out.push("JS " + m[0]);
+    for (const m of noBar.matchAll(/<(script|link)[^>]*(sticky|header|elementor-pro)[^>]*>/gi)) out.push("SRC " + m[0]);
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    return res.end(out.join("\n\n").slice(0, 40000));
+  }
   if (raw) { res.setHeader("Content-Type", "text/plain; charset=utf-8"); res.setHeader("X-Bar", start + ":" + end);
     const from = Number(raw) || 0; return res.end("status " + r.status + " len " + html.length + " bar " + start + ":" + end + "\n" + html.slice(from, from + 60000)); }
   if (!old) {
