@@ -772,6 +772,6 @@ window.__fytChatOpen=1;
       g.innerHTML = '<b>' + esc(c.title) + '</b>' + esc(c.nudge) + '<button class="gx" aria-label="Dismiss">&times;</button>';
       g.onclick = function (ev) { if (ev.target.className === 'gx') { g.style.display = 'none'; return; } g.style.display = 'none'; toggle('chat'); };
     }, c.nudge_secs * 1000);
-    if (window.__fytChatOpen) setTimeout(function () { toggle('chat'); }, 300);
+    if (window.__fytChatOpen) setTimeout(function () { toggle(); }, 300);
   }
 })();</script></body></html>
