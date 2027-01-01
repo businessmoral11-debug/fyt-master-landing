@@ -4,6 +4,12 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+const STUB = `<script>(function(){var real=window.fetch,J=function(o){return Promise.resolve(new Response(JSON.stringify(o),{headers:{"Content-Type":"application/json"}}))};
+window.fetch=function(u){var s=String(u&&u.url||u);if(s.indexOf("emailsplatform.fundingyourtrades.com/w/chat")<0)return real.apply(this,arguments);
+if(s.indexOf("/w/chat/config")>=0)return J({ai:true,enabled:true,title:"FYT Support",details:"after",color:"#4A7DFF",greeting:"Questions? We reply fast.",welcome:"Test page: messages here go nowhere.",optin:false,form:false,phone:"optional",flash:null,ad_line:"",nudge_secs:0,nudge:"",eu:false,intro:"Ask us anything about FYT accounts, rules or payouts.",ai_agent:null,team:[]});
+if(/\\/w\\/chat\\/help/.test(s))return J({items:[],featured:[]});
+if(s.indexOf("/w/chat/poll")>=0)return J({known:true,messages:[],status:"open"});return J({ok:true})}})();</script>`;
+
 export default async function handler(req, res) {
   res.setHeader("X-Robots-Tag", "noindex, nofollow");
   res.setHeader("Cache-Control", "no-store");
@@ -25,7 +31,10 @@ export default async function handler(req, res) {
   html = html.slice(0, at) + loader + html.slice(end);
   // The New Year bar: this branch's copy of main's file, because a test address may not read the live one.
   html = html.split("\\/wp-content\\/react-home\\/wp-promo\\/promo-bar.html").join("https://" + req.headers.host + (q.get("nobar") ? "/none" : "/wp-promo/promo-bar.html"));
-  if (q.get("why")) { const t = [...html.matchAll(/<script[^>]*>[^]*?<\/script>/gi)].map(x => x[0]).filter(x => /chat\.js|emailsplatform/i.test(x)); res.setHeader("Content-Type", "text/plain"); return res.end(t.map(x => x.slice(0, 1500)).join("\n\n") || "no chat script in the page"); }
+  // Visits to this test page must not count as site visits or pop-up views.
+  html = html.replace(/<script[^>]*emailsplatform\.fundingyourtrades\.com\/(?:site\.js|f\/)[^>]*><\/script>/gi, "");
+  // The real chat only answers on the real site. Here it opens with sample answers, and messages go nowhere.
+  html = html.replace(/<script[^>]*emailsplatform\.fundingyourtrades\.com\/w\/chat\.js/i, (m) => STUB + m);
   html = html.replace(/<head([^>]*)>/i, '<head$1><base href="https://fundingyourtrades.com/">');
   res.end(html);
 }
