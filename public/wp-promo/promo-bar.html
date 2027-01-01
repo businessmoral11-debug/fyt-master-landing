@@ -373,8 +373,8 @@ header.elementor-17923~main{margin-top:28px!important}
 /* 2. The logo and menu always sit right under this bar, full or thin, whichever of the two loads first. */
 header.elementor-17923{position:sticky;top:var(--fyt-ny27-h,0px);z-index:999}
 header.elementor-17923 .elementor-sticky--active{top:var(--fyt-ny27-h,0px)!important}
-/* 3. Desktop checkout: its own logo strip sits on top of this bar and its own New Year banner shows the offer, so this bar stays off there. */
-@media (min-width:901px){body.fyt-co-active #fyt-ny27-bar{display:none!important}}
+/* 3. Checkout, phone and desktop: one banner only. Its own New Year banner shows the offer, so this bar stays off and takes no space. */
+body.fyt-co-active #fyt-ny27-bar{display:none!important}
 
 /* Ended state retains the mascots and a link to the challenges. */
 #fyt-ny27-bar.fyt-ny27-paused,#fyt-ny27-bar.fyt-ny27-paused *,#fyt-ny27-bar.fyt-ny27-paused *::before,#fyt-ny27-bar.fyt-ny27-paused *::after{animation-play-state:paused!important}
