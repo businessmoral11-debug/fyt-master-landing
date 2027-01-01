@@ -405,7 +405,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
     root.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     // Tapping Claim on the promo bar, or widening to desktop, must not leave the page locked.
-    const onBar = (e: MouseEvent) => { if ((e.target as Element | null)?.closest?.("#fyt-xmas-bar a")) onClose(); };
+    const onBar = (e: MouseEvent) => { if ((e.target as Element | null)?.closest?.("#fyt-xmas-bar a, .ny27-bar a, #fyt-ny27-bar a")) onClose(); };
     const wide = window.matchMedia("(min-width: 1024px)");
     const onWide = () => { if (wide.matches) onClose(); };
     document.addEventListener("keydown", onKey);

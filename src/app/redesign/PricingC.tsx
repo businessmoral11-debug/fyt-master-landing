@@ -16,7 +16,8 @@ import { GiftLine } from "@/app/diwali/GiftStrip";
 import { BlackFridayOffer } from "@/app/blackfriday/BlackFridayOffer";
 import { BlackFridaySummary } from "@/app/blackfriday/BlackFridaySummary";
 import { useBfTiers, useFlash } from "@/app/data/flash";
-import { CM_ON, sizeTier } from "@/app/data/cybermonday";
+import { CM_OFF, CM_ON, sizeTier } from "@/app/data/cybermonday";
+import { NY_ON } from "@/app/data/newyear";
 import { BOGO_ON } from "@/app/data/bogo";
 import { XmasPricing } from "@/app/blackfriday/XmasPricing";
 import { HALLOWEEN_CODE, HALLOWEEN_END, HALLOWEEN_OFF, TREATS, TREAT_PICKS, halloweenStage, isHalloweenLive, withHalloween, type TreatId } from "@/app/data/halloween";
@@ -40,7 +41,7 @@ const OFFERS: Record<OfferId, { off: number; code: string; title: string; extras
   launch: BOGO_ON
     ? { off: 0.35, code: PROMO_CODE, title: "35% OFF", extras: ["+ 1 free account instantly", "+ free drawdown reset", "+ first payout on demand"], who: "Buy 1 Get 1 · Free reset" }
     : CM_ON
-    ? { off: 0.5, code: PROMO_CODE, title: "50% OFF", extras: ["+ 2 free accounts instantly"], who: "Christmas · Buy 1 Get 3" }
+    ? { off: CM_OFF / 100, code: PROMO_CODE, title: `${CM_OFF}% OFF`, extras: ["+ 2 free accounts instantly"], who: `${NY_ON ? "New Year" : "Christmas"} · Buy 1 Get 3` }
     : { off: 0.5, code: PROMO_CODE, title: "50% OFF", extras: ["+ 1 free account instantly", "+ daily 100K giveaway entry"], who: "Black Friday · +1 free account" },
   welcome: { off: 0.45, code: ALT_PROMO_CODE, title: "45% OFF", extras: ["+ 1 free account instantly", "+ 5% instant cashback"], who: "Welcome gift" },
   halloween: { off: HALLOWEEN_OFF, code: HALLOWEEN_CODE, title: "45% OFF", extras: ["+ 1 free account instantly", "+ any 2 treats"], who: "Haunted Vault" },

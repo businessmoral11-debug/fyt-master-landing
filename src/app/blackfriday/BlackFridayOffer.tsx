@@ -4,11 +4,14 @@ import { ensureBfAssets } from "./bfStyles";
 import { useFlash } from "@/app/data/flash";
 import { FlashOffer } from "./FlashSale";
 import { ChristmasStrip } from "./ChristmasStrip";
+import { NY_ON } from "@/app/data/newyear";
+import { NewYearAboveTable } from "@/app/newyear/NewYear";
 import { CM_ON } from "@/app/data/cybermonday";
 
 /** Black Friday offer block at the top of the pricing section: giant 50%, then the Buy 1 to Buy 4 staircase. */
 export function BlackFridayOffer() {
   const flash = useFlash().on;
+  if (NY_ON) return <NewYearAboveTable />;
   if (CM_ON) return <ChristmasStrip />;
   return flash ? <FlashOffer /> : <BlackFridayBlock />;
 }

@@ -1,4 +1,5 @@
 import { CM_ON } from "@/app/data/cybermonday";
+import { NY_ON } from "@/app/data/newyear";
 
 const FLAKES = Array.from({ length: 34 }, (_, i) => {
   const r = (n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
@@ -7,7 +8,7 @@ const FLAKES = Array.from({ length: 34 }, (_, i) => {
 
 /** Soft falling snow for the Christmas test. Decorative only; off for reduced motion. */
 export function SnowLayer() {
-  if (!CM_ON) return null;
+  if (!CM_ON || NY_ON) return null; // Christmas snow stops with the New Year offer
   return (
     <div aria-hidden="true" className="fyt-snow" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 30, overflow: "hidden" }}>
       <style>{`.fyt-snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;filter:blur(.4px);animation:fyt-snow-fall linear infinite}

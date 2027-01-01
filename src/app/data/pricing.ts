@@ -1,4 +1,4 @@
-import { CM_ON, CM_OFF } from "@/app/data/cybermonday";
+import { CM_CODE, CM_ON, CM_OFF } from "@/app/data/cybermonday";
 import { BOGO_ON } from "@/app/data/bogo";
 
 export type StepId = "1-Step" | "2-Step" | "Instant";
@@ -174,7 +174,7 @@ export function getEntry(step: StepId, plan: PlanId, platform: PlatformId, size:
 // Instant Prime SKUs use plain add-to-cart (checkout-link is unreliable for those products).
 const CHECKOUT_LINK_BASE = "https://fundingyourtrades.com/checkout-link/?products=";
 const CHECKOUT_ADD_TO_CART_BASE = "https://fundingyourtrades.com/checkout/?add-to-cart=";
-export const CHECKOUT_COUPON_CODE = BOGO_ON ? "BOGO35" : CM_ON ? "XMAS" : "BLACKFRIDAY";
+export const CHECKOUT_COUPON_CODE = BOGO_ON ? "BOGO35" : CM_ON ? CM_CODE : "BLACKFRIDAY";
 
 const INSTANT_PRIME_PRODUCT_IDS = new Set<number>([
   22214, 22213, 22212, 22211, 22210,

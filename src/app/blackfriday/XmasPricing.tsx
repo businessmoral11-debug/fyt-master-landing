@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { STEP_PLANS, STEP_SIZES, PLATFORM_OPTIONS, getEntry, checkoutUrl, refundLine, planFlag, type StepId, type PlanId, type PlatformId, type PricingEntry } from "@/app/data/pricing";
 import { CM_CODE, CM_COUNTDOWN_TO, CM_OFF, CM_FLASH, cmGetFor } from "@/app/data/cybermonday";
+import { NY_ON } from "@/app/data/newyear";
+import { NewYearAboveTable } from "@/app/newyear/NewYear";
 
 function useLeft(end: string) {
   const endMs = Date.parse(end);
@@ -134,9 +136,10 @@ export function XmasPricing() {
   return (
     <section id="challenge" className="xp w-full shrink-0 scroll-mt-[150px]">
       <style>{CSS}</style>
-      <div aria-hidden="true" className="xp-lights" />
+      {!NY_ON && <div aria-hidden="true" className="xp-lights" />}
+      {NY_ON && <NewYearAboveTable />}
       <div className="xp-in">
-        {left.live ? (
+        {NY_ON ? null : left.live ? (
           <div className="xp-rib xp-flash"><span>&#127876; <s className="xp-was50">{CM_FLASH.prevOff}%</s> <b>{CM_OFF}% off</b> + <b>Buy 1, Get 3</b> <i className="xp-24">24 hours only</i><span className="xp-cd" role="timer" aria-label="Offer countdown"><em>{left.h}</em>:<em>{left.m}</em>:<em>{left.s}</em></span><button type="button" onClick={copy}>{copied ? "COPIED" : CM_CODE}</button></span></div>
         ) : (
           <>

@@ -9,11 +9,14 @@ import cmHtml50 from "./xmasbar.html?raw";
 import cmHtml60 from "./xmasbar60.html?raw";
 import bogoHtml from "./bogobar.html?raw";
 import { CM_CODE, CM_END, CM_ON, CM_FLASH_ON } from "@/app/data/cybermonday";
+import { NY_ON } from "@/app/data/newyear";
+import { NewYearBar } from "@/app/newyear/NewYear";
 const cmHtml = CM_FLASH_ON ? cmHtml60 : cmHtml50;
 
 /** Top bar: the 24-hour flash bar while this visitor's flash runs, the Black Friday bar otherwise. */
 export function BlackFridayBar(props: { compact?: boolean }) {
   const f = useFlash();
+  if (NY_ON) return <NewYearBar key="ny" />;
   if (CM_ON) return <CmBar key="cm" />;
   return f.on ? <FlashTopBar key="flash" end={f.end} /> : <BfBar key="bf" {...props} />;
 }
