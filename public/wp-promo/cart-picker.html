@@ -578,6 +578,9 @@
                 // same list prices + 1 free bonus account + free drawdown reset + first payout on demand.
                 let bogo = now >= CM_END;
                 try { if (/[?&]bogo=1(&|$)/.test(location.search)) localStorage.setItem("fyt_bogo_preview", "1"); bogo = bogo || !!window.FYT_BOGO || localStorage.getItem("fyt_bogo_preview") === "1"; } catch (e) {}
+                // No promo running (1 Jan 2027): list price, no code in the link. Set NO_PROMO to false for the next offer.
+                const NO_PROMO = true;
+                if (NO_PROMO) return Object.assign({}, r, { priceOld: list, priceNew: list, coupon: "", code: "" });
                 // Christmas (XMAS) after BOGO35 ended on 11 Dec 2026: 50% off + Buy 1 Get 3 Instantly (5K and 10K: Buy 1 Get 2).
                 if (bogo) return Object.assign({}, r, {
                     code: "XMAS",

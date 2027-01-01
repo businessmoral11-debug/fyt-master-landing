@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { STEP_PLANS, STEP_SIZES, PLATFORM_OPTIONS, getEntry, checkoutUrl, refundLine, planFlag, type StepId, type PlanId, type PlatformId, type PricingEntry } from "@/app/data/pricing";
-import { CM_CODE, CM_COUNTDOWN_TO, CM_OFF, CM_FLASH, cmGetFor } from "@/app/data/cybermonday";
+import { CM_CODE, CM_COUNTDOWN_TO, CM_OFF, CM_FLASH, NO_PROMO, cmGetFor } from "@/app/data/cybermonday";
 
 function useLeft(end: string) {
   const endMs = Date.parse(end);
@@ -134,9 +134,9 @@ export function XmasPricing() {
   return (
     <section id="challenge" className="xp w-full shrink-0 scroll-mt-[150px]">
       <style>{CSS}</style>
-      <div aria-hidden="true" className="xp-lights" />
+      {!NO_PROMO && <div aria-hidden="true" className="xp-lights" />}
       <div className="xp-in">
-        {left.live ? (
+        {NO_PROMO ? null : left.live ? (
           <div className="xp-rib xp-flash"><span>&#127876; <s className="xp-was50">{CM_FLASH.prevOff}%</s> <b>{CM_OFF}% off</b> + <b>Buy 1, Get 3</b> <i className="xp-24">24 hours only</i><span className="xp-cd" role="timer" aria-label="Offer countdown"><em>{left.h}</em>:<em>{left.m}</em>:<em>{left.s}</em></span><button type="button" onClick={copy}>{copied ? "COPIED" : CM_CODE}</button></span></div>
         ) : (
           <>
@@ -172,8 +172,8 @@ export function XmasPricing() {
             return (
               <div className="xp-card xp-hot">
                 <div className="xp-top"><div className="xp-k">{pl.label}{planFlag(pl.id) ? " · No consistency" : ""} &middot; {sz / 1000}K</div></div>
-                <div className="xp-pr"><div className="xp-big">{money(e.priceNew)}<small>today</small></div><div className="xp-was"><s>{money(e.priceOld)}</s><em className="xp-off">{CM_OFF}% off</em></div></div>
-                <div className="xp-acc">
+                <div className="xp-pr"><div className="xp-big">{money(e.priceNew)}{!NO_PROMO && <small>today</small>}</div>{!NO_PROMO && <div className="xp-was"><s>{money(e.priceOld)}</s><em className="xp-off">{CM_OFF}% off</em></div>}</div>
+                {!NO_PROMO && <div className="xp-acc">
                   <div className="xp-acc-l">You get {get} accounts instantly</div>
                   <div className="xp-chips">
                     {Array.from({ length: get }).map((_, k) => (
@@ -183,15 +183,15 @@ export function XmasPricing() {
                       </span>
                     ))}
                   </div>
-                </div>
+                </div>}
                 <ul>{r.key.map((x, k) => <li key={k}>{x.t}</li>)}{open && r.rest.map((x, k) => <li key={"r" + k}>{x.t}</li>)}</ul>
                 <button type="button" className="xp-more" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Hide rules" : "View all rules"} <i>&#8964;</i></button>
-                <a className="xp-go" href={checkoutUrl(e.productId)}>Claim {sz / 1000}K for {money(e.priceNew)}</a>
+                <a className="xp-go" href={checkoutUrl(e.productId)}>{NO_PROMO ? "Get" : "Claim"} {sz / 1000}K for {money(e.priceNew)}</a>
               </div>
             );
           })()}
         </div>
-        <p className="xp-foot">Code {CM_CODE} is applied at checkout.</p>
+        {!NO_PROMO && <p className="xp-foot">Code {CM_CODE} is applied at checkout.</p>}
       </div>
     </section>
   );

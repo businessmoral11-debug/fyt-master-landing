@@ -11,6 +11,11 @@ import { useEffect, useState } from "react";
  *  "preview"  only a browser that opened the site once with ?cm=1 (?cm=off turns it off again)
  *  "live"     everyone between CM_START and CM_END (preview browsers see it any time before CM_END)
  */
+/**
+ * No promo running (Tushar, 1 Jan 2027): no bar, no code in any link, normal prices everywhere.
+ * Set to false to bring back whatever offer is set up below.
+ */
+export const NO_PROMO = true;
 export const CM_MODE: "off" | "preview" | "live" = "live";
 export const CM_CODE = "XMAS";
 /** 24-hour flash: 60% off from 25 Dec 2026 1 PM until 26 Dec 2026 1:10 PM (Durg time), then back to 50% by itself. */
@@ -61,7 +66,7 @@ function readPreview(): boolean {
 }
 
 function computeOn(): boolean {
-  if (CM_MODE === "off" || typeof window === "undefined") return false;
+  if (NO_PROMO || CM_MODE === "off" || typeof window === "undefined") return false;
   const now = Date.now();
   const end = new Date(CM_END).getTime();
   if (now >= end) return false;

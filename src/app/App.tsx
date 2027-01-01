@@ -19,7 +19,7 @@ import { HERO_ORBIT_LABELS, HERO_ORBIT_RINGS, MOBILE_ORBIT_LABELS, MOBILE_LABEL_
 import { HERO_STAGE_WIDTH, heroStageScale, heroLabelScale } from "@/app/motion/heroResponsive";
 import { heroSweepCss } from "@/app/motion/heroSweep";
 import { HERO_CONTENT, KEY_METRICS, NAV_LINKS, FOOTER_COLUMNS, FOOTER_LINKS, FAQ_ITEMS } from "@/app/data/liveSiteContent";
-import { CM_ON, CM_OFF } from "@/app/data/cybermonday";
+import { CM_ON, CM_OFF, NO_PROMO } from "@/app/data/cybermonday";
 import { BOGO_ON, BOGO_COUNTDOWN_TO } from "@/app/data/bogo";
 import { SnowLayer } from "@/app/blackfriday/SnowLayer";
 import { PROMO_BENEFITS, PROMO_CODE, PROMO_DEAL_LINE, PROMO_DEAL_SHORT, PROMO_DEADLINE, formatHoursLeft } from "@/app/data/promoBanner";
@@ -604,7 +604,7 @@ function PromoCountdownPill({ compact = false, pulse, deadline = PROMO_DEADLINE,
 
 /** Lowest starting price across the three models (Prime, MatchTrader, smallest size) with today's offer. */
 function heroFromPrice(flash = false): number {
-  const off = isHalloweenLive() ? HALLOWEEN_OFF : isDiwaliLive() ? DIWALI_OFF : BOGO_ON ? 0.35 : CM_ON ? CM_OFF / 100 : flash ? FLASH_OFF / 100 : 0.5;
+  const off = NO_PROMO ? 0 : isHalloweenLive() ? HALLOWEEN_OFF : isDiwaliLive() ? DIWALI_OFF : BOGO_ON ? 0.35 : CM_ON ? CM_OFF / 100 : flash ? FLASH_OFF / 100 : 0.5;
   const prices = (Object.keys(STEP_SIZES) as StepId[]).map((st) => getEntry(st, "prime", "match-trader", STEP_SIZES[st][0])?.priceOld ?? Infinity);
   return Math.round(Math.min(...prices) * (1 - off));
 }
@@ -655,6 +655,7 @@ function HalloweenBannerDecor({ animate }: { animate: boolean }) {
 /** Halloween uses its own animated bar; otherwise the regular promo banner. */
 function PromoSlot() {
   const { compact } = useContext(HeaderModeContext);
+  if (NO_PROMO) return null;
   if (isHalloweenLive()) return <HalloweenPromoBar compact={compact} />;
   if (isDiwaliLive()) return (<><DiwaliPromoBar /><GiftStrip /></>);
   if (BOGO_ON) return bogoBarV3On() ? <BogoBarV3 end={BOGO_COUNTDOWN_TO} /> : <PromoBanner />;
