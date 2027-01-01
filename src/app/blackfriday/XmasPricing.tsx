@@ -119,8 +119,8 @@ function rules(step: StepId, plan: PlanId, e: PricingEntry): { key: B[]; rest: B
 /** Christmas pricing table (test), in the same style as the FYT 7 landing page table. */
 export function XmasPricing() {
   const [step, setStep] = useState<StepId>("2-Step");
-  // During the 24-hour 60% flash: 200K 2-Step Pro pre-selected, then back to 100K.
-  const [size, setSize] = useState(() => (Date.now() < Date.parse(CM_FLASH.end) ? 200000 : 100000));
+  // Opens on 2-Step Prime 200K, Match-Trader.
+  const [size, setSize] = useState(200000);
   const [platform, setPlatform] = useState<PlatformId>("match-trader");
   const [plan, setPlan] = useState<PlanId>("prime");
   const [open, setOpen] = useState(false);
@@ -129,7 +129,7 @@ export function XmasPricing() {
   const sale = useLeft(CM_COUNTDOWN_TO);
   const copy = () => { try { void navigator.clipboard.writeText(CM_CODE); } catch { /* ignore */ } setCopied(true); window.setTimeout(() => setCopied(false), 1500); };
   const sizes = STEP_SIZES[step];
-  const sz = sizes.includes(size) ? size : sizes[sizes.length > 3 ? 3 : 0];
+  const sz = sizes.includes(size) ? size : sizes[sizes.length - 1]; // Instant has no 200K: show its largest, 100K
   const get = cmGetFor(sz);
   const plans = STEP_PLANS[step];
   const planId = plans.some((p) => p.id === plan) ? plan : plans[0].id;
