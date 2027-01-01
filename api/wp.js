@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const PAGES = ["contact","facts","cart","blog","best-prop-firm-for-beginners","how-to-verify-prop-firm-payouts","download",
-  "join-discord-community","payment-failed","terms-of-services","privacy-policy","refund_returns","risk-disclosure"];
+  "join-discord-community","payment-failed","terms-of-services","privacy-policy","refund_returns","risk-disclosure","faq"];
 
 export default async function handler(req, res) {
   const url = new URL(req.url, "http://x");
