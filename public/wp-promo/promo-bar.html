@@ -362,6 +362,15 @@
  #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-cta .fyt-ny27-icon{display:none}
 }
 
+/* WORDPRESS PAGES ONLY.
+   1. Old offers hidden on 1 Jan 2027: the Summer40 strip in the saved header (new_header), and the two Black Friday boxes in the blog layout.
+      Take a line out to show that box again, for example once it holds a new offer. */
+header.elementor-17923 .elementor-element-c700e86,#fyt4wrap{display:none!important}
+.fyt-blog-toc-promo,.fyt-blog-offer-holder{display:none!important}
+/* 2. The logo and menu always sit right under this bar, full or thin, whichever of the two loads first. */
+header.elementor-location-header{position:sticky;top:var(--fyt-ny27-h,0px);z-index:999}
+header.elementor-location-header .elementor-sticky--active{top:var(--fyt-ny27-h,0px)!important}
+
 /* Ended state retains the mascots and a link to the challenges. */
 #fyt-ny27-bar.fyt-ny27-paused,#fyt-ny27-bar.fyt-ny27-paused *,#fyt-ny27-bar.fyt-ny27-paused *::before,#fyt-ny27-bar.fyt-ny27-paused *::after{animation-play-state:paused!important}
 
