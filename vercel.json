@@ -1,5 +1,17 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
+    {
+      "source": "/wp-test/:page",
+      "destination": "/api/wp?p=:page"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "functions": {
+    "api/wp.js": {
+      "includeFiles": "public/wp-promo/promo-bar.html"
+    }
+  }
 }
