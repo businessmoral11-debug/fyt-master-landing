@@ -32,6 +32,15 @@ export default async function handler(req, res) {
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     return res.end(out.join("\n\n").slice(0, 40000));
   }
+  if (raw === "info2") {
+    const out = ["len " + html.length], i = html.indexOf("BLACKFRIDAY");
+    out.push("SIDE " + html.slice(i - 1500, i + 500));
+    for (const m of html.matchAll(/ny27|wp-promo|react-home\/|fyt_block|fyt-loader/gi)) out.push("L@" + m.index + " " + html.slice(Math.max(0, m.index - 250), m.index + 350));
+    const css = html.replace(/<script[\s\S]*?<\/script>/g, "");
+    for (const m of css.matchAll(/[^{}<>]{0,160}\{[^{}]{0,400}\}/g)) if (/(^|[\s,}])(html|body)\b[^{]*\{[^}]*overflow/.test(m[0]) || /(mobile-menu|menu-overlay|sticky-menu|fyt4wrap|scroll_change|promo-container|promo-hamburger)[^{]*\{[^}]*(position|top|z-index|height|margin|display)/.test(m[0])) out.push("CSS " + m[0].trim());
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    return res.end([...new Set(out)].join("\n\n").slice(0, 24000));
+  }
   if (raw) { res.setHeader("Content-Type", "text/plain; charset=utf-8"); res.setHeader("X-Bar", start + ":" + end);
     const from = Number(raw) || 0; return res.end("status " + r.status + " len " + html.length + " bar " + start + ":" + end + "\n" + html.slice(from, from + 60000)); }
   if (!old) {
