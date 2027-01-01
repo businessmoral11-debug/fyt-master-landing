@@ -16,7 +16,7 @@ import { GiftLine } from "@/app/diwali/GiftStrip";
 import { BlackFridayOffer } from "@/app/blackfriday/BlackFridayOffer";
 import { BlackFridaySummary } from "@/app/blackfriday/BlackFridaySummary";
 import { useBfTiers, useFlash } from "@/app/data/flash";
-import { CM_OFF, CM_ON, sizeTier } from "@/app/data/cybermonday";
+import { CM_OFF, CM_ON, NO_PROMO, sizeTier } from "@/app/data/cybermonday";
 import { NY_ON } from "@/app/data/newyear";
 import { BOGO_ON } from "@/app/data/bogo";
 import { XmasPricing } from "@/app/blackfriday/XmasPricing";
@@ -2039,5 +2039,5 @@ function ChallengePricingOriginal({ heading }: { heading?: ReactNode }) {
 
 
 export function ChallengePricing({ heading }: { heading?: ReactNode }) {
-  return CM_ON ? <XmasPricing /> : <ChallengePricingOriginal heading={heading} />;
+  return CM_ON || NO_PROMO ? <XmasPricing /> : <ChallengePricingOriginal heading={heading} />;
 }

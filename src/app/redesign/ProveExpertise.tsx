@@ -1,6 +1,6 @@
 import { useRef, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { CM_ON } from "@/app/data/cybermonday";
+import { CM_ON, NO_PROMO } from "@/app/data/cybermonday";
 import { C, Eyebrow, Reveal, Section, WordsReveal, staggerChild, staggerParent, useShimmer } from "./ui";
 
 /**
@@ -62,7 +62,7 @@ function StrikeText({ children, delay = 0 }: { children: ReactNode; delay?: numb
 export function ProveYourExpertise() {
   const reduce = useReducedMotion();
   const [titleRef, shimmer] = useShimmer<HTMLHeadingElement>();
-  const dk = CM_ON;
+  const dk = CM_ON || NO_PROMO;
   return (
     <Section tone={dk ? "dark" : "light"}>
       <div className="flex flex-col items-center gap-[16px] text-center">

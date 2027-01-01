@@ -1,4 +1,4 @@
-import { CM_END, CM_ON } from "@/app/data/cybermonday";
+import { CM_END, CM_ON, NO_PROMO } from "@/app/data/cybermonday";
 
 /**
  * BOGO35 (back after Cyber Monday): 35% off + Buy 1 Get 1 (1 free same-size bonus account)
@@ -25,6 +25,7 @@ function readPreview(): boolean {
 }
 
 function computeOn(): boolean {
+  if (NO_PROMO) return false;
   if (typeof window === "undefined") return false;
   if (Date.now() >= new Date(BOGO_START).getTime()) return true;
   return readPreview();

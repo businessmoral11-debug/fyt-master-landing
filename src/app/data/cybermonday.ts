@@ -12,6 +12,11 @@ import { NY_CODE, NY_COUNTDOWN_TO, NY_OFF, NY_ON } from "@/app/data/newyear";
  *  "preview"  only a browser that opened the site once with ?cm=1 (?cm=off turns it off again)
  *  "live"     everyone between CM_START and CM_END (preview browsers see it any time before CM_END)
  */
+/**
+ * No promo running (Tushar, 1 Jan 2027): no bar, no code in any link, normal prices everywhere.
+ * It ends by itself when the New Year offer starts (newyear.ts).
+ */
+export const NO_PROMO: boolean = !NY_ON;
 export const CM_MODE: "off" | "preview" | "live" = "live";
 /** XMAS until the New Year offer starts, then the New Year code. */
 export const CM_CODE = NY_ON ? NY_CODE : "XMAS";
@@ -63,7 +68,7 @@ function readPreview(): boolean {
 }
 
 function computeOn(): boolean {
-  if (CM_MODE === "off" || typeof window === "undefined") return false;
+  if (NO_PROMO || CM_MODE === "off" || typeof window === "undefined") return false;
   const now = Date.now();
   const end = new Date(CM_END).getTime();
   if (now >= end) return false;
