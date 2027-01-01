@@ -11,7 +11,7 @@
   ],
   "functions": {
     "api/wp.js": {
-      "includeFiles": "public/wp-promo/promo-bar.html"
+      "includeFiles": "{public/wp-promo/promo-bar.html,api/old-bar.html}"
     }
   }
 }

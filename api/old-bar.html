@@ -1,0 +1,984 @@
+<!-- FYT New Year 2027 top bar. Paste the entire snippet once.
+     Edit CONFIG at the top of the <script> below. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&display=swap">
+<style>
+
+#fyt-ny27-bar,#fyt-ny27-bar *,#fyt-ny27-bar *::before,#fyt-ny27-bar *::after{box-sizing:border-box;margin:0;padding:0}
+#fyt-ny27-bar,#fyt-ny27-bar *{font-family:'Unbounded',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;font-weight:700;letter-spacing:0}
+#fyt-ny27-bar [hidden]{display:none!important}
+#fyt-ny27-bar{position:relative;z-index:99990;width:100%;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#19172e 0%,#100f20 55%,#0a0c16 100%);color:#fff;font-size:13px;line-height:1.2;text-align:left;text-transform:none;-webkit-font-smoothing:antialiased;box-shadow:0 10px 30px rgba(0,0,0,.45),0 1px 0 rgba(214,230,255,.28)}
+#fyt-ny27-bar.fyt-ny27-fixed{position:fixed;top:0;left:0;right:0}
+#fyt-ny27-bar.fyt-ny27-sticky{position:sticky;top:0}
+#fyt-ny27-bar svg{display:block;overflow:visible}
+#fyt-ny27-bar .fyt-ny27-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+#fyt-ny27-bar .fyt-ny27-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#fyt-ny27-bar button,#fyt-ny27-bar a{-webkit-tap-highlight-color:transparent;cursor:pointer;text-decoration:none}
+#fyt-ny27-bar button:focus-visible,#fyt-ny27-bar a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Midnight base and slow aurora, adapted from the Christmas bar. */
+#fyt-ny27-bar .fyt-ny27-decor{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#fyt-ny27-bar .fyt-ny27-glow{position:absolute;top:-140%;height:380%;width:55%;left:0;will-change:transform}
+#fyt-ny27-bar .fyt-ny27-glowa{background:radial-gradient(closest-side,rgba(139,76,235,.43),rgba(100,55,190,.12) 58%,transparent);animation:fyt-ny27-auroraa 18s ease-in-out infinite alternate}
+#fyt-ny27-bar .fyt-ny27-glowb{background:radial-gradient(closest-side,rgba(39,121,255,.40),rgba(21,96,255,.10) 58%,transparent);animation:fyt-ny27-aurorab 22s ease-in-out infinite alternate}
+#fyt-ny27-bar .fyt-ny27-vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.045),transparent 35%,rgba(0,0,0,.24))}
+@keyframes fyt-ny27-auroraa{0%{transform:translate3d(-35%,0,0);opacity:.7}100%{transform:translate3d(130%,0,0);opacity:1}}
+@keyframes fyt-ny27-aurorab{0%{transform:translate3d(150%,0,0);opacity:.7}100%{transform:translate3d(-20%,0,0);opacity:1}}
+#fyt-ny27-bar .fyt-ny27-edge{position:absolute;left:0;right:0;bottom:0;height:2px;z-index:9;overflow:hidden;background:linear-gradient(90deg,transparent,rgba(233,196,106,.8) 20%,rgba(255,105,199,.7) 50%,rgba(233,196,106,.8) 80%,transparent);pointer-events:none}
+#fyt-ny27-bar .fyt-ny27-edge i{position:absolute;top:0;bottom:0;left:0;width:22%;background:linear-gradient(90deg,transparent,#fff6d6,transparent);animation:fyt-ny27-edge 6s ease-in-out infinite}
+@keyframes fyt-ny27-edge{0%{transform:translate3d(-120%,0,0)}60%,100%{transform:translate3d(520%,0,0)}}
+
+/* Multicolour party lights and small metallic bunting. */
+#fyt-ny27-bar .fyt-ny27-lights{position:absolute;inset:0 0 auto;height:16px;z-index:5;pointer-events:none}
+#fyt-ny27-bar .fyt-ny27-lights>svg{position:absolute;inset:0;width:100%;height:12px}
+#fyt-ny27-bar .fyt-ny27-bulb{position:absolute;display:block;width:5px;height:7px;margin-left:-2.5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:radial-gradient(circle at 38% 28%,#fff 0 16%,var(--c) 52%);box-shadow:0 0 6px 1px var(--c),0 2px 11px var(--c);transform-origin:50% -2px;animation:fyt-ny27-twinkle 3.2s ease-in-out infinite}
+#fyt-ny27-bar .fyt-ny27-bulb::before{content:"";position:absolute;left:1px;top:-2px;width:3px;height:2px;background:#b9b3c5}
+#fyt-ny27-bar .fyt-ny27-pennant{position:absolute;width:9px;height:9px;margin-left:-4.5px;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(90deg,var(--c),#fff1cf,var(--c));opacity:.8;transform-origin:50% 0;animation:fyt-ny27-pennant 3.6s ease-in-out infinite alternate}
+@keyframes fyt-ny27-twinkle{0%,100%{opacity:.4;transform:rotate(-7deg)}45%,60%{opacity:1;transform:rotate(7deg)}}
+@keyframes fyt-ny27-pennant{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+
+/* Fireworks stay behind the offer and controls. */
+#fyt-ny27-bar .fyt-ny27-fw{position:absolute;width:0;height:0;z-index:2}
+#fyt-ny27-bar .fyt-ny27-fwinner{position:absolute;left:0;top:0;transform:scale(var(--scale,1))}
+#fyt-ny27-bar .fyt-ny27-flash{position:absolute;left:-36px;top:-36px;width:72px;height:72px;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:0;animation:fyt-ny27-flash 8s ease-out infinite}
+#fyt-ny27-bar .fyt-ny27-ray{position:absolute;left:0;top:-1.1px;width:12px;height:2.6px;border-radius:3px;transform-origin:left center;background:linear-gradient(90deg,transparent,var(--c) 65%,#fff);opacity:0;animation:fyt-ny27-ray 8s cubic-bezier(.15,.7,.4,1) infinite}
+#fyt-ny27-bar .fyt-ny27-ember{position:absolute;left:-1.5px;top:-1.5px;width:3px;height:3px;border-radius:50%;background:var(--c);box-shadow:0 0 4px var(--c);opacity:0;animation:fyt-ny27-ember 8s ease-out infinite}
+@keyframes fyt-ny27-flash{0%{opacity:0;transform:scale(.25)}3%{opacity:.48;transform:scale(.8)}13%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes fyt-ny27-ray{
+ 0%{opacity:0;transform:rotate(var(--a)) translateX(3px) scaleX(.2)}
+ 2%{opacity:1}
+ 9%{opacity:1;transform:rotate(var(--a)) translateX(calc(var(--d) * .8)) scaleX(1)}
+ 20%{opacity:.95;transform:rotate(var(--a)) translateX(var(--d)) scaleX(.45)}
+ 31%,100%{opacity:0;transform:rotate(var(--a)) translateX(calc(var(--d) * 1.06)) scaleX(.15)}
+}
+@keyframes fyt-ny27-ember{
+ 0%,3%{opacity:0;transform:translate(0,0) scale(.4)}
+ 8%{opacity:1;transform:translate(calc(var(--x) * .7),calc(var(--y) * .7)) scale(1)}
+ 17%{opacity:.95;transform:translate(var(--x),var(--y)) scale(.7)}
+ 21%{opacity:.45;transform:translate(var(--x),calc(var(--y) + 4px)) scale(1)}
+ 25%{opacity:.85}
+ 33%,100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 14px)) scale(.2)}
+}
+#fyt-ny27-bar .fyt-ny27-soft{opacity:.82}
+#fyt-ny27-bar .fyt-ny27-behindoffer{opacity:.38}
+
+#fyt-ny27-bar .fyt-ny27-confetti{position:absolute;top:-8px;width:4px;height:7px;border-radius:1px;opacity:0;animation:fyt-ny27-confetti var(--dur,6s) linear infinite}
+#fyt-ny27-bar .fyt-ny27-confetti:nth-child(3n){width:4px;height:4px;border-radius:50%}
+@keyframes fyt-ny27-confetti{
+ 0%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}
+ 10%{opacity:.72}
+ 85%{opacity:.6}
+ 100%{opacity:0;transform:translate3d(var(--dx),112px,0) rotate(540deg) scaleX(.3)}
+}
+#fyt-ny27-bar .fyt-ny27-starfield{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff2cc;box-shadow:0 0 5px #fff2cc;opacity:.4;animation:fyt-ny27-star 2.8s ease-in-out infinite}
+@keyframes fyt-ny27-star{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:.85;transform:scale(1)}}
+
+/* Main content is a single set of controls at every width. */
+#fyt-ny27-bar .fyt-ny27-inner{position:relative;z-index:4;max-width:1250px;min-height:92px;margin:0 auto;padding:19px 20px 6px;display:flex;align-items:center;justify-content:center;gap:24px}
+#fyt-ny27-bar .fyt-ny27-mascots{display:flex;align-items:center;flex:none;gap:0;animation:fyt-ny27-enter .8s cubic-bezier(.2,.8,.2,1) backwards}
+#fyt-ny27-bar .fyt-ny27-champagne{width:75px;height:65px;flex:none}
+#fyt-ny27-bar .fyt-ny27-disco{width:44px;height:56px;flex:none;margin-right:2px;align-self:center}
+#fyt-ny27-bar .fyt-ny27-glass{transform-box:fill-box;transform-origin:50% 90%}
+#fyt-ny27-bar .fyt-ny27-glassl{animation:fyt-ny27-toastl 3.2s ease-in-out infinite}
+#fyt-ny27-bar .fyt-ny27-glassr{animation:fyt-ny27-toastr 3.2s ease-in-out infinite}
+@keyframes fyt-ny27-toastl{0%,100%{transform:translateX(-2px) rotate(-6deg)}25%{transform:translateX(1px) rotate(3deg)}32%{transform:translateX(-1px) rotate(-1deg)}40%{transform:translateX(1px) rotate(2deg)}60%{transform:translateX(-2px) rotate(-6deg)}}
+@keyframes fyt-ny27-toastr{0%,100%{transform:translateX(2px) rotate(6deg)}25%{transform:translateX(-1px) rotate(-3deg)}32%{transform:translateX(1px) rotate(1deg)}40%{transform:translateX(-1px) rotate(-2deg)}60%{transform:translateX(2px) rotate(6deg)}}
+#fyt-ny27-bar .fyt-ny27-bub{animation:fyt-ny27-bubble 1.6s ease-in infinite}
+#fyt-ny27-bar .fyt-ny27-bub2{animation-delay:-.8s}
+@keyframes fyt-ny27-bubble{0%{opacity:0;transform:translateY(4px)}25%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+#fyt-ny27-bar .fyt-ny27-risebubs circle{animation:fyt-ny27-risebubble 2.4s ease-out infinite}
+#fyt-ny27-bar .fyt-ny27-risebubs circle:nth-child(2){animation-delay:-1.2s}
+#fyt-ny27-bar .fyt-ny27-risebubs circle:nth-child(3){animation-delay:-.6s}
+@keyframes fyt-ny27-risebubble{0%{opacity:0;transform:translateY(8px)}25%{opacity:.9}100%{opacity:0;transform:translateY(-20px)}}
+#fyt-ny27-bar .fyt-ny27-clink,#fyt-ny27-bar .fyt-ny27-glint{transform-box:fill-box;transform-origin:center}
+#fyt-ny27-bar .fyt-ny27-clink{animation:fyt-ny27-clink 3.2s ease-out infinite}
+@keyframes fyt-ny27-clink{0%,17%{opacity:.25;transform:scale(.45) rotate(0)}26%,34%{opacity:1;transform:scale(1.2) rotate(45deg)}50%,100%{opacity:.25;transform:scale(.45) rotate(90deg)}}
+#fyt-ny27-bar .fyt-ny27-clinkline{animation:fyt-ny27-clinkline 3.2s ease-out infinite}
+@keyframes fyt-ny27-clinkline{0%,17%,50%,100%{opacity:0}26%,34%{opacity:1}}
+#fyt-ny27-bar .fyt-ny27-discoswing{transform-box:view-box;transform-origin:32px 0;animation:fyt-ny27-swing 4.8s ease-in-out infinite alternate}
+@keyframes fyt-ny27-swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+#fyt-ny27-bar .fyt-ny27-discospin{animation:fyt-ny27-discospin 3.2s linear infinite}
+@keyframes fyt-ny27-discospin{from{transform:translateX(0)}to{transform:translateX(-32px)}}
+#fyt-ny27-bar .fyt-ny27-glint{animation:fyt-ny27-glint 2.4s ease-in-out infinite}
+#fyt-ny27-bar .fyt-ny27-glintlate{animation-delay:-1.2s}
+@keyframes fyt-ny27-glint{0%,100%{opacity:.2;transform:scale(.35) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+#fyt-ny27-bar .fyt-ny27-message{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;animation:fyt-ny27-enter .8s .08s cubic-bezier(.2,.8,.2,1) backwards}
+#fyt-ny27-bar .fyt-ny27-eyebrow{display:flex;align-items:center;justify-content:center;gap:7px;color:#f6d98d;font-size:9px;line-height:1;text-transform:uppercase;white-space:nowrap}
+#fyt-ny27-bar .fyt-ny27-yearlabel{letter-spacing:.14em!important}
+#fyt-ny27-bar .fyt-ny27-yearnum{position:relative;display:inline-flex;color:#fff;font-size:11px;line-height:1}
+#fyt-ny27-bar .fyt-ny27-roll{display:block;height:14px;overflow:hidden;clip-path:inset(0)}
+#fyt-ny27-bar .fyt-ny27-rolltrack{display:flex;flex-direction:column;animation:fyt-ny27-roll 6s cubic-bezier(.2,.8,.2,1) infinite}
+#fyt-ny27-bar .fyt-ny27-rolltrack>span{display:block;height:14px;line-height:14px;flex:none}
+@keyframes fyt-ny27-roll{0%{transform:translateY(0)}8%{transform:translateY(-36%); }12%,91%{transform:translateY(-33.3333%)}96%,100%{transform:translateY(-66.6667%)}}
+#fyt-ny27-bar .fyt-ny27-yearspark{position:absolute;right:-12px;top:-3px;width:10px;height:10px;background:#fff1ad;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,36% 64%,0 50%,36% 36%);opacity:0;animation:fyt-ny27-yearglint 6s ease-out infinite}
+@keyframes fyt-ny27-yearglint{0%,8%{opacity:0;transform:scale(.2) rotate(0)}12%{opacity:1;transform:scale(1.4) rotate(45deg)}23%,100%{opacity:0;transform:scale(.2) rotate(100deg)}}
+#fyt-ny27-bar .fyt-ny27-divider{width:3px;height:3px;border-radius:50%;background:#c6b6e8;margin:0 2px}
+#fyt-ny27-bar .fyt-ny27-subcopy{display:block;color:#e3dcf2;text-transform:none;letter-spacing:.03em!important}
+#fyt-ny27-bar .fyt-ny27-headline{filter:drop-shadow(0 1px 2px rgba(5,4,16,.85));display:flex;align-items:baseline;justify-content:center;white-space:nowrap;font-size:27px;line-height:1.15;gap:0;text-transform:uppercase;color:#fff;letter-spacing:-.025em!important}
+#fyt-ny27-bar .fyt-ny27-highlight{background:linear-gradient(180deg,#fff5cb 0%,#f5d580 45%,#e3ad43 100%);-webkit-background-clip:text;background-clip:text;color:#f1ce78;-webkit-text-fill-color:transparent}
+#fyt-ny27-bar .fyt-ny27-offword{margin-left:.22em;font-size:.57em;letter-spacing:.01em!important;color:#fff}
+#fyt-ny27-bar .fyt-ny27-plus{display:inline-flex;align-items:center;align-self:center;margin:0 .4em;color:#f1ce78}
+#fyt-ny27-bar .fyt-ny27-plus:has(i){font-size:0}
+#fyt-ny27-bar .fyt-ny27-plus{margin:0 13px}
+#fyt-ny27-bar .fyt-ny27-getthree{margin-left:.22em}
+#fyt-ny27-bar .fyt-ny27-offword{margin-left:.35em}
+#fyt-ny27-bar .fyt-ny27-plus::before{content:"";display:block;width:.26em;height:.26em}
+#fyt-ny27-bar .fyt-ny27-plus i{display:block;width:7px;height:7px;background:linear-gradient(135deg,#fff3c4,#d9a94a);box-shadow:0 0 8px rgba(233,196,106,.6);transform:rotate(45deg);animation:fyt-ny27-diamond 6.4s ease-in-out infinite}
+@keyframes fyt-ny27-diamond{0%,38%{transform:rotate(45deg) scale(1)}46%{transform:rotate(225deg) scale(1.4)}56%,100%{transform:rotate(225deg) scale(1)}}
+#fyt-ny27-bar .fyt-ny27-getthree{display:inline-block;animation:fyt-ny27-pop 6.4s 0s ease-in-out infinite}
+@keyframes fyt-ny27-pop{0%,38%,56%,100%{transform:scale(1)}46%{transform:scale(1.08) rotate(-2deg)}}
+
+#fyt-ny27-bar .fyt-ny27-controls{display:flex;align-items:center;gap:16px;flex:none;animation:fyt-ny27-enter .8s .16s cubic-bezier(.2,.8,.2,1) backwards}
+#fyt-ny27-bar .fyt-ny27-code{position:relative;flex:none;display:flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 16px 0 20px;border:0;border-radius:99px;background:linear-gradient(180deg,rgba(40,36,67,.94),rgba(20,18,39,.94));box-shadow:inset 0 0 0 1px rgba(233,196,106,.7),0 6px 16px rgba(0,0,0,.35);color:#fff;white-space:nowrap;transition:transform .2s}
+#fyt-ny27-bar .fyt-ny27-code:hover{transform:translateY(-1px)}
+#fyt-ny27-bar .fyt-ny27-code:active,#fyt-ny27-bar .fyt-ny27-cta:active{transform:scale(.97)}
+#fyt-ny27-bar .fyt-ny27-codelabel{font-size:8px;letter-spacing:.16em!important;text-transform:uppercase;color:#e5deef}
+#fyt-ny27-bar .fyt-ny27-codevalue{font-size:17px;line-height:1;letter-spacing:.035em!important;background:linear-gradient(180deg,#fff5cb,#efc765);-webkit-background-clip:text;background-clip:text;color:#f1ce78;-webkit-text-fill-color:transparent}
+#fyt-ny27-bar .fyt-ny27-icon{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fyt-ny27-bar .fyt-ny27-copyicon{color:#f6d98d}
+#fyt-ny27-bar .fyt-ny27-codepulse{position:absolute;inset:-2px;border:1px solid #ffe5a0;border-radius:99px;pointer-events:none;opacity:0;animation:fyt-ny27-codepulse 3.2s ease-out infinite}
+@keyframes fyt-ny27-codepulse{0%,55%{opacity:0;transform:scale(1)}65%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.07,1.18)}}
+#fyt-ny27-bar .fyt-ny27-hat{position:absolute;z-index:3;left:-17px;top:-12px;width:27px;height:28px;transform:rotate(-25deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+#fyt-ny27-bar .fyt-ny27-hatmove{transform-box:fill-box;transform-origin:50% 100%;animation:fyt-ny27-hat 6.4s ease-in-out infinite}
+@keyframes fyt-ny27-hat{0%,8%,30%,100%{transform:rotate(0)}12%{transform:rotate(-14deg)}16%{transform:rotate(11deg)}20%{transform:rotate(-7deg)}24%{transform:rotate(4deg)}}
+#fyt-ny27-bar .fyt-ny27-copystate{display:none;position:absolute;inset:0;z-index:2;align-items:center;justify-content:center;gap:5px;border-radius:99px;background:linear-gradient(180deg,#fff1be,#e9c46a);color:#1a1405;font-size:11px}
+#fyt-ny27-bar .fyt-ny27-copied .fyt-ny27-copydone{display:flex;animation:fyt-ny27-confirm .2s ease-out}
+#fyt-ny27-bar .fyt-ny27-copyfailed .fyt-ny27-copyfail{display:flex}
+#fyt-ny27-bar .fyt-ny27-copied .fyt-ny27-codevalue,#fyt-ny27-bar .fyt-ny27-copied .fyt-ny27-codelabel,#fyt-ny27-bar .fyt-ny27-copied .fyt-ny27-copyicon,
+#fyt-ny27-bar .fyt-ny27-copyfailed .fyt-ny27-codevalue,#fyt-ny27-bar .fyt-ny27-copyfailed .fyt-ny27-codelabel,#fyt-ny27-bar .fyt-ny27-copyfailed .fyt-ny27-copyicon{visibility:hidden}
+@keyframes fyt-ny27-confirm{from{transform:scale(.96)}to{transform:scale(1)}}
+
+#fyt-ny27-bar .fyt-ny27-timer{display:flex;align-items:center;flex:none}
+#fyt-ny27-bar .fyt-ny27-units{display:flex;align-items:center;gap:4px}
+#fyt-ny27-bar .fyt-ny27-unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:36px;height:42px;padding:0 3px;border-radius:10px;background:linear-gradient(180deg,#a52a9c 0%,#8126a5 55%,#58249a 100%);box-shadow:inset 0 0 0 1px rgba(255,185,243,.38),inset 0 1px 0 rgba(255,255,255,.3),0 4px 14px rgba(155,55,220,.35)}
+#fyt-ny27-bar .fyt-ny27-digit{display:block;font-size:16px;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+#fyt-ny27-bar .fyt-ny27-unitlabel{display:block;font-size:7px;line-height:1;letter-spacing:.06em!important;text-transform:uppercase;color:#fff}
+#fyt-ny27-bar .fyt-ny27-colon{font-size:15px;line-height:1;color:#f5d9ff}
+#fyt-ny27-bar .fyt-ny27-tick{animation:fyt-ny27-tick .3s ease-out}
+@keyframes fyt-ny27-tick{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+
+#fyt-ny27-bar .fyt-ny27-ctaw{position:relative;display:flex;flex:none;animation:fyt-ny27-enter .8s .24s cubic-bezier(.2,.8,.2,1) backwards}
+#fyt-ny27-bar .fyt-ny27-cta{position:relative;z-index:1;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 21px;border-radius:99px;white-space:nowrap;font-size:13px;line-height:1;color:#1b1304;background:linear-gradient(180deg,#fff3c4 0%,#f1d487 40%,#d9a94a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 6px rgba(150,100,20,.35),0 6px 18px rgba(0,0,0,.4);transition:transform .15s}
+#fyt-ny27-bar .fyt-ny27-cta:hover{transform:translateY(-1px)}
+#fyt-ny27-bar .fyt-ny27-cta::before{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.48),transparent);transform:translateX(-160%) skewX(-20deg);animation:fyt-ny27-shine 3.2s ease-in-out .6s infinite}
+@keyframes fyt-ny27-shine{0%{transform:translateX(-160%) skewX(-20deg)}40%,100%{transform:translateX(420%) skewX(-20deg)}}
+#fyt-ny27-bar .fyt-ny27-arrow{animation:fyt-ny27-nudge 3.2s ease-in-out infinite}
+@keyframes fyt-ny27-nudge{0%,60%,80%,100%{transform:translateX(0)}67%,73%{transform:translateX(3px)}}
+#fyt-ny27-bar .fyt-ny27-halo{position:absolute;inset:-3px;border-radius:99px;border:1.5px solid rgba(233,196,106,.8);pointer-events:none;animation:fyt-ny27-halo 3.2s ease-out infinite}
+@keyframes fyt-ny27-halo{0%{transform:scale(1);opacity:.7}60%,100%{transform:scale(1.08,1.22);opacity:0}}
+#fyt-ny27-bar .fyt-ny27-shortcta{display:none}
+@keyframes fyt-ny27-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* A small plane tows the new year along the upper lane, exits and returns. */
+#fyt-ny27-bar .fyt-ny27-flight{position:absolute;z-index:3;left:0;top:3px;width:136px;pointer-events:none;animation:fyt-ny27-flight 12s linear infinite}
+#fyt-ny27-bar .fyt-ny27-flightbob{display:flex;align-items:center;animation:fyt-ny27-flybob 1.4s ease-in-out infinite alternate}
+#fyt-ny27-bar .fyt-ny27-banner{display:flex;align-items:center;justify-content:center;width:44px;height:13px;background:linear-gradient(90deg,#b833a0,#7040bf);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,8% 50%);color:#fff;font-size:9px;line-height:1;padding-left:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+#fyt-ny27-bar .fyt-ny27-plane{width:62px;height:18px;flex:none}
+#fyt-ny27-bar .fyt-ny27-rocket{display:none;width:90px;height:14px}
+#fyt-ny27-bar .fyt-ny27-rocket svg{width:100%;height:100%}
+#fyt-ny27-bar .fyt-ny27-prop{transform-box:fill-box;transform-origin:center;animation:fyt-ny27-prop .16s linear infinite alternate}
+@keyframes fyt-ny27-prop{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@keyframes fyt-ny27-flybobtab{from{transform:translateY(-1px) scale(.65)}to{transform:translateY(1px) scale(.65)}}
+@keyframes fyt-ny27-flybob{from{transform:translateY(-1px) rotate(-2deg)}to{transform:translateY(1px) rotate(1deg)}}
+@keyframes fyt-ny27-flight{0%{transform:translate3d(-150px,2px,0)}72%{transform:translate3d(100vw,-1px,0)}73%,100%{transform:translate3d(calc(100vw + 20px),0,0)}}
+
+/* Extra mascots appear only where the outer edges have room. */
+#fyt-ny27-bar .fyt-ny27-edgeart{display:none;position:absolute;z-index:2;pointer-events:none}
+#fyt-ny27-bar .fyt-ny27-leftart{width:88px;height:76px;left:max(18px,calc((100% - 1250px)/2 - 110px));bottom:7px}
+#fyt-ny27-bar .fyt-ny27-balloons{width:90px;height:86px;right:max(18px,calc((100% - 1250px)/2 - 110px));top:5px}
+#fyt-ny27-bar .fyt-ny27-balloons svg{width:100%;height:100%}
+#fyt-ny27-bar .fyt-ny27-popper{transform-box:fill-box;transform-origin:15% 90%;animation:fyt-ny27-popper 3.2s ease-out infinite}
+#fyt-ny27-bar .fyt-ny27-popbits{transform-box:fill-box;transform-origin:15% 85%;animation:fyt-ny27-popbits 3.2s ease-out infinite}
+@keyframes fyt-ny27-popper{0%,60%,100%{transform:rotate(0) scale(1)}8%{transform:rotate(-8deg) scale(1.06,.94)}18%{transform:rotate(3deg) scale(1)}}
+@keyframes fyt-ny27-popbits{0%{opacity:0;transform:scale(.2)}12%{opacity:1;transform:scale(1.08)}25%{opacity:1;transform:scale(1)}70%{opacity:.8;transform:translateY(3px)}90%,100%{opacity:0;transform:translateY(8px)}}
+#fyt-ny27-bar .fyt-ny27-balloon{animation:fyt-ny27-bob 3.8s ease-in-out infinite alternate}
+#fyt-ny27-bar .fyt-ny27-balloon2{animation-delay:-1.8s}
+@keyframes fyt-ny27-bob{from{transform:translateY(2px) rotate(-2deg)}to{transform:translateY(-3px) rotate(2deg)}}
+#fyt-ny27-bar .fyt-ny27-balloontext{position:absolute;left:12px;right:12px;top:49px;text-align:center;padding:4px 2px;border-radius:99px;background:#17132d;border:1px solid rgba(255,224,145,.75);color:#ffe7a6;font-size:12px;line-height:1;animation:fyt-ny27-bob 3.8s ease-in-out infinite alternate}
+@media(min-width:1500px){#fyt-ny27-bar .fyt-ny27-edgeart{display:block}}
+
+/* Wide desktop: a little more room for the illustrations. */
+@media(min-width:1440px){
+ #fyt-ny27-bar .fyt-ny27-inner{gap:30px}
+ #fyt-ny27-bar .fyt-ny27-headline{font-size:30px}
+ #fyt-ny27-bar .fyt-ny27-champagne{width:82px;height:68px}
+}
+@media(max-width:1279px) and (min-width:1000px){
+ #fyt-ny27-bar .fyt-ny27-inner{gap:16px;padding-left:15px;padding-right:15px}
+ #fyt-ny27-bar .fyt-ny27-champagne{width:61px;height:57px}
+ #fyt-ny27-bar .fyt-ny27-disco{width:35px;height:47px}
+ #fyt-ny27-bar .fyt-ny27-headline{font-size:23px}
+ #fyt-ny27-bar .fyt-ny27-controls{gap:12px}
+ #fyt-ny27-bar .fyt-ny27-code{padding:0 12px;gap:7px;height:40px}
+ #fyt-ny27-bar .fyt-ny27-codevalue{font-size:15px}
+ #fyt-ny27-bar .fyt-ny27-unit{min-width:31px;height:39px}
+ #fyt-ny27-bar .fyt-ny27-cta{padding:0 15px;font-size:12px;height:42px}
+}
+@media(max-width:1180px) and (min-width:1000px){
+ #fyt-ny27-bar .fyt-ny27-disco{display:none}
+ #fyt-ny27-bar .fyt-ny27-inner{gap:14px}
+ #fyt-ny27-bar .fyt-ny27-headline{font-size:22px}
+}
+
+@media(max-width:1279px) and (min-width:1000px){#fyt-ny27-bar .fyt-ny27-plus{margin:0 10px}}
+@media(max-width:999px) and (min-width:720px){#fyt-ny27-bar .fyt-ny27-plus{margin:0 10px}}
+@media(max-width:389px){#fyt-ny27-bar .fyt-ny27-plus{margin:0 6px}}
+@media(max-width:359px){#fyt-ny27-bar .fyt-ny27-plus{margin:0 5px}}
+@media(max-width:1099px) and (min-width:1000px){
+ #fyt-ny27-bar .fyt-ny27-inner{gap:12px;padding-left:12px;padding-right:12px}
+ #fyt-ny27-bar .fyt-ny27-champagne{width:55px;height:53px}
+ #fyt-ny27-bar .fyt-ny27-headline{font-size:20px}
+ #fyt-ny27-bar .fyt-ny27-code{padding:0 11px 0 16px;gap:6px}
+ #fyt-ny27-bar .fyt-ny27-codevalue{font-size:14px}
+ #fyt-ny27-bar .fyt-ny27-controls{gap:11px}
+ #fyt-ny27-bar .fyt-ny27-unit{min-width:29px}
+ #fyt-ny27-bar .fyt-ny27-digit{font-size:14px}
+ #fyt-ny27-bar .fyt-ny27-cta{padding:0 14px;font-size:11px}
+}
+/* Compact phones and tablets: mascot | offer / code + countdown | CTA. */
+@media(max-width:999px){
+ #fyt-ny27-bar .fyt-ny27-inner{min-height:76px;padding:13px 20px 7px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"mascot headline cta" "mascot controls cta";column-gap:14px;row-gap:5px;max-width:none}
+ #fyt-ny27-bar .fyt-ny27-mascots{grid-area:mascot;align-self:center}
+ #fyt-ny27-bar .fyt-ny27-disco{display:none}
+ #fyt-ny27-bar .fyt-ny27-champagne{width:53px;height:49px}
+ #fyt-ny27-bar .fyt-ny27-message{display:contents}
+ #fyt-ny27-bar .fyt-ny27-eyebrow{display:none}
+ #fyt-ny27-bar .fyt-ny27-headline{grid-area:headline;font-size:19px;line-height:1.15;min-width:0}
+ #fyt-ny27-bar .fyt-ny27-controls{grid-area:controls;justify-content:center;gap:10px;min-width:0}
+ #fyt-ny27-bar .fyt-ny27-code{height:24px;padding:0 11px 0 12px;gap:7px}
+ #fyt-ny27-bar .fyt-ny27-codevalue{font-size:11px}
+ #fyt-ny27-bar .fyt-ny27-codelabel{font-size:7px;letter-spacing:.08em!important}
+ #fyt-ny27-bar .fyt-ny27-copyicon{width:12px;height:12px}
+ #fyt-ny27-bar .fyt-ny27-copystate{font-size:9px}
+ #fyt-ny27-bar .fyt-ny27-copystate .fyt-ny27-icon{width:11px;height:11px}
+ #fyt-ny27-bar .fyt-ny27-hat{width:20px;height:21px;left:-11px;top:-8px}
+ #fyt-ny27-bar .fyt-ny27-unit{min-width:27px;height:24px;padding:0 4px;border-radius:7px;gap:0}
+ #fyt-ny27-bar .fyt-ny27-units{gap:3px}
+ #fyt-ny27-bar .fyt-ny27-digit{font-size:12px}
+ #fyt-ny27-bar .fyt-ny27-unitlabel{display:none}
+ #fyt-ny27-bar .fyt-ny27-colon{font-size:11px}
+ #fyt-ny27-bar .fyt-ny27-ctaw{grid-area:cta;align-self:center}
+ #fyt-ny27-bar .fyt-ny27-cta{height:44px;padding:0 17px;font-size:12px}
+ #fyt-ny27-bar .fyt-ny27-flight{top:0;width:136px;transform-origin:left top}
+ #fyt-ny27-bar .fyt-ny27-flight{top:auto;bottom:1px}
+ #fyt-ny27-bar .fyt-ny27-flightbob{display:none}
+ #fyt-ny27-bar .fyt-ny27-rocket{display:block;width:72px;height:11px}
+}
+
+@media(max-width:719px){
+ #fyt-ny27-bar .fyt-ny27-inner{min-height:74px;padding:12px 9px 6px;column-gap:8px;row-gap:5px}
+ #fyt-ny27-bar .fyt-ny27-champagne{width:39px;height:43px}
+ #fyt-ny27-bar .fyt-ny27-headline{font-size:15px}
+ #fyt-ny27-bar .fyt-ny27-plus{margin:0 7px}
+ #fyt-ny27-bar .fyt-ny27-plus i{width:5px;height:5px}
+ #fyt-ny27-bar .fyt-ny27-controls{gap:6px}
+ #fyt-ny27-bar .fyt-ny27-code{height:23px;padding:0 8px 0 9px;gap:5px}
+ #fyt-ny27-bar .fyt-ny27-codelabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #fyt-ny27-bar .fyt-ny27-codevalue{font-size:10.5px;letter-spacing:0!important}
+ #fyt-ny27-bar .fyt-ny27-copyicon{width:11px;height:11px}
+ #fyt-ny27-bar .fyt-ny27-hat{width:17px;height:18px;left:-8px;top:-10px}
+ #fyt-ny27-bar .fyt-ny27-unit{min-width:25px;height:23px;padding:0 3px;border-radius:6px}
+ #fyt-ny27-bar .fyt-ny27-units{gap:2px}
+ #fyt-ny27-bar .fyt-ny27-digit{font-size:11px}
+ #fyt-ny27-bar .fyt-ny27-colon{font-size:10px}
+ #fyt-ny27-bar .fyt-ny27-cta{height:43px;padding:0 12px;gap:5px;font-size:11px}
+ #fyt-ny27-bar .fyt-ny27-cta .fyt-ny27-icon{width:12px;height:12px}
+ #fyt-ny27-bar .fyt-ny27-fullcta{display:none}
+ #fyt-ny27-bar .fyt-ny27-shortcta{display:inline}
+ #fyt-ny27-bar .fyt-ny27-lights{height:12px}
+ #fyt-ny27-bar .fyt-ny27-bulb{width:4px;height:5px;margin-left:-2px}
+ #fyt-ny27-bar .fyt-ny27-pennant{width:6px;height:6px;margin-left:-3px}
+ #fyt-ny27-bar .fyt-ny27-flight{top:auto;bottom:1px}
+ #fyt-ny27-bar .fyt-ny27-rocket{width:72px;height:11px}
+ #fyt-ny27-bar .fyt-ny27-flightbob{display:none}
+ #fyt-ny27-bar .fyt-ny27-rocket{display:block}
+}
+@media(min-width:410px) and (max-width:719px){
+ #fyt-ny27-bar .fyt-ny27-headline{font-size:16px}
+ #fyt-ny27-bar .fyt-ny27-champagne{width:43px;height:44px}
+ #fyt-ny27-bar .fyt-ny27-codevalue{font-size:11px}
+}
+@media(max-width:389px){
+ #fyt-ny27-bar .fyt-ny27-inner{padding-left:7px;padding-right:7px;column-gap:6px}
+ #fyt-ny27-bar .fyt-ny27-champagne{width:33px;height:39px}
+ #fyt-ny27-bar .fyt-ny27-headline{font-size:13.5px}
+ #fyt-ny27-bar .fyt-ny27-controls{gap:5px}
+ #fyt-ny27-bar .fyt-ny27-code{padding:0 6px 0 7px;gap:4px}
+ #fyt-ny27-bar .fyt-ny27-codevalue{font-size:9.5px}
+ #fyt-ny27-bar .fyt-ny27-unit{min-width:23px;padding:0 2px}
+ #fyt-ny27-bar .fyt-ny27-digit{font-size:10px}
+ #fyt-ny27-bar .fyt-ny27-cta{padding:0 10px;font-size:10px;gap:4px}
+}
+@media(max-width:359px){
+ #fyt-ny27-bar .fyt-ny27-headline{font-size:12.5px}
+ #fyt-ny27-bar .fyt-ny27-champagne{width:28px;height:35px}
+ #fyt-ny27-bar .fyt-ny27-controls{gap:4px}
+ #fyt-ny27-bar .fyt-ny27-codevalue{font-size:9px}
+ #fyt-ny27-bar .fyt-ny27-unit{min-width:21px}
+}
+@media(max-width:339px){
+ #fyt-ny27-bar .fyt-ny27-inner{column-gap:4px;padding-left:5px;padding-right:5px}
+ #fyt-ny27-bar .fyt-ny27-champagne{width:24px;height:32px}
+ #fyt-ny27-bar .fyt-ny27-headline{font-size:11.5px}
+ #fyt-ny27-bar .fyt-ny27-code{padding:0 5px;gap:3px}
+ #fyt-ny27-bar .fyt-ny27-codevalue{font-size:8.5px}
+ #fyt-ny27-bar .fyt-ny27-hat{left:-6px;width:14px;height:15px;top:-10px}
+ #fyt-ny27-bar .fyt-ny27-unit{min-width:20px;padding:0 2px}
+ #fyt-ny27-bar .fyt-ny27-digit{font-size:9px}
+ #fyt-ny27-bar .fyt-ny27-cta{padding:0 8px;font-size:9.5px;gap:3px}
+}
+
+/* THIN BAR while the page is scrolled: offer on the left, one slot on the right that takes turns: countdown, then Claim Now. */
+#fyt-ny27-bar .fyt-ny27-slimcta{display:none}
+#fyt-ny27-bar .fyt-ny27-inner{transition:min-height .24s ease}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-inner{display:flex;justify-content:flex-start;align-items:center;gap:0;min-height:50px;padding-top:0;padding-bottom:0}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-mascots,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-eyebrow,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-code,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-lights,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-flight,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-edgeart,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-fw,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-confetti,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-halo{display:none!important}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-message{display:block;animation:none}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-headline{font-size:22px;justify-content:flex-start}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-controls,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-ctaw{position:absolute;right:20px;top:0;bottom:0;display:flex;align-items:center;animation:none;opacity:0;transform:translateY(9px);pointer-events:none;transition:opacity .12s ease,transform .3s ease}
+#fyt-ny27-bar.fyt-ny27-slim.fyt-ny27-showtimer .fyt-ny27-controls,#fyt-ny27-bar.fyt-ny27-slim.fyt-ny27-showcta .fyt-ny27-ctaw{opacity:1;transform:none;transition:opacity .28s ease .1s,transform .3s ease .1s}
+#fyt-ny27-bar.fyt-ny27-slim.fyt-ny27-showcta .fyt-ny27-ctaw{pointer-events:auto}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-unit{flex-direction:row;align-items:center;gap:4px;min-width:0;height:32px;padding:0 9px;border-radius:9px}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-digit{font-size:15px}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-cta{height:34px;padding:0 18px;font-size:13px}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-fullcta,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-shortcta{display:none}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-slimcta{display:inline}
+@media(max-width:719px){
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-inner{min-height:46px}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-headline{font-size:clamp(12px,4.15vw,18px)}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-plus{margin:0 clamp(4px,1.6vw,9px)}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-controls,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-ctaw{right:9px}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-unit{height:26px;padding:0 5px;border-radius:7px}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-digit{font-size:12px}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-cta{height:32px;padding:0 12px;font-size:11px;gap:4px}
+}
+@media(max-width:359px){
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-controls,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-ctaw{right:5px}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-unit{padding:0 3px}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-digit{font-size:11px}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-cta{padding:0 8px;font-size:9.5px}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-cta .fyt-ny27-icon{display:none}
+}
+
+/* Ended state retains the mascots and a link to the challenges. */
+#fyt-ny27-bar.fyt-ny27-paused,#fyt-ny27-bar.fyt-ny27-paused *,#fyt-ny27-bar.fyt-ny27-paused *::before,#fyt-ny27-bar.fyt-ny27-paused *::after{animation-play-state:paused!important}
+
+@media(prefers-reduced-motion:reduce){
+ #fyt-ny27-bar *,#fyt-ny27-bar *::before,#fyt-ny27-bar *::after{animation:none!important;transition:none!important}
+ #fyt-ny27-bar .fyt-ny27-rolltrack{transform:translateY(-33.3333%)}
+ #fyt-ny27-bar .fyt-ny27-flight,#fyt-ny27-bar .fyt-ny27-halo,#fyt-ny27-bar .fyt-ny27-codepulse{display:none}
+ #fyt-ny27-bar .fyt-ny27-confetti{opacity:.45;transform:translate3d(var(--dx),var(--still,40px),0) rotate(30deg)}
+ #fyt-ny27-bar .fyt-ny27-fw:first-of-type .fyt-ny27-ray{opacity:.8;transform:rotate(var(--a)) translateX(var(--d)) scaleX(.6)}
+ #fyt-ny27-bar .fyt-ny27-fw-a .fyt-ny27-ray{opacity:.8;transform:rotate(var(--a)) translateX(var(--d)) scaleX(.6)}
+}
+</style>
+
+<div id="fyt-ny27-bar" class="fyt-ny27-bar fyt-ny27-fixed" role="region" aria-label="New Year offer">
+
+<svg class="fyt-ny27-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs>
+<linearGradient id="fyt-ny27-gold" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#b87920"/><stop offset=".22" stop-color="#ffe9a3"/><stop offset=".43" stop-color="#fff8dc"/><stop offset=".65" stop-color="#efbf54"/><stop offset="1" stop-color="#c58b2d"/></linearGradient>
+<linearGradient id="fyt-ny27-glassfill" x1="0" x2="1"><stop stop-color="#a8e8ff" stop-opacity=".38"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#e7b8ff" stop-opacity=".4"/></linearGradient>
+<linearGradient id="fyt-ny27-stem" x1="0" x2="1"><stop stop-color="#c99b43"/><stop offset=".5" stop-color="#fff4cc"/><stop offset="1" stop-color="#c5953e"/></linearGradient>
+<linearGradient id="fyt-ny27-pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9edb"/><stop offset=".4" stop-color="#f04db5"/><stop offset="1" stop-color="#9d28b8"/></linearGradient>
+<linearGradient id="fyt-ny27-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8e8ff"/><stop offset=".45" stop-color="#4f93fe"/><stop offset="1" stop-color="#2450d8"/></linearGradient>
+<radialGradient id="fyt-ny27-shade" cx=".3" cy=".25" r=".8"><stop stop-color="#fff" stop-opacity=".4"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#100c35" stop-opacity=".72"/></radialGradient>
+<clipPath id="fyt-ny27-discoclip"><circle cx="32" cy="45" r="24"/></clipPath>
+<clipPath id="fyt-ny27-hatclip"><path d="M14 4L26 29Q14 34 3 29Z"/></clipPath>
+</defs></svg>
+ <div class="fyt-ny27-decor" id="fyt-ny27-decor" aria-hidden="true">
+   <div class="fyt-ny27-glow fyt-ny27-glowa"></div><div class="fyt-ny27-glow fyt-ny27-glowb"></div><div class="fyt-ny27-vignette"></div>
+ </div>
+ <div class="fyt-ny27-lights" id="fyt-ny27-lights" aria-hidden="true"></div>
+
+ <svg class="fyt-ny27-edgeart fyt-ny27-leftart" viewBox="0 0 100 100" aria-hidden="true">
+   <g class="fyt-ny27-popper">
+    <path d="M13 84L30 39L66 70Z" fill="url(#fyt-ny27-pink)" stroke="#ffb5e6" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M25 52L48 73M20 65L33 76" stroke="#ffe6a0" stroke-width="5"/>
+    <ellipse cx="48" cy="54" rx="6" ry="23" transform="rotate(-42 48 54)" fill="#512064" stroke="url(#fyt-ny27-gold)" stroke-width="4"/>
+    <g class="fyt-ny27-popbits">
+      <path d="M53 43C58 29 73 38 74 23S87 15 91 9" fill="none" stroke="#6de3ff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M58 53C72 51 76 63 89 51" fill="none" stroke="#ff76d1" stroke-width="3" stroke-linecap="round"/>
+      <path d="M44 39C39 27 51 23 47 12" fill="none" stroke="#ffdc83" stroke-width="3" stroke-linecap="round"/>
+      <rect x="60" y="20" width="5" height="9" rx="1" transform="rotate(30 60 20)" fill="#ffe08a"/>
+      <rect x="85" y="32" width="6" height="5" rx="1" transform="rotate(-25 85 32)" fill="#c5a4ff"/>
+      <circle cx="34" cy="22" r="2.5" fill="#ff76d1"/><circle cx="88" cy="65" r="2.4" fill="#ffe08a"/>
+    </g>
+   </g>
+ </svg>
+ <div class="fyt-ny27-flight" aria-hidden="true">
+   <div class="fyt-ny27-flightbob">
+     <span class="fyt-ny27-banner" id="fyt-ny27-banner">2027</span>
+     <svg class="fyt-ny27-plane" viewBox="0 0 88 32">
+       <path d="M0 16Q17 17 31 15M0 17L33 23" fill="none" stroke="#e8d5aa" stroke-width="1"/>
+       <path d="M36 14L31 4L39 5L49 13Z" fill="#e8b84f"/>
+       <path d="M32 16Q35 11 61 10Q78 10 80 16Q78 22 59 22Q38 22 32 16Z" fill="url(#fyt-ny27-gold)"/>
+       <path d="M55 11Q60 3 65 5L67 11Z" fill="#a8e8ff"/>
+       <path d="M53 19L48 30L55 29L66 19Z" fill="#f052bd"/>
+       <path d="M38 17H78" stroke="#7554d8" stroke-width="2"/>
+       <path class="fyt-ny27-prop" d="M81 7V25" stroke="#fff4d2" stroke-width="2.5" stroke-linecap="round"/>
+       <circle cx="81" cy="16" r="2" fill="#fff"/>
+     </svg>
+   </div>
+ <div class="fyt-ny27-rocket"><svg viewBox="0 0 100 16"><path d="M0 8H65" stroke="#f8c86b" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/><path d="M30 8Q55 3 69 8Q55 13 30 8Z" fill="#ff75ca"/><path d="M67 3H82L94 8L82 13H67Z" fill="url(#fyt-ny27-gold)"/><path d="M70 3L64 0L66 8L64 16L70 13Z" fill="#ff65c8"/></svg></div>
+ </div>
+
+ <div class="fyt-ny27-inner">
+  <div class="fyt-ny27-mascots" aria-hidden="true">
+   <svg class="fyt-ny27-disco" viewBox="0 0 64 80">
+     <g class="fyt-ny27-discoswing">
+      <path d="M32 0V17" stroke="#c8c4df" stroke-width="1.5"/>
+      <rect x="26" y="15" width="12" height="8" rx="2" fill="url(#fyt-ny27-gold)"/>
+      <circle cx="32" cy="45" r="24" fill="#44436f"/>
+      <g clip-path="url(#fyt-ny27-discoclip)">
+       <g class="fyt-ny27-discospin"><rect x="-31.4" y="20.6" width="6.8" height="6.8" rx="1" fill="#d8e6ff"/><rect x="-23.4" y="20.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="-15.4" y="20.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="-7.4" y="20.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="0.6" y="20.6" width="6.8" height="6.8" rx="1" fill="#d8e6ff"/><rect x="8.6" y="20.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="16.6" y="20.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="24.6" y="20.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="32.6" y="20.6" width="6.8" height="6.8" rx="1" fill="#d8e6ff"/><rect x="40.6" y="20.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="48.6" y="20.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="56.6" y="20.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="64.6" y="20.6" width="6.8" height="6.8" rx="1" fill="#d8e6ff"/><rect x="72.6" y="20.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="80.6" y="20.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="88.6" y="20.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="96.6" y="20.6" width="6.8" height="6.8" rx="1" fill="#d8e6ff"/><rect x="104.6" y="20.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="112.6" y="20.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="120.6" y="20.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="-31.4" y="28.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="-23.4" y="28.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="-15.4" y="28.6" width="6.8" height="6.8" rx="1" fill="#7890c4"/><rect x="-7.4" y="28.6" width="6.8" height="6.8" rx="1" fill="#c8b5f5"/><rect x="0.6" y="28.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="8.6" y="28.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="16.6" y="28.6" width="6.8" height="6.8" rx="1" fill="#7890c4"/><rect x="24.6" y="28.6" width="6.8" height="6.8" rx="1" fill="#c8b5f5"/><rect x="32.6" y="28.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="40.6" y="28.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="48.6" y="28.6" width="6.8" height="6.8" rx="1" fill="#7890c4"/><rect x="56.6" y="28.6" width="6.8" height="6.8" rx="1" fill="#c8b5f5"/><rect x="64.6" y="28.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="72.6" y="28.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="80.6" y="28.6" width="6.8" height="6.8" rx="1" fill="#7890c4"/><rect x="88.6" y="28.6" width="6.8" height="6.8" rx="1" fill="#c8b5f5"/><rect x="96.6" y="28.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="104.6" y="28.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="112.6" y="28.6" width="6.8" height="6.8" rx="1" fill="#7890c4"/><rect x="120.6" y="28.6" width="6.8" height="6.8" rx="1" fill="#c8b5f5"/><rect x="-31.4" y="36.6" width="6.8" height="6.8" rx="1" fill="#c8b5f5"/><rect x="-23.4" y="36.6" width="6.8" height="6.8" rx="1" fill="#eef7ff"/><rect x="-15.4" y="36.6" width="6.8" height="6.8" rx="1" fill="#d8e6ff"/><rect x="-7.4" y="36.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="0.6" y="36.6" width="6.8" height="6.8" rx="1" fill="#c8b5f5"/><rect x="8.6" y="36.6" width="6.8" height="6.8" rx="1" fill="#eef7ff"/><rect x="16.6" y="36.6" width="6.8" height="6.8" rx="1" fill="#d8e6ff"/><rect x="24.6" y="36.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="32.6" y="36.6" width="6.8" height="6.8" rx="1" fill="#c8b5f5"/><rect x="40.6" y="36.6" width="6.8" height="6.8" rx="1" fill="#eef7ff"/><rect x="48.6" y="36.6" width="6.8" height="6.8" rx="1" fill="#d8e6ff"/><rect x="56.6" y="36.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="64.6" y="36.6" width="6.8" height="6.8" rx="1" fill="#c8b5f5"/><rect x="72.6" y="36.6" width="6.8" height="6.8" rx="1" fill="#eef7ff"/><rect x="80.6" y="36.6" width="6.8" height="6.8" rx="1" fill="#d8e6ff"/><rect x="88.6" y="36.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="96.6" y="36.6" width="6.8" height="6.8" rx="1" fill="#c8b5f5"/><rect x="104.6" y="36.6" width="6.8" height="6.8" rx="1" fill="#eef7ff"/><rect x="112.6" y="36.6" width="6.8" height="6.8" rx="1" fill="#d8e6ff"/><rect x="120.6" y="36.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="-31.4" y="44.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="-23.4" y="44.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="-15.4" y="44.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="-7.4" y="44.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="0.6" y="44.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="8.6" y="44.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="16.6" y="44.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="24.6" y="44.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="32.6" y="44.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="40.6" y="44.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="48.6" y="44.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="56.6" y="44.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="64.6" y="44.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="72.6" y="44.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="80.6" y="44.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="88.6" y="44.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="96.6" y="44.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="104.6" y="44.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="112.6" y="44.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="120.6" y="44.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="-31.4" y="52.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="-23.4" y="52.6" width="6.8" height="6.8" rx="1" fill="#7890c4"/><rect x="-15.4" y="52.6" width="6.8" height="6.8" rx="1" fill="#c8b5f5"/><rect x="-7.4" y="52.6" width="6.8" height="6.8" rx="1" fill="#eef7ff"/><rect x="0.6" y="52.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="8.6" y="52.6" width="6.8" height="6.8" rx="1" fill="#7890c4"/><rect x="16.6" y="52.6" width="6.8" height="6.8" rx="1" fill="#c8b5f5"/><rect x="24.6" y="52.6" width="6.8" height="6.8" rx="1" fill="#eef7ff"/><rect x="32.6" y="52.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="40.6" y="52.6" width="6.8" height="6.8" rx="1" fill="#7890c4"/><rect x="48.6" y="52.6" width="6.8" height="6.8" rx="1" fill="#c8b5f5"/><rect x="56.6" y="52.6" width="6.8" height="6.8" rx="1" fill="#eef7ff"/><rect x="64.6" y="52.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="72.6" y="52.6" width="6.8" height="6.8" rx="1" fill="#7890c4"/><rect x="80.6" y="52.6" width="6.8" height="6.8" rx="1" fill="#c8b5f5"/><rect x="88.6" y="52.6" width="6.8" height="6.8" rx="1" fill="#eef7ff"/><rect x="96.6" y="52.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="104.6" y="52.6" width="6.8" height="6.8" rx="1" fill="#7890c4"/><rect x="112.6" y="52.6" width="6.8" height="6.8" rx="1" fill="#c8b5f5"/><rect x="120.6" y="52.6" width="6.8" height="6.8" rx="1" fill="#eef7ff"/><rect x="-31.4" y="60.6" width="6.8" height="6.8" rx="1" fill="#eef7ff"/><rect x="-23.4" y="60.6" width="6.8" height="6.8" rx="1" fill="#d8e6ff"/><rect x="-15.4" y="60.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="-7.4" y="60.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="0.6" y="60.6" width="6.8" height="6.8" rx="1" fill="#eef7ff"/><rect x="8.6" y="60.6" width="6.8" height="6.8" rx="1" fill="#d8e6ff"/><rect x="16.6" y="60.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="24.6" y="60.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="32.6" y="60.6" width="6.8" height="6.8" rx="1" fill="#eef7ff"/><rect x="40.6" y="60.6" width="6.8" height="6.8" rx="1" fill="#d8e6ff"/><rect x="48.6" y="60.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="56.6" y="60.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="64.6" y="60.6" width="6.8" height="6.8" rx="1" fill="#eef7ff"/><rect x="72.6" y="60.6" width="6.8" height="6.8" rx="1" fill="#d8e6ff"/><rect x="80.6" y="60.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="88.6" y="60.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="96.6" y="60.6" width="6.8" height="6.8" rx="1" fill="#eef7ff"/><rect x="104.6" y="60.6" width="6.8" height="6.8" rx="1" fill="#d8e6ff"/><rect x="112.6" y="60.6" width="6.8" height="6.8" rx="1" fill="#8ea5d8"/><rect x="120.6" y="60.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="-31.4" y="68.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="-23.4" y="68.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="-15.4" y="68.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="-7.4" y="68.6" width="6.8" height="6.8" rx="1" fill="#7890c4"/><rect x="0.6" y="68.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="8.6" y="68.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="16.6" y="68.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="24.6" y="68.6" width="6.8" height="6.8" rx="1" fill="#7890c4"/><rect x="32.6" y="68.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="40.6" y="68.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="48.6" y="68.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="56.6" y="68.6" width="6.8" height="6.8" rx="1" fill="#7890c4"/><rect x="64.6" y="68.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="72.6" y="68.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="80.6" y="68.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="88.6" y="68.6" width="6.8" height="6.8" rx="1" fill="#7890c4"/><rect x="96.6" y="68.6" width="6.8" height="6.8" rx="1" fill="#f5d7ff"/><rect x="104.6" y="68.6" width="6.8" height="6.8" rx="1" fill="#b5c7f5"/><rect x="112.6" y="68.6" width="6.8" height="6.8" rx="1" fill="#f7e6b0"/><rect x="120.6" y="68.6" width="6.8" height="6.8" rx="1" fill="#7890c4"/></g>
+       <path d="M32 21C15 33 15 57 32 69M32 21C49 33 49 57 32 69M8 45H56" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1"/>
+       <circle cx="32" cy="45" r="24" fill="url(#fyt-ny27-shade)"/>
+      </g>
+      <circle cx="32" cy="45" r="24" fill="none" stroke="#dedcff" stroke-opacity=".8" stroke-width="1.4"/>
+     </g>
+     <g transform="translate(43 15) scale(.7)"><path class="fyt-ny27-glint" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#fff4c7"/></g>
+     <g transform="translate(0 57) scale(.45)"><path class="fyt-ny27-glint fyt-ny27-glintlate" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#a8e8ff"/></g>
+   </svg>
+   <svg class="fyt-ny27-champagne" viewBox="0 0 118 100">
+     <ellipse cx="59" cy="95" rx="43" ry="3" fill="#000" opacity=".25"/>
+     <g transform="translate(35 57) rotate(17)">
+    <g class="fyt-ny27-glass fyt-ny27-glassl">
+      <path d="M-15-37 Q0-41 15-37 C15-17 11-3 0 0 C-11-3-15-17-15-37Z" fill="url(#fyt-ny27-glassfill)" stroke="#fff0c4" stroke-width="1.8"/>
+      <path d="M-13.5-25 Q0-22 13.5-25 C12.8-11 9.2-2.5 0-1.5 C-9.2-2.5-12.8-11-13.5-25Z" fill="url(#fyt-ny27-gold)"/>
+      <ellipse cx="0" cy="-25" rx="13.5" ry="2.5" fill="#fff3bf"/>
+      <ellipse cx="0" cy="-37" rx="15" ry="3.5" fill="#fff" fill-opacity=".13" stroke="#fff8df" stroke-width="1.7"/>
+      <path d="M-9-31 Q-10-15-5-7" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M-2 -1H2L1.6 29H-1.6Z" fill="url(#fyt-ny27-gold)"/>
+      <path d="M-14 32 Q-12 27 0 27 Q12 27 14 32 Q0 37-14 32Z" fill="url(#fyt-ny27-gold)" stroke="#ffe9ad" stroke-width="1"/>
+      <circle class="fyt-ny27-bub fyt-ny27-bub1" cx="3" cy="-7" r="1.8" fill="#fff9df"/>
+      <circle class="fyt-ny27-bub fyt-ny27-bub2" cx="-2" cy="-13" r="1.3" fill="#fff9df"/>
+    </g></g><g transform="translate(83 57) rotate(-17)">
+    <g class="fyt-ny27-glass fyt-ny27-glassr">
+      <path d="M-15-37 Q0-41 15-37 C15-17 11-3 0 0 C-11-3-15-17-15-37Z" fill="url(#fyt-ny27-glassfill)" stroke="#fff0c4" stroke-width="1.8"/>
+      <path d="M-13.5-25 Q0-22 13.5-25 C12.8-11 9.2-2.5 0-1.5 C-9.2-2.5-12.8-11-13.5-25Z" fill="url(#fyt-ny27-gold)"/>
+      <ellipse cx="0" cy="-25" rx="13.5" ry="2.5" fill="#fff3bf"/>
+      <ellipse cx="0" cy="-37" rx="15" ry="3.5" fill="#fff" fill-opacity=".13" stroke="#fff8df" stroke-width="1.7"/>
+      <path d="M-9-31 Q-10-15-5-7" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M-2 -1H2L1.6 29H-1.6Z" fill="url(#fyt-ny27-gold)"/>
+      <path d="M-14 32 Q-12 27 0 27 Q12 27 14 32 Q0 37-14 32Z" fill="url(#fyt-ny27-gold)" stroke="#ffe9ad" stroke-width="1"/>
+      <circle class="fyt-ny27-bub fyt-ny27-bub1" cx="3" cy="-7" r="1.8" fill="#fff9df"/>
+      <circle class="fyt-ny27-bub fyt-ny27-bub2" cx="-2" cy="-13" r="1.3" fill="#fff9df"/>
+    </g></g>
+     <g class="fyt-ny27-risebubs" fill="none" stroke="#ffe5a0" stroke-width="1.5">
+       <circle cx="18" cy="25" r="2.5"/><circle cx="101" cy="30" r="2"/><circle cx="25" cy="32" r="1.5"/>
+     </g>
+     <g transform="translate(51 -7) scale(.65)"><path class="fyt-ny27-clink" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#fff4bd"/></g>
+     <path class="fyt-ny27-clinkline" d="M44 14L40 8M74 14L79 8M59 26V22" stroke="#ffdb82" stroke-width="2" stroke-linecap="round"/>
+   </svg>
+  </div>
+
+  <div class="fyt-ny27-message">
+   <div class="fyt-ny27-eyebrow">
+     <span class="fyt-ny27-yearlabel" id="fyt-ny27-yearlabel"></span>
+     <span class="fyt-ny27-yearnum" id="fyt-ny27-yearnum"><span class="fyt-ny27-roll"><span class="fyt-ny27-rolltrack" id="fyt-ny27-rolltrack"><span>2026</span><span>2027</span><span>2026</span></span></span><i class="fyt-ny27-yearspark" aria-hidden="true"></i></span>
+     <span class="fyt-ny27-divider" aria-hidden="true"></span>
+     <span class="fyt-ny27-subcopy" id="fyt-ny27-subcopy"></span>
+   </div>
+   <div class="fyt-ny27-headline" id="fyt-ny27-headline"></div>
+  </div>
+
+  <div class="fyt-ny27-controls">
+   <button type="button" class="fyt-ny27-code" id="fyt-ny27-code">
+    <span class="fyt-ny27-codepulse" aria-hidden="true"></span>
+    <svg class="fyt-ny27-hat" viewBox="0 0 34 36" aria-hidden="true"><g class="fyt-ny27-hatmove">
+      <path d="M14 4L26 29Q14 34 3 29Z" fill="url(#fyt-ny27-pink)"/>
+      <g clip-path="url(#fyt-ny27-hatclip)"><path d="M3 14L23 8M1 23L28 16M0 32L31 24" stroke="#ffe39a" stroke-width="3"/></g>
+      <path d="M3 29Q14 34 26 28" fill="none" stroke="#ffe9b0" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="14" cy="4" r="3.7" fill="#a8e8ff"/>
+    </g></svg>
+    <span class="fyt-ny27-codelabel" id="fyt-ny27-codelabel"></span>
+    <span class="fyt-ny27-codevalue" id="fyt-ny27-codevalue"></span>
+    <svg class="fyt-ny27-icon fyt-ny27-copyicon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V5H5V15H9"/></svg>
+    <span id="fyt-ny27-copyidle" hidden></span>
+    <span class="fyt-ny27-copystate fyt-ny27-copydone"><svg class="fyt-ny27-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span id="fyt-ny27-copydone"></span></span>
+    <span class="fyt-ny27-copystate fyt-ny27-copyfail" id="fyt-ny27-copyfail"></span>
+   </button>
+   <div class="fyt-ny27-timer" id="fyt-ny27-timer" role="timer" aria-live="off">
+    <span class="fyt-ny27-sr" id="fyt-ny27-timerlabel" aria-hidden="true"></span>
+    <span class="fyt-ny27-units" aria-hidden="true">
+     <span class="fyt-ny27-unit"><span class="fyt-ny27-digit" data-fyt-ny27-unit="h">00</span><span class="fyt-ny27-unitlabel" data-fyt-ny27-label="0"></span></span>
+     <span class="fyt-ny27-colon">:</span>
+     <span class="fyt-ny27-unit"><span class="fyt-ny27-digit" data-fyt-ny27-unit="m">00</span><span class="fyt-ny27-unitlabel" data-fyt-ny27-label="1"></span></span>
+     <span class="fyt-ny27-colon">:</span>
+     <span class="fyt-ny27-unit"><span class="fyt-ny27-digit" data-fyt-ny27-unit="s">00</span><span class="fyt-ny27-unitlabel" data-fyt-ny27-label="2"></span></span>
+    </span>
+   </div>
+  </div>
+  <div class="fyt-ny27-ctaw">
+   <span class="fyt-ny27-halo" aria-hidden="true"></span>
+   <a class="fyt-ny27-cta" id="fyt-ny27-cta" href="https://fundingyourtrades.com/#challenge">
+    <span class="fyt-ny27-fullcta" id="fyt-ny27-ctatext"></span>
+    <span class="fyt-ny27-shortcta" id="fyt-ny27-ctashort"></span>
+    <span class="fyt-ny27-slimcta" id="fyt-ny27-ctaslim"></span>
+    <svg class="fyt-ny27-icon fyt-ny27-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+   </a>
+  </div>
+ </div>
+
+ <div class="fyt-ny27-edgeart fyt-ny27-balloons" aria-hidden="true">
+   <svg viewBox="0 0 100 100">
+    <g class="fyt-ny27-balloon">
+     <path d="M31 61C26 73 43 79 40 99M71 54C75 72 57 82 55 99" fill="none" stroke="#d8cbb0" stroke-width="1"/>
+     <ellipse cx="31" cy="34" rx="23" ry="28" transform="rotate(-10 31 34)" fill="url(#fyt-ny27-pink)"/>
+     <path d="M29 60L25 67H36L33 60Z" fill="#d946aa"/>
+     <path d="M18 29Q18 16 28 13" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g class="fyt-ny27-balloon fyt-ny27-balloon2">
+     <ellipse cx="71" cy="28" rx="23" ry="27" transform="rotate(10 71 28)" fill="url(#fyt-ny27-gold)"/>
+     <path d="M69 54L65 61H76L73 54Z" fill="#c99436"/>
+     <path d="M59 23Q59 11 68 8" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+    </g>
+   </svg>
+   <span class="fyt-ny27-balloontext" id="fyt-ny27-balloontext">2027</span>
+ </div>
+ <div class="fyt-ny27-edge" aria-hidden="true"><i></i></div>
+ <div class="fyt-ny27-sr" id="fyt-ny27-status" role="status" aria-live="polite" aria-atomic="true"></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  /* ==================== CONFIG: edit everything here ==================== */
+  var CONFIG = {
+    headline: '60% OFF + BUY 1, GET 3',
+    highlights: ['60% OFF'],                 // Parts of the headline shown in gold
+    subcopy: 'Ring in the new year with FYT',
+    couponCode: 'NEWYEAR',
+    endDate: '2027-01-02T12:30:00+05:30',    // Jan 2, 2027, 12:30 PM IST. After this only the timer goes; the offer and code stay
+    year: '2027',
+    yearLabel: 'New Year',
+    ctaUrl: 'https://fundingyourtrades.com/#challenge',
+    ctaText: 'Claim 60% Off',
+    ctaShort: 'Claim',
+    ctaSlim: 'Claim Now',                    // Button in the thin bar
+    slimTimerMs: 5000,                       // Thin bar: how long the countdown shows, then the button
+    slimCtaMs: 4000,
+    ctaNewTab: false,
+    placement: 'fixed',                      // 'fixed' or 'sticky'
+    codeLabel: 'Code',
+    copyText: 'Copy',
+    copiedText: 'Copied',
+    copyFailedText: 'Retry',
+    countdownLabel: 'Ends in',
+    countdownUnits: ['Hrs', 'Min', 'Sec'],
+    regionLabel: 'New Year 2027 offer'
+  };
+  /* ====================================================================== */
+
+  var bar = document.getElementById('fyt-ny27-bar');
+  if (!bar) return;
+  if (window.__FYT_NY27__) { bar.parentNode.removeChild(bar); return; }
+
+  var overrides = window.FYT_NY27_CONFIG || {};
+  Object.keys(overrides).forEach(function (key) {
+    if (Object.prototype.hasOwnProperty.call(CONFIG, key)) CONFIG[key] = overrides[key];
+  });
+
+  function init() {
+    if (window.__FYT_NY27__) return;
+    window.__FYT_NY27__ = true;
+    var body = document.body, root = document.documentElement;
+    function $(name) { return bar.querySelector('#fyt-ny27-' + name); }
+    function set(name, value) { $(name).textContent = String(value); }
+
+    var fixed = CONFIG.placement !== 'sticky';
+    bar.classList.toggle('fyt-ny27-fixed', fixed);
+    bar.classList.toggle('fyt-ny27-sticky', !fixed);
+    if (bar !== body.firstElementChild) body.insertBefore(bar, body.firstElementChild);
+
+    var code = $('code'), timer = $('timer'), cta = $('cta');
+    var timeout = 0, copyTimeout = 0, lastSecond = null;
+    var endMs = Date.parse(CONFIG.endDate);
+    var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function renderHeadline(text) {
+      if (String(text) === '60% OFF + BUY 1, GET 3') {
+        var target = $('headline');
+        target.textContent = '';
+        function part(cls, value, parent) {
+          var el = document.createElement('span');
+          el.className = cls ? 'fyt-ny27-' + cls : '';
+          el.textContent = value;
+          (parent || target).appendChild(el);
+          return el;
+        }
+        part('highlight','60%');
+        target.appendChild(document.createTextNode(' '));
+        part('offword','OFF');
+        var sep = part('plus','');
+        sep.setAttribute('aria-hidden','true');
+        sep.appendChild(document.createElement('i'));
+        part('sr',' plus ');
+        var buy = part('buy','BUY 1, ');
+        buy.style.whiteSpace = 'pre';
+        part('highlight fyt-ny27-getthree','GET 3');
+        return;
+      }
+      renderCustomHeadline(text);
+    }
+
+    function renderCustomHeadline(text) {
+      var target = $('headline');
+      target.textContent = '';
+      text = String(text);
+      var highlights = (CONFIG.highlights || []).filter(Boolean).map(String);
+      var i = 0;
+      while (i < text.length) {
+        var match = highlights.find(function (h) { return text.substr(i, h.length) === h; });
+        var span = document.createElement('span');
+        if (match) {
+          span.className = 'fyt-ny27-highlight';
+          span.textContent = match;
+          i += match.length;
+        } else if (text[i] === '+') {
+          span.className = 'fyt-ny27-plus';
+          span.textContent = '+';
+          i++;
+        } else {
+          span.textContent = text[i++];
+          var prev = target.lastChild;
+          if (prev && !prev.className) { prev.textContent += span.textContent; continue; }
+        }
+        target.appendChild(span);
+      }
+    }
+
+    set('yearlabel', CONFIG.yearLabel);
+    (function () {
+      var next = String(CONFIG.year);
+      var prev = /^\d+$/.test(next) ? String(Number(next) - 1) : next;
+      var track = $('rolltrack');
+      track.innerHTML = '';
+      [prev, next, prev].forEach(function (v) {
+        var el = document.createElement('span');
+        el.textContent = v;
+        track.appendChild(el);
+      });
+    })();
+    set('subcopy', CONFIG.subcopy);
+    set('codelabel', CONFIG.codeLabel);
+    set('codevalue', CONFIG.couponCode);
+    set('copyidle', CONFIG.copyText);
+    set('copydone', CONFIG.copiedText);
+    set('copyfail', CONFIG.copyFailedText);
+    set('timerlabel', CONFIG.countdownLabel);
+    set('ctatext', CONFIG.ctaText);
+    set('ctashort', CONFIG.ctaShort);
+    set('ctaslim', CONFIG.ctaSlim);
+    renderHeadline(CONFIG.headline);
+    bar.setAttribute('aria-label', CONFIG.regionLabel);
+    code.setAttribute('aria-label', 'Copy coupon code ' + CONFIG.couponCode);
+    bar.querySelectorAll('[data-fyt-ny27-label]').forEach(function (el) {
+      el.textContent = CONFIG.countdownUnits[Number(el.getAttribute('data-fyt-ny27-label'))] || '';
+    });
+
+    var safeUrl = new URL(String(CONFIG.ctaUrl), document.baseURI);
+    if (['https:', 'http:', 'file:'].indexOf(safeUrl.protocol) !== -1) cta.href = safeUrl.href;
+    if (CONFIG.ctaNewTab) { cta.target = '_blank'; cta.rel = 'noopener noreferrer'; }
+
+
+    /* Party lights, confetti and fireworks. Fixed decorative counts keep rendering light. */
+    var decor = $('decor');
+    function make(cls, parent) {
+      var el = document.createElement('span');
+      el.className = 'fyt-ny27-' + cls;
+      (parent || decor).appendChild(el);
+      return el;
+    }
+    var palette = ['#FFD66E','#FF65C8','#65DFFF','#B99AFF','#FFF0B8'];
+    set('banner', CONFIG.year);
+    set('balloontext', CONFIG.year);
+
+    var fireworks = [];
+    var starts = [0, 1.65, 3.3, 3.48, 5.05, 6.65];
+    starts.forEach(function (start, i) {
+      var fw = make('fw fyt-ny27-fw-' + 'abcdef'[i]);
+      fw.style.animationDelay = '0s';
+      var inner = make('fwinner', fw);
+      inner.style.setProperty('--c', palette[i % palette.length]);
+      function timed(el) {
+        el.style.animationDelay = (start - 0.65) + 's';
+        return el;
+      }
+      timed(make('flash', inner));
+      for (var j = 0; j < 12; j++) {
+        var ray = timed(make('ray', inner));
+        ray.style.setProperty('--a', (j * 30 + i * 7) + 'deg');
+        ray.style.setProperty('--d', (j % 2 ? 27 : 34) + 'px');
+      }
+      for (var k = 0; k < 5; k++) {
+        var ember = timed(make('ember', inner));
+        var angle = (k * 72 + 20 + i * 13) * Math.PI / 180;
+        ember.style.setProperty('--x', (Math.cos(angle) * 27).toFixed(1) + 'px');
+        ember.style.setProperty('--y', (Math.sin(angle) * 27).toFixed(1) + 'px');
+      }
+      fireworks.push(fw);
+    });
+    // Negative delays put the first frame into the celebration.
+    decor.querySelectorAll('.fyt-ny27-flash,.fyt-ny27-ray,.fyt-ny27-ember').forEach(function (el) {
+      var delay = parseFloat(el.style.animationDelay);
+      el.style.animationDelay = (delay - 8) + 's';
+    });
+
+    for (var c = 0; c < 20; c++) {
+      var piece = make('confetti');
+      piece.style.left = ((c * 37 + 3) % 98 + 1) + '%';
+      piece.style.background = palette[c % palette.length];
+      piece.style.setProperty('--dx', ((c % 5) - 2) * 9 + 'px');
+      piece.style.setProperty('--dur', (4.8 + (c % 5) * .65) + 's');
+      piece.style.setProperty('--still', (15 + (c * 17) % 65) + 'px');
+      piece.style.animationDelay = (-(c * .43) - .3) + 's';
+    }
+    for (var st = 0; st < 12; st++) {
+      var speck = make('starfield');
+      speck.style.left = ((st * 29 + 7) % 97 + 1) + '%';
+      speck.style.top = (20 + (st * 23) % 68) + '%';
+      speck.style.width = speck.style.height = (st % 3 === 0 ? 3 : 2) + 'px';
+      speck.style.animationDelay = (-st * .37) + 's';
+    }
+
+    var lastWidth = 0;
+    function arrangeDecor() {
+      var width = bar.clientWidth, mobile = width <= 719;
+      var rect = bar.getBoundingClientRect();
+      function center(el) {
+        var r = el.getBoundingClientRect();
+        return (r.left + r.right) / 2 - rect.left;
+      }
+      var h = $('headline'), hr = h.getBoundingClientRect();
+      var cr = code.getBoundingClientRect(), tr = timer.hidden ? cr : timer.getBoundingClientRect();
+      var ar = cta.getBoundingClientRect();
+      var left = hr.left - rect.left, right = hr.right - rect.left;
+      function actualRightForFireworks(el, base) {
+        var cs=[...el.children].filter(function(c){return !c.classList.contains('fyt-ny27-sr');});
+        return cs.length ? cs[cs.length-1].getBoundingClientRect().right-base.left : el.getBoundingClientRect().right-base.left;
+      }
+      var positions;
+      var ms = bar.querySelector('.fyt-ny27-mascots').getBoundingClientRect();
+      var ml = ms.left-rect.left, aright=ar.right-rect.left;
+      if (width >= 1000) {
+        positions = [
+          [Math.max(36, ml*.52), 46],
+          [(cr.right+tr.left)/2-rect.left, 36],
+          [Math.min(width-40, aright+(width-aright)*.5), 44],
+          [(tr.right+ar.left)/2-rect.left, 47],
+          [Math.max(36, ml+18), 48],
+          [aright-8, 26]
+        ];
+        if (width >= 1500) {
+          positions[0] = [ml-210, 40];
+          positions[2] = [width- (width-aright)*.72, 43];
+          positions[4] = [ml-65, 48];
+        }
+      } else {
+        positions = [
+          [Math.max(21, ml+ms.width*.52), 34],
+          [width-23, 25],
+          [(cr.right-rect.left)+4, 55],
+          [center(cta)-8, 39],
+          [(actualRightForFireworks(h,rect)+ar.left-rect.left)/2, 28],
+          [center(timer), 25]
+        ];
+        if (!mobile) {
+          positions[1]=[width-24,38];
+          positions[3]=[(right+ar.left-rect.left)/2+15,48];
+        }
+      }
+      fireworks.forEach(function (fw, i) {
+        var p = positions[i], x = p[0], y = p[1];
+        fw.style.left = x + 'px';
+        fw.style.top = y + 'px';
+        fw.firstChild.style.setProperty('--scale', mobile ? '.62' : (width < 1100 ? '.78' : '1'));
+        // Dim bursts that fall behind text; keep bright cores away from the offer.
+        var actualLeft=hr.left, actualRight=hr.right;
+        var children=[...h.children].filter(function(el){return !el.classList.contains('fyt-ny27-sr');});
+        if(children.length){
+          actualLeft=children[0].getBoundingClientRect().left;
+          actualRight=children[children.length-1].getBoundingClientRect().right;
+        }
+        var nearOffer=x>actualLeft-rect.left-12 && x<actualRight-rect.left+12 && y>hr.top-rect.top-12 && y<hr.bottom-rect.top+12;
+        var behind=false;
+        fw.classList.toggle('fyt-ny27-soft', behind && !nearOffer);
+        fw.classList.toggle('fyt-ny27-behindoffer', nearOffer);
+        fw.style.display = '';
+      });
+
+      if (lastWidth === width) return;
+      lastWidth = width;
+      var lights = $('lights');
+      lights.textContent = '';
+      var count = Math.max(3, Math.round(width / (mobile ? 100 : 160)));
+      var seg = width / count;
+      var ns = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 ' + width + ' 12');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      var path = document.createElementNS(ns, 'path');
+      var d = 'M0 1';
+      for (var s = 0; s < count; s++) d += ' Q' + ((s+.5)*seg) + ' ' + (mobile ? 9 : 15) + ' ' + ((s+1)*seg) + ' 1';
+      path.setAttribute('d',d);
+      path.setAttribute('fill','none');
+      path.setAttribute('stroke','rgba(235,207,145,.48)');
+      path.setAttribute('stroke-width','1');
+      svg.appendChild(path);
+      lights.appendChild(svg);
+      var per = mobile ? 3 : 4;
+      for (var n = 0; n < count * per; n++) {
+        var t = ((n % per) + .5) / per;
+        var yLight = 1 + 2 * t * (1-t) * (mobile ? 8 : 14);
+        var bunting = n % 4 === 3;
+        var light = make(bunting ? 'pennant' : 'bulb', lights);
+        light.style.left = ((Math.floor(n/per)+t)*seg) + 'px';
+        light.style.top = yLight + 'px';
+        light.style.setProperty('--c', bunting ? '#E9C46A' : palette[n % palette.length]);
+        light.style.animationDelay = (-n * .39) + 's';
+      }
+    }
+
+    /* Reserve space below the fixed bar and publish its height for the site header. */
+    var slim = false, folding = false, foldTimeout = 0, turnTimeout = 0;
+    var basePadding = parseFloat(getComputedStyle(body).paddingTop) || 0;
+    function fit() {
+      var height = bar.getBoundingClientRect().height;
+      root.style.setProperty('--fyt-ny27-h', height + 'px');
+      root.style.setProperty('--fyt-xmas-h', height + 'px');   // the site header reads this one
+      // The space on the page stays at the full height, so nothing jumps when the bar folds thin.
+      if (slim || folding) return;
+      arrangeDecor();
+      if (fixed) body.style.paddingTop = (basePadding + height) + 'px';
+    }
+
+    /* Thin bar: the countdown and the button take turns in the right slot. */
+    function show(what) {
+      clearTimeout(turnTimeout);
+      if (timer.hidden) what = 'cta';
+      bar.classList.toggle('fyt-ny27-showtimer', what === 'timer');
+      bar.classList.toggle('fyt-ny27-showcta', what === 'cta');
+      if (!slim || timer.hidden || document.hidden) return;
+      turnTimeout = setTimeout(function () {
+        var busy = what === 'cta' && (cta.matches(':hover') || document.activeElement === cta);
+        show(what === 'timer' || busy ? 'cta' : 'timer');
+      }, what === 'timer' ? CONFIG.slimTimerMs : CONFIG.slimCtaMs);
+    }
+    cta.addEventListener('focus', function () { if (slim) show('cta'); });
+    function onScroll() {
+      var y = window.pageYOffset || 0, next = slim ? y > 16 : y > 60;
+      if (next === slim) return;
+      slim = next;
+      folding = true;
+      clearTimeout(foldTimeout);
+      foldTimeout = setTimeout(function () { folding = false; fit(); }, 300);
+      bar.classList.toggle('fyt-ny27-slim', slim);
+      show('timer');
+      fit();
+    }
+
+    function pad(n) { return n < 10 ? '0' + n : String(n); }
+    /* Countdown finished: the offer, code and button stay. Only the timer goes. */
+    function dropTimer() {
+      clearTimeout(timeout);
+      if (timer.hidden) return;
+      timer.hidden = true;
+      bar.classList.add('fyt-ny27-notimer');
+      show('cta');
+      fit();
+    }
+
+    function tick() {
+      clearTimeout(timeout);
+      if (!isFinite(endMs)) { timer.hidden = true; return; }
+      var remaining = endMs - Date.now();
+      if (remaining <= 0) { dropTimer(); return; }
+      var seconds = Math.ceil(remaining / 1000);
+      if (seconds !== lastSecond) {
+        var values = {
+          h: pad(Math.floor(seconds / 3600)),
+          m: pad(Math.floor(seconds % 3600 / 60)),
+          s: pad(seconds % 60)
+        };
+        bar.querySelectorAll('[data-fyt-ny27-unit]').forEach(function (el) {
+          var unit = el.getAttribute('data-fyt-ny27-unit');
+          var value = values[unit];
+          if (el.textContent !== value) {
+            el.textContent = value;
+            if (lastSecond !== null && !motion.matches && unit === 's') {
+              el.classList.remove('fyt-ny27-tick');
+              void el.offsetWidth;
+              el.classList.add('fyt-ny27-tick');
+            }
+          }
+        });
+        timer.setAttribute('aria-label', CONFIG.countdownLabel + ' ' + Number(values.h) + ' hours ' + Number(values.m) + ' minutes ' + Number(values.s) + ' seconds');
+        lastSecond = seconds;
+      }
+      if (!document.hidden) {
+        timeout = setTimeout(tick, Math.max(10, remaining - (seconds - 1) * 1000 + 5));
+      }
+    }
+
+    /* Copy the exact code, with a fallback for pages without the Clipboard API. */
+    function fallbackCopy(text) {
+      var area = document.createElement('textarea');
+      area.className = 'fyt-ny27-copybuffer';
+      area.value = text;
+      area.setAttribute('readonly','');
+      area.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+      bar.appendChild(area);
+      var ok = false;
+      try {
+        area.focus({preventScroll:true});
+        area.select();
+        area.setSelectionRange(0,text.length);
+        ok = document.execCommand('copy');
+      } catch (e) { ok = false; }
+      bar.removeChild(area);
+      code.focus({preventScroll:true});
+      return ok;
+    }
+    function feedback(ok) {
+      clearTimeout(copyTimeout);
+      code.classList.toggle('fyt-ny27-copied',ok);
+      code.classList.toggle('fyt-ny27-copyfailed',!ok);
+      set('status',ok ? 'Code ' + CONFIG.couponCode + ' copied' : CONFIG.copyFailedText);
+      copyTimeout = setTimeout(function () {
+        code.classList.remove('fyt-ny27-copied','fyt-ny27-copyfailed');
+      },2000);
+    }
+    code.addEventListener('click',function () {
+      var text = String(CONFIG.couponCode);
+      if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { feedback(true); },function () {
+          feedback(fallbackCopy(text));
+        });
+      } else {
+        feedback(fallbackCopy(text));
+      }
+    });
+
+    function visibility() {
+      bar.classList.toggle('fyt-ny27-paused',document.hidden);
+      if (document.hidden) { clearTimeout(timeout); clearTimeout(turnTimeout); }
+      else { tick(); if (slim) show('timer'); }
+    }
+    document.addEventListener('visibilitychange',visibility);
+    window.addEventListener('pageshow',tick);
+    window.addEventListener('resize',fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(bar);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    tick();
+    visibility();
+    fit();
+    window.addEventListener('scroll', onScroll, {passive: true});
+    onScroll();
+  }
+
+  if (document.body) init();
+  else document.addEventListener('DOMContentLoaded',init);
+})();
+</script>
