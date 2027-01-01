@@ -330,6 +330,38 @@
  #fyt-ny27-bar .fyt-ny27-cta{padding:0 8px;font-size:9.5px;gap:3px}
 }
 
+/* THIN BAR while the page is scrolled: offer on the left, one slot on the right that takes turns: countdown, then Claim Now. */
+#fyt-ny27-bar .fyt-ny27-slimcta{display:none}
+#fyt-ny27-bar .fyt-ny27-inner{transition:min-height .24s ease}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-inner{display:flex;justify-content:flex-start;align-items:center;gap:0;min-height:50px;padding-top:0;padding-bottom:0}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-mascots,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-eyebrow,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-code,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-lights,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-flight,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-edgeart,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-fw,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-confetti,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-halo{display:none!important}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-message{display:block;animation:none}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-headline{font-size:22px;justify-content:flex-start}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-controls,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-ctaw{position:absolute;right:20px;top:0;bottom:0;display:flex;align-items:center;animation:none;opacity:0;transform:translateY(9px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+#fyt-ny27-bar.fyt-ny27-slim.fyt-ny27-showtimer .fyt-ny27-controls,#fyt-ny27-bar.fyt-ny27-slim.fyt-ny27-showcta .fyt-ny27-ctaw{opacity:1;transform:none}
+#fyt-ny27-bar.fyt-ny27-slim.fyt-ny27-showcta .fyt-ny27-ctaw{pointer-events:auto}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-unit{flex-direction:row;align-items:center;gap:4px;min-width:0;height:32px;padding:0 9px;border-radius:9px}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-digit{font-size:15px}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-cta{height:34px;padding:0 18px;font-size:13px}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-fullcta,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-shortcta{display:none}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-slimcta{display:inline}
+@media(max-width:719px){
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-inner{min-height:46px}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-headline{font-size:clamp(12px,4.15vw,18px)}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-plus{margin:0 clamp(4px,1.6vw,9px)}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-controls,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-ctaw{right:9px}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-unit{height:26px;padding:0 5px;border-radius:7px}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-digit{font-size:12px}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-cta{height:32px;padding:0 12px;font-size:11px;gap:4px}
+}
+@media(max-width:359px){
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-controls,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-ctaw{right:5px}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-unit{padding:0 3px}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-digit{font-size:11px}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-cta{padding:0 8px;font-size:9.5px}
+ #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-cta .fyt-ny27-icon{display:none}
+}
+
 /* Ended state retains the mascots and a link to the challenges. */
 #fyt-ny27-bar.fyt-ny27-paused,#fyt-ny27-bar.fyt-ny27-paused *,#fyt-ny27-bar.fyt-ny27-paused *::before,#fyt-ny27-bar.fyt-ny27-paused *::after{animation-play-state:paused!important}
 
@@ -484,6 +516,7 @@
    <a class="fyt-ny27-cta" id="fyt-ny27-cta" href="https://fundingyourtrades.com/#challenge">
     <span class="fyt-ny27-fullcta" id="fyt-ny27-ctatext"></span>
     <span class="fyt-ny27-shortcta" id="fyt-ny27-ctashort"></span>
+    <span class="fyt-ny27-slimcta" id="fyt-ny27-ctaslim"></span>
     <svg class="fyt-ny27-icon fyt-ny27-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
    </a>
   </div>
@@ -523,6 +556,9 @@
     ctaUrl: 'https://fundingyourtrades.com/#challenge',
     ctaText: 'Claim 60% Off',
     ctaShort: 'Claim',
+    ctaSlim: 'Claim Now',                    // Button in the thin bar
+    slimTimerMs: 5000,                       // Thin bar: how long the countdown shows, then the button
+    slimCtaMs: 4000,
     ctaNewTab: false,
     placement: 'fixed',                      // 'fixed' or 'sticky'
     codeLabel: 'Code',
@@ -634,6 +670,7 @@
     set('timerlabel', CONFIG.countdownLabel);
     set('ctatext', CONFIG.ctaText);
     set('ctashort', CONFIG.ctaShort);
+    set('ctaslim', CONFIG.ctaSlim);
     renderHeadline(CONFIG.headline);
     bar.setAttribute('aria-label', CONFIG.regionLabel);
     code.setAttribute('aria-label', 'Copy coupon code ' + CONFIG.couponCode);
@@ -805,12 +842,41 @@
     }
 
     /* Reserve space below the fixed bar and publish its height for the site header. */
+    var slim = false, folding = false, foldTimeout = 0, turnTimeout = 0;
     var basePadding = parseFloat(getComputedStyle(body).paddingTop) || 0;
     function fit() {
       var height = bar.getBoundingClientRect().height;
-      arrangeDecor();
       root.style.setProperty('--fyt-ny27-h', height + 'px');
+      root.style.setProperty('--fyt-xmas-h', height + 'px');   // the site header reads this one
+      // The space on the page stays at the full height, so nothing jumps when the bar folds thin.
+      if (slim || folding) return;
+      arrangeDecor();
       if (fixed) body.style.paddingTop = (basePadding + height) + 'px';
+    }
+
+    /* Thin bar: the countdown and the button take turns in the right slot. */
+    function show(what) {
+      clearTimeout(turnTimeout);
+      if (timer.hidden) what = 'cta';
+      bar.classList.toggle('fyt-ny27-showtimer', what === 'timer');
+      bar.classList.toggle('fyt-ny27-showcta', what === 'cta');
+      if (!slim || timer.hidden || document.hidden) return;
+      turnTimeout = setTimeout(function () {
+        var busy = what === 'cta' && (cta.matches(':hover') || document.activeElement === cta);
+        show(what === 'timer' || busy ? 'cta' : 'timer');
+      }, what === 'timer' ? CONFIG.slimTimerMs : CONFIG.slimCtaMs);
+    }
+    cta.addEventListener('focus', function () { if (slim) show('cta'); });
+    function onScroll() {
+      var y = window.pageYOffset || 0, next = slim ? y > 16 : y > 60;
+      if (next === slim) return;
+      slim = next;
+      folding = true;
+      clearTimeout(foldTimeout);
+      foldTimeout = setTimeout(function () { folding = false; fit(); }, 300);
+      bar.classList.toggle('fyt-ny27-slim', slim);
+      show('timer');
+      fit();
     }
 
     function pad(n) { return n < 10 ? '0' + n : String(n); }
@@ -820,6 +886,7 @@
       if (timer.hidden) return;
       timer.hidden = true;
       bar.classList.add('fyt-ny27-notimer');
+      show('cta');
       fit();
     }
 
@@ -896,8 +963,8 @@
 
     function visibility() {
       bar.classList.toggle('fyt-ny27-paused',document.hidden);
-      if (document.hidden) clearTimeout(timeout);
-      else tick();
+      if (document.hidden) { clearTimeout(timeout); clearTimeout(turnTimeout); }
+      else { tick(); if (slim) show('timer'); }
     }
     document.addEventListener('visibilitychange',visibility);
     window.addEventListener('pageshow',tick);
@@ -907,6 +974,8 @@
     tick();
     visibility();
     fit();
+    window.addEventListener('scroll', onScroll, {passive: true});
+    onScroll();
   }
 
   if (document.body) init();
