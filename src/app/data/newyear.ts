@@ -14,7 +14,7 @@ export const NY_OFF = 60;
 /** 1 Jan 2027, 12:30 PM Durg time. A page opened before this keeps Christmas until it is reloaded. */
 export const NY_START = "2027-01-01T12:30:00+05:30";
 /** Timer only: at zero the timer disappears, the offer and the code stay. To extend, move this date. */
-export const NY_COUNTDOWN_TO = "2027-01-02T12:30:00+05:30";
+export const NY_COUNTDOWN_TO = "2027-01-03T12:30:00+05:30";
 
 function computeOn(): boolean {
   if (NY_MODE === "off" || typeof window === "undefined") return false;
