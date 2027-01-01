@@ -134,7 +134,7 @@ export function XmasPricing() {
   const plans = STEP_PLANS[step];
   const planId = plans.some((p) => p.id === plan) ? plan : plans[0].id;
   return (
-    <section id="challenge" className="xp w-full shrink-0 scroll-mt-[150px]">
+    <section id="challenge" className="xp w-full shrink-0 scroll-mt-[150px] lg:scroll-mt-[186px]">
       <style>{CSS}</style>
       {!NY_ON && <div aria-hidden="true" className="xp-lights" />}
       {NY_ON && <NewYearAboveTable />}
