@@ -334,7 +334,7 @@
 #fyt-ny27-bar .fyt-ny27-slimcta{display:none}
 #fyt-ny27-bar .fyt-ny27-inner{transition:min-height .24s ease}
 #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-inner{display:flex;justify-content:flex-start;align-items:center;gap:0;min-height:50px;padding-top:0;padding-bottom:0}
-#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-mascots,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-eyebrow,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-code,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-lights,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-flight,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-edgeart,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-fw,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-confetti,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-halo{display:none!important}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-mascots,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-code,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-lights,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-flight,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-edgeart,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-fw,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-confetti,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-halo{display:none!important}
 #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-message{display:block;animation:none}
 #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-headline{font-size:22px;justify-content:flex-start}
 #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-controls,#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-ctaw{position:absolute;right:20px;top:0;bottom:0;display:flex;align-items:center;animation:none;opacity:0;transform:translateY(9px);pointer-events:none;transition:opacity .12s ease,transform .3s ease}
@@ -361,6 +361,20 @@
  #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-cta{padding:0 8px;font-size:9.5px}
  #fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-cta .fyt-ny27-icon{display:none}
 }
+
+/* EXTENDED label (2 Jan 2027): on desktop it stands beside "New Year 2027"; on tablet, phone and in the thin bar it is a small line above the offer. */
+#fyt-ny27-bar .fyt-ny27-subcopy{color:#f6e3ae}
+@media(max-width:999px){
+ #fyt-ny27-bar .fyt-ny27-inner{grid-template-areas:"mascot label cta" "mascot headline cta" "mascot controls cta";row-gap:4px}
+ #fyt-ny27-bar .fyt-ny27-eyebrow{display:flex;grid-area:label;min-width:0;font-size:9.5px}
+ #fyt-ny27-bar .fyt-ny27-eyebrow>:not(.fyt-ny27-subcopy){display:none}
+}
+@media(max-width:719px){#fyt-ny27-bar .fyt-ny27-eyebrow{font-size:8.5px}}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-message{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-eyebrow{display:flex;justify-content:flex-start;font-size:9.5px}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-eyebrow>:not(.fyt-ny27-subcopy){display:none}
+#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-headline{line-height:1.05}
+@media(max-width:719px){#fyt-ny27-bar.fyt-ny27-slim .fyt-ny27-eyebrow{font-size:8.5px}}
 
 /* Ended state retains the mascots and a link to the challenges. */
 #fyt-ny27-bar.fyt-ny27-paused,#fyt-ny27-bar.fyt-ny27-paused *,#fyt-ny27-bar.fyt-ny27-paused *::before,#fyt-ny27-bar.fyt-ny27-paused *::after{animation-play-state:paused!important}
@@ -548,9 +562,9 @@
   var CONFIG = {
     headline: '60% OFF + BUY 1, GET 3',
     highlights: ['60% OFF'],                 // Parts of the headline shown in gold
-    subcopy: 'Ring in the new year with FYT',
+    subcopy: 'Extended by popular demand',
     couponCode: 'NEWYEAR',
-    endDate: '2027-01-03T12:30:00+05:30',    // Jan 3, 2027, 12:30 PM IST (extended 24 hours). After this only the timer goes; the offer and code stay
+    endDate: '2027-01-03T13:00:00+05:30',    // Jan 3, 2027, 1:00 PM IST (extended). After this only the timer goes; the offer and code stay
     year: '2027',
     yearLabel: 'New Year',
     ctaUrl: 'https://fundingyourtrades.com/#challenge',
